@@ -98,10 +98,10 @@ export const GROUPS: Group[] = [
         description: 'Standalone app that runs next to the programs below',
         // the app's own icon (plugin-electron/assets/icon.png in the main repo, 128 px)
         icon: {src: '/img/postpin-desktop.png'},
-        guide: '/plugins/desktop',
+        guide: '/plugins/protools',
         hosts: [
           // the professional programs first, the ArtCraft apps after them
-          {name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/desktop'},
+          {name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools'},
           {name: 'REAPER', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper'},
           {name: 'Baselight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight'},
           {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},

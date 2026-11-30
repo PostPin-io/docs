@@ -7,7 +7,7 @@ description: "Connect the EffectCraft compositor to PostPin with PostPin Desktop
 
 # PostPin Desktop for EffectCraft
 
-[PostPin Desktop](./desktop.md) also works with EffectCraft, the motion graphics and compositing app
+[PostPin Desktop](./protools.md) also works with EffectCraft, the motion graphics and compositing app
 from [ArtCraft](https://getartcraft.com). Pick **EffectCraft** in the **Program** menu on the host
 card. The window and the buttons are the same as for Pro Tools and the
 [Resolve plugin](./resolve.md).
@@ -16,7 +16,7 @@ card. The window and the buttons are the same as for Pro Tools and the
 
 - EffectCraft installed on the same computer, in the default location: `/Applications` or
   `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\EffectCraft` on Windows.
-- [PostPin Desktop](./desktop.md#install).
+- [PostPin Desktop](./protools.md#install).
 
 ## Connecting
 

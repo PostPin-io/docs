@@ -7,14 +7,14 @@ description: "Connect REAPER to PostPin with PostPin Desktop: upload your projec
 
 # PostPin Desktop for REAPER
 
-[PostPin Desktop](./desktop.md) also works with REAPER. Pick **REAPER** in the **Program** menu on
+[PostPin Desktop](./protools.md) also works with REAPER. Pick **REAPER** in the **Program** menu on
 the host card. The window and the buttons are the same as for Pro Tools and the
 [Resolve plugin](./resolve.md).
 
 ## Requirements
 
 - REAPER on the same computer, started at least once.
-- [PostPin Desktop](./desktop.md#install).
+- [PostPin Desktop](./protools.md#install).
 
 ## Setting up REAPER
 

@@ -8,7 +8,7 @@ description: "PostPin plugins for Resolve, Premiere Pro, After Effects, Pro Tool
 # Plugins
 
 The plugins connect [DaVinci Resolve](./resolve.md), [Premiere Pro](./premiere.md),
-[After Effects](./aftereffects.md), [Pro Tools](./desktop.md), [REAPER](./reaper.md),
+[After Effects](./aftereffects.md), [Pro Tools](./protools.md), [REAPER](./reaper.md),
 [Baselight](./baselight.md), [FilmCraft](./filmcraft.md) and [EffectCraft](./effectcraft.md) to PostPin. They
 render the current timeline, upload it as a new export, and sync markers in both directions.
 
