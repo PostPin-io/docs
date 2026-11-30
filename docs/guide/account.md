@@ -1,6 +1,7 @@
 ---
 title: Your account
 sidebar_position: 9
+description: "Manage your PostPin account: theme, name, email, password, passkeys and two-factor authentication, active sessions, storage and deleting your account."
 ---
 
 # Your account

@@ -1,6 +1,7 @@
 ---
 title: Storage and uploads
 sidebar_position: 6
+description: "Configure S3 storage for a self-hosted PostPin server: public and internal endpoints, direct browser uploads and storage limits."
 ---
 
 # Storage and uploads

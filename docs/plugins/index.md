@@ -2,6 +2,7 @@
 title: Plugins
 sidebar_position: 1
 slug: /plugins
+description: "The PostPin plugins for DaVinci Resolve, Premiere Pro, Pro Tools, FilmCraft and REAPER render your timeline, upload it and sync markers both ways."
 ---
 
 # Plugins

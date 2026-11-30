@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting
 sidebar_position: 9
+description: "Fix common problems on a self-hosted PostPin server: the health check, ports already in use, uploads failing with 403 and markers that need a reload."
 ---
 
 # Troubleshooting

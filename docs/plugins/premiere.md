@@ -1,6 +1,7 @@
 ---
 title: Premiere Pro
 sidebar_position: 3
+description: "The PostPin panel for Adobe Premiere Pro: render and upload a sequence for review and pull client notes into your timeline as markers."
 ---
 
 # Premiere Pro plugin

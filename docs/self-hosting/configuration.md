@@ -1,6 +1,7 @@
 ---
 title: Configuration
 sidebar_position: 3
+description: "All environment variables of a self-hosted PostPin server: URLs, database, S3 storage, email, sign-in providers, quotas and transcoding."
 ---
 
 # Configuration

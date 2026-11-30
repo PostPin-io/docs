@@ -1,6 +1,7 @@
 ---
 title: Backups
 sidebar_position: 8
+description: "What to back up on a self-hosted PostPin server, the Postgres database and the media storage, and how to restore it."
 ---
 
 # Backups

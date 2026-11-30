@@ -3,6 +3,7 @@ title: REST API
 sidebar_label: Overview
 sidebar_position: 1
 slug: /api
+description: "Use the PostPin REST API to upload renders, for example from a render farm, and to read, create and sync time-coded markers with your own tools."
 ---
 
 # REST API

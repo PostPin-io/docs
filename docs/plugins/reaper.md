@@ -2,6 +2,7 @@
 title: REAPER (PostPin Desktop)
 sidebar_label: REAPER
 sidebar_position: 6
+description: "Connect REAPER to PostPin with PostPin Desktop: upload your project for review and sync the notes back as REAPER markers."
 ---
 
 # PostPin Desktop for REAPER

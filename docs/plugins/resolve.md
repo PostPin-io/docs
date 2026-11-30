@@ -1,6 +1,7 @@
 ---
 title: DaVinci Resolve
 sidebar_position: 2
+description: "The PostPin plugin for DaVinci Resolve Studio: render and upload a timeline for review and pull client notes back as Resolve markers."
 ---
 
 # DaVinci Resolve plugin

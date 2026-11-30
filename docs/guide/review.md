@@ -1,6 +1,7 @@
 ---
 title: Reviewing an export
 sidebar_position: 5
+description: "Review a cut in PostPin: frame-accurate markers on the player and timeline, replies, categories, keyboard shortcuts and PDF, Excel or CSV exports."
 ---
 
 # Reviewing an export

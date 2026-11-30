@@ -3,6 +3,7 @@ title: Self-hosting PostPin
 sidebar_position: 1
 sidebar_label: Overview
 slug: /self-hosting
+description: "Run PostPin, the open source video review tool, on your own server with Docker Compose. Overview and server requirements."
 ---
 
 # Self-hosting PostPin

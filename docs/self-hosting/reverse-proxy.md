@@ -1,6 +1,7 @@
 ---
 title: Reverse proxy and TLS
 sidebar_position: 5
+description: "Put a self-hosted PostPin server behind a reverse proxy like Caddy or nginx with HTTPS for the app and the media storage hostname."
 ---
 
 # Reverse proxy and TLS

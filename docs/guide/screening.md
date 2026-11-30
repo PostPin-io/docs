@@ -1,6 +1,7 @@
 ---
 title: Screenings
 sidebar_position: 7
+description: "Screen a cut on a projector or TV while guests in the room leave time-coded notes from their phones, no account needed."
 ---
 
 # Screenings

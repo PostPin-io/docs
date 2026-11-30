@@ -2,6 +2,7 @@
 title: Pro Tools (PostPin Desktop)
 sidebar_label: Pro Tools
 sidebar_position: 4
+description: "PostPin Desktop connects Avid Pro Tools to PostPin: bounce and upload a mix for review and sync the notes back as Pro Tools markers."
 ---
 
 # PostPin Desktop for Pro Tools

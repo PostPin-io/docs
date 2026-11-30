@@ -1,6 +1,7 @@
 ---
 title: Installation
 sidebar_position: 2
+description: "Install a self-hosted PostPin server with the setup script or by hand, using Docker Compose, Postgres, Redis and bundled S3 storage."
 ---
 
 # Installation

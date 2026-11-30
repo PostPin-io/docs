@@ -1,6 +1,7 @@
 ---
 title: System admin
 sidebar_position: 10
+description: "The PostPin admin area: server status, background jobs and queues, storage usage, and managing organizations, users and their quotas."
 ---
 
 # System admin

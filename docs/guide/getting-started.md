@@ -1,6 +1,7 @@
 ---
 title: Getting started
 sidebar_position: 2
+description: "Create a PostPin account, set up your organization and upload your first cut for review, from your editing software or the browser."
 ---
 
 # Getting started

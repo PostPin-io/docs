@@ -1,6 +1,7 @@
 ---
 title: Organization
 sidebar_position: 8
+description: "Manage a PostPin organization: invite members, change their roles, edit the organization's settings and switch between several organizations."
 ---
 
 # Organization

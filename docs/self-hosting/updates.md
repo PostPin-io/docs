@@ -1,6 +1,7 @@
 ---
 title: Updates and versions
 sidebar_position: 7
+description: "Update a self-hosted PostPin server: pull the new images, let the database migrations run, and keep the plugins on the matching version."
 ---
 
 # Updates and versions

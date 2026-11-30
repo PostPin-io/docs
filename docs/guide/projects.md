@@ -1,6 +1,7 @@
 ---
 title: Projects, timelines and exports
 sidebar_position: 4
+description: "Organize video review in PostPin: the dashboard, projects, timelines and exports, and how to upload a cut from the browser."
 ---
 
 # Projects, timelines and exports

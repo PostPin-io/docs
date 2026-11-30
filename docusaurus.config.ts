@@ -43,6 +43,11 @@ const config: Config = {
         theme: {
           customCss: './src/css/custom.css',
         },
+        sitemap: {
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/search'],
+        },
       } satisfies Preset.Options,
     ],
   ],

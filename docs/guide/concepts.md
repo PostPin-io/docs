@@ -1,6 +1,7 @@
 ---
 title: Concepts
 sidebar_position: 3
+description: "How PostPin organizes review work: organizations, projects, timelines, exports, time-coded markers and marker categories."
 ---
 
 # Concepts

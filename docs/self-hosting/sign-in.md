@@ -1,6 +1,7 @@
 ---
 title: Sign-in methods
 sidebar_position: 4
+description: "Set up sign-in on a self-hosted PostPin server: passkeys, two-factor authentication, Google, Microsoft, GitHub, Apple and OpenID Connect SSO."
 ---
 
 # Sign-in methods

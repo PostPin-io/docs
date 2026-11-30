@@ -1,6 +1,7 @@
 ---
 title: Sharing and roles
 sidebar_position: 6
+description: "Share PostPin projects with your team through roles, and send clients a share link to review a cut and leave notes without an account."
 ---
 
 # Sharing and roles

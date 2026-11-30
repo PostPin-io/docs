@@ -41,6 +41,15 @@ lives in `source.json`. Never document features that only exist on feature branc
 - `screenshots/`: Playwright script, demo seed and the throwaway backing services
   (`compose.yml`, own project name and ports, nothing persisted).
 
+## Search engines
+
+Every page in `docs/` has a `description:` in its frontmatter: one sentence of 100–160
+characters saying what the page covers, in the words people search for (the editor names,
+"video review", "self-hosted"). Without it, Docusaurus uses the cut-off first paragraph as the
+meta description. Add one to every new page, and update it when a sync changes what a page
+covers. `static/robots.txt` points to the sitemap, which Docusaurus generates (`/search` is left
+out in `docusaurus.config.ts`).
+
 ## Updating the docs to a newer PostPin commit
 
 1. Read `source.json` and set `OLD` to its `commit`. Fetch the main repo and set

@@ -1,6 +1,7 @@
 ---
 title: PostPin Guides
 sidebar_position: 10
+description: "PostPin explains itself with step-by-step tutorials and feature tours. See how to start, repeat or switch off the guides."
 ---
 
 # PostPin Guides

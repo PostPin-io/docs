@@ -3,6 +3,7 @@ title: What is PostPin?
 sidebar_position: 1
 sidebar_label: Introduction
 slug: /
+description: "PostPin is a review tool for video and audio post-production: upload a cut from your editor, collect time-coded notes and pull them back as markers."
 ---
 
 # What is PostPin?
