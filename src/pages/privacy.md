@@ -12,7 +12,7 @@ version is legally binding.
 
 :::
 
-Last updated: 12 November 2026
+Last updated: 30 November 2026
 
 ## 1. Controller
 
@@ -106,16 +106,18 @@ instances; this policy applies only to postpin.io.
   thumbnails. We do not carry metadata of the original file over into the preview versions.
 - **Storage location:** Videos and the files created from them are stored in object storage, in
   one of these two places:
-  - on our server at Contabo in Germany, or
-  - in Cloudflare R2, the object storage of Cloudflare, Inc. (USA), in a storage area with EU
-    jurisdiction, i.e. in data centers in the EU. For the transfer, see section 5.
+  - in Scaleway Object Storage, the object storage of Scaleway SAS (Paris), in data centers in
+    Paris, France, or
+  - on our server at Contabo in Germany.
 
-  Which of the two we use can differ per file and change over time. In both cases the data stays
-  in the EU.
+  We currently use Scaleway. Which of the two we use can differ per file and change over time. In
+  both cases the data stays in the EU.
 
 - **Role:** We process this content on behalf of the organization.
 - **Retention:** Until the organization deletes it. When it deletes an export, a project or the
-  whole organization, we delete the associated files immediately.
+  whole organization, we delete the associated files immediately. In Scaleway Object Storage,
+  deleted files are kept as an older version for another 14 days so that we can restore them after
+  an error; after that they are removed for good.
 
 ### Share links and guests
 
@@ -135,8 +137,8 @@ instances; this policy applies only to postpin.io.
   they leave our server and are additionally stored encrypted by Scaleway.
 - **Retention:** We keep the backups of the last 7 days, 4 weeks and 6 months. Deleted data
   therefore disappears from the backups after 6 months at the latest.
-- **Videos in Cloudflare R2:** Cloudflare stores them redundantly. We do not make any additional
-  backup of them.
+- **Videos in Scaleway Object Storage:** Scaleway stores them redundantly in several data
+  centers and encrypted. We do not make any additional backup of them.
 
 ### Desktop app and plugins
 
@@ -179,20 +181,19 @@ Local storage stays in your browser and is not sent to us.
   the process. We serve all other pages entirely ourselves.
 - **Recipients of your data** are only our service providers:
 
-| Service provider                | Service                                               | Location     |
-| ------------------------------- | ----------------------------------------------------- | ------------ |
-| Contabo GmbH, Munich            | Server PostPin runs on, storage for videos            | Germany      |
-| Cloudflare, Inc., San Francisco | Storage for videos (R2), Swagger UI via cdnjs         | EU (R2), USA |
-| Scaleway SAS, Paris             | Sending emails, storage for backups                   | EU           |
-| CrowdSec SAS, Paris             | IP addresses of detected attackers                    | France       |
-| GitHub, Inc., San Francisco     | Hosting the documentation, updates of the desktop app | USA          |
+| Service provider                | Service                                               | Location |
+| ------------------------------- | ----------------------------------------------------- | -------- |
+| Contabo GmbH, Munich            | Server PostPin runs on, storage for videos            | Germany  |
+| Scaleway SAS, Paris             | Storage for videos, sending emails, backups           | EU       |
+| Cloudflare, Inc., San Francisco | Swagger UI via cdnjs                                  | USA      |
+| CrowdSec SAS, Paris             | IP addresses of detected attackers                    | France   |
+| GitHub, Inc., San Francisco     | Hosting the documentation, updates of the desktop app | USA      |
 
 - **Data processing:** We have agreements under Art. 28 GDPR with all service providers.
 - **Third countries:** Cloudflare and GitHub are based in the USA. Both are certified under the
   EU-US Data Privacy Framework, for which the EU Commission has found an adequate level of
   protection (Art. 45 GDPR). In addition, the EU Commission's standard contractual clauses from
-  both providers' data processing agreements apply. Videos stored in R2 stay in data centers in
-  the EU; as a US company, Cloudflare may nevertheless be subject to requests from US authorities.
+  both providers' data processing agreements apply. Your videos and content do not leave the EU.
 
 ## 6. Deleting your account
 

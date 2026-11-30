@@ -12,7 +12,7 @@ version is legally binding.
 
 :::
 
-Last updated: 12 November 2026
+Last updated: 30 November 2026
 
 ## 1. The service
 
@@ -33,7 +33,7 @@ Last updated: 12 November 2026
    reached, no further uploads are possible.
 3. PostPin is not an archive. Users keep the originals of their projects and media themselves. The
    Operator regularly backs up the database and the videos on its own server; videos stored in
-   Cloudflare R2 are not backed up separately. The Operator does not guarantee that data can be
+   Scaleway Object Storage are not backed up separately. The Operator does not guarantee that data can be
    restored. Markers can be brought into the editing software at any time using the plugins.
 
 ## 3. Users' obligations

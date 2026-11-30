@@ -7,7 +7,7 @@ description: Vertrag über die Verarbeitung personenbezogener Daten im Auftrag (
 
 _English: [Data Processing Agreement](/dpa) (convenience translation; this German version is binding)_
 
-Stand: 12. November 2026
+Stand: 30. November 2026
 
 zwischen
 
@@ -69,26 +69,21 @@ sind. Er darf sie weiterentwickeln, solange das Schutzniveau nicht sinkt.
 
 1. Der Auftraggeber genehmigt die folgenden Unterauftragsverarbeiter:
 
-| Anbieter                                                         | Leistung                                                                                   | Standort der Verarbeitung |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------- |
-| Contabo GmbH, Aschauer Straße 32a, 81549 München                 | Server, auf dem PostPin läuft, samt Datenbank und Speicher für Videos und erzeugte Dateien | Deutschland               |
-| Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA | Speicher für Videos und erzeugte Dateien (R2)                                              | EU (EU-Jurisdiktion)      |
-| Scaleway SAS, 8 rue de la Ville l'Evêque, 75008 Paris            | Versand von E-Mails (Transactional Email)                                                  | Frankreich                |
-| Scaleway SAS (wie oben)                                          | Speicher für Backups (Object Storage)                                                      | EU                        |
-| CrowdSec SAS, Paris                                              | Angriffserkennung: IP-Adressen erkannter Angreifer                                         | Frankreich                |
+| Anbieter                                              | Leistung                                                                                   | Standort der Verarbeitung |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------- |
+| Contabo GmbH, Aschauer Straße 32a, 81549 München      | Server, auf dem PostPin läuft, samt Datenbank und Speicher für Videos und erzeugte Dateien | Deutschland               |
+| Scaleway SAS, 8 rue de la Ville l'Evêque, 75008 Paris | Versand von E-Mails (Transactional Email)                                                  | Frankreich                |
+| Scaleway SAS (wie oben)                               | Speicher für Videos und erzeugte Dateien sowie für Backups (Object Storage)                | Frankreich                |
+| CrowdSec SAS, Paris                                   | Angriffserkennung: IP-Adressen erkannter Angreifer                                         | Frankreich                |
 
-2. Cloudflare, Inc. sitzt in den USA. Die Übermittlung ist durch die Zertifizierung nach dem
-   EU-US Data Privacy Framework (Art. 45 DSGVO) und zusätzlich durch die Standardvertragsklauseln
-   der EU-Kommission im Auftragsverarbeitungsvertrag von Cloudflare abgesichert. Die Daten liegen
-   in einem Speicherbereich mit EU-Jurisdiktion.
-3. Videos und erzeugte Dateien speichert der Auftragnehmer entweder auf seinem Server bei Contabo
-   oder in Cloudflare R2. Er kann das je Datei festlegen und ändern; beide Orte sind oben genehmigt
-   und liegen in der EU. Ein Wechsel zwischen ihnen ist kein neuer Unterauftragsverarbeiter im
-   Sinne von Abs. 4.
-4. Über neue oder ersetzte Unterauftragsverarbeiter informiert der Auftragnehmer vorab per E-Mail
+2. Videos und erzeugte Dateien speichert der Auftragnehmer entweder in Scaleway Object Storage
+   oder auf seinem Server bei Contabo. Er kann das je Datei festlegen und ändern; beide Orte sind
+   oben genehmigt und liegen in der EU. Ein Wechsel zwischen ihnen ist kein neuer
+   Unterauftragsverarbeiter im Sinne von Abs. 3.
+3. Über neue oder ersetzte Unterauftragsverarbeiter informiert der Auftragnehmer vorab per E-Mail
    an die Owner des Auftraggebers. Der Auftraggeber kann innerhalb von 14 Tagen widersprechen. In
    dem Fall kann jede Seite den Vertrag beenden.
-5. Mit jedem Unterauftragsverarbeiter besteht ein Vertrag nach Art. 28 Abs. 4 DSGVO.
+4. Mit jedem Unterauftragsverarbeiter besteht ein Vertrag nach Art. 28 Abs. 4 DSGVO.
 
 ## § 8 Unterstützung des Auftraggebers
 
@@ -106,7 +101,8 @@ sind. Er darf sie weiterentwickeln, solange das Schutzniveau nicht sinkt.
 ## § 9 Löschung und Rückgabe
 
 1. Löscht der Auftraggeber Inhalte oder seine Organisation in der Software, werden die Daten und
-   Dateien sofort gelöscht.
+   Dateien sofort gelöscht. In Scaleway Object Storage bleiben gelöschte Dateien noch 14 Tage als
+   ältere Version erhalten und werden danach endgültig entfernt.
 2. Endet der Vertrag auf andere Weise, löscht der Auftragnehmer die Daten des Auftraggebers
    innerhalb von 30 Tagen, soweit keine gesetzliche Pflicht zur Aufbewahrung besteht.
 3. Aus Backups verschwinden die Daten mit deren turnusmäßigem Ablauf, spätestens nach 6 Monaten.
@@ -139,7 +135,7 @@ Frist möglich.
    [docs.postpin.io/avv](https://docs.postpin.io/avv) abrufbar, frühere Fassungen in der
    Versionsgeschichte dieser Seite auf GitHub.
 2. Änderungen kündigt der Auftragnehmer wie in den Nutzungsbedingungen beschrieben 4 Wochen
-   vorher an. Für neue Unterauftragsverarbeiter gilt § 7 Abs. 4.
+   vorher an. Für neue Unterauftragsverarbeiter gilt § 7 Abs. 3.
 3. Ist eine Bestimmung unwirksam, bleibt der Rest wirksam.
 
 ## Anlage
@@ -149,8 +145,8 @@ Frist möglich.
 ### Vertraulichkeit
 
 - **Serverstandort:** Deutschland, Rechenzentrum der Contabo GmbH. Videos und erzeugte Dateien
-  dort oder in Cloudflare R2 mit EU-Jurisdiktion.
-- **Zutrittskontrolle:** durch Contabo und Cloudflare in den Rechenzentren, siehe deren Verträge
+  in Scaleway Object Storage (Paris, Frankreich) oder auf dem Server.
+- **Zutrittskontrolle:** durch Contabo und Scaleway in den Rechenzentren, siehe deren Verträge
   zur Auftragsverarbeitung und deren technische und organisatorische Maßnahmen.
 - **Zugangskontrolle:**
   - Anmeldung mit E-Mail und Passwort. Passwörter werden nur als Hash gespeichert (scrypt).
@@ -175,7 +171,8 @@ Frist möglich.
   die Organisationen und Freigaben des Nutzers beschränkt.
 - **Verschlüsselung:**
   - Übertragung ausschließlich per TLS.
-  - Videos in R2 werden von Cloudflare verschlüsselt gespeichert.
+  - Videos in Scaleway Object Storage werden von Scaleway verschlüsselt gespeichert (AES-256,
+    jede Datei mit eigenem Schlüssel).
   - Datenträger des Servers, auch für dort gespeicherte Videos: nicht verschlüsselt.
 
 ### Integrität
@@ -194,8 +191,9 @@ Frist möglich.
   Object Storage (EU) gesichert. Aufbewahrt werden die Stände der letzten 7 Tage, 4 Wochen und
   6 Monate. Sie werden verschlüsselt, bevor sie den Server verlassen, und von Scaleway zusätzlich
   verschlüsselt gespeichert.
-- **Videos in Cloudflare R2:** werden von Cloudflare redundant gespeichert und nicht zusätzlich
-  gesichert.
+- **Videos in Scaleway Object Storage:** werden von Scaleway redundant in mehreren
+  Rechenzentren gespeichert und nicht zusätzlich gesichert. Gelöschte und überschriebene Dateien
+  lassen sich 14 Tage lang wiederherstellen.
 - **Updates:** Container-Images werden automatisch aktualisiert (Watchtower).
 
 ### Überprüfung und Datensparsamkeit

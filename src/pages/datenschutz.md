@@ -7,7 +7,7 @@ description: Datenschutzerklärung für postpin.io, docs.postpin.io und die Post
 
 _English: [Privacy Policy](/privacy) (convenience translation; this German version is binding)_
 
-Stand: 12. November 2026
+Stand: 30. November 2026
 
 ## 1. Verantwortlicher
 
@@ -108,16 +108,18 @@ verantwortlich; diese Erklärung gilt nur für postpin.io.
   Vorschaubilder. Metadaten der Originaldatei übernehmen wir nicht in die Vorschauversionen.
 - **Speicherort:** Videos und die daraus erzeugten Dateien liegen in einem Objektspeicher, und
   zwar an einem dieser beiden Orte:
-  - auf unserem Server bei Contabo in Deutschland oder
-  - in Cloudflare R2, dem Objektspeicher der Cloudflare, Inc. (USA), in einem Speicherbereich mit
-    EU-Jurisdiktion, also in Rechenzentren in der EU. Für die Übermittlung siehe Abschnitt 5.
+  - in Scaleway Object Storage, dem Objektspeicher der Scaleway SAS (Paris), in Rechenzentren in
+    Paris, Frankreich, oder
+  - auf unserem Server bei Contabo in Deutschland.
 
-  Welchen der beiden wir nutzen, kann sich je Datei unterscheiden und mit der Zeit ändern. Die
-  Daten bleiben in beiden Fällen in der EU.
+  Derzeit nutzen wir Scaleway. Welchen der beiden wir nutzen, kann sich je Datei unterscheiden und
+  mit der Zeit ändern. Die Daten bleiben in beiden Fällen in der EU.
 
 - **Rolle:** Diese Inhalte verarbeiten wir im Auftrag der Organisation.
 - **Speicherdauer:** bis die Organisation sie löscht. Löscht sie einen Export, ein Projekt oder die
-  ganze Organisation, löschen wir die zugehörigen Dateien sofort.
+  ganze Organisation, löschen wir die zugehörigen Dateien sofort. In Scaleway Object Storage
+  bleiben gelöschte Dateien noch 14 Tage als ältere Version erhalten, damit wir sie nach einem
+  Fehler wiederherstellen können; danach werden sie endgültig entfernt.
 
 ### Share-Links und Gäste
 
@@ -138,8 +140,8 @@ verantwortlich; diese Erklärung gilt nur für postpin.io.
   unseren Server verlassen, und von Scaleway zusätzlich verschlüsselt gespeichert.
 - **Speicherdauer:** Wir behalten die Sicherungen der letzten 7 Tage, 4 Wochen und 6 Monate.
   Gelöschte Daten verschwinden also spätestens nach 6 Monaten auch aus den Backups.
-- **Videos in Cloudflare R2:** Cloudflare speichert sie redundant. Eine zusätzliche Sicherung
-  davon machen wir nicht.
+- **Videos in Scaleway Object Storage:** Scaleway speichert sie redundant in mehreren
+  Rechenzentren und verschlüsselt. Eine zusätzliche Sicherung davon machen wir nicht.
 
 ### Desktop-App und Plugins
 
@@ -182,20 +184,19 @@ Der lokale Speicher bleibt in Ihrem Browser und wird nicht an uns übertragen.
   IP-Adresse. Alle anderen Seiten liefern wir vollständig selbst aus.
 - **Empfänger Ihrer Daten** sind nur unsere Dienstleister:
 
-| Dienstleister                   | Leistung                                           | Ort          |
-| ------------------------------- | -------------------------------------------------- | ------------ |
-| Contabo GmbH, München           | Server, auf dem PostPin läuft, Speicher für Videos | Deutschland  |
-| Cloudflare, Inc., San Francisco | Speicher für Videos (R2), Swagger UI über cdnjs    | EU (R2), USA |
-| Scaleway SAS, Paris             | Versand der E-Mails, Speicher für Backups          | EU           |
-| CrowdSec SAS, Paris             | IP-Adressen erkannter Angreifer                    | Frankreich   |
-| GitHub, Inc., San Francisco     | Hosting der Dokumentation, Updates der Desktop-App | USA          |
+| Dienstleister                   | Leistung                                           | Ort         |
+| ------------------------------- | -------------------------------------------------- | ----------- |
+| Contabo GmbH, München           | Server, auf dem PostPin läuft, Speicher für Videos | Deutschland |
+| Scaleway SAS, Paris             | Speicher für Videos, Versand der E-Mails, Backups  | EU          |
+| Cloudflare, Inc., San Francisco | Swagger UI über cdnjs                              | USA         |
+| CrowdSec SAS, Paris             | IP-Adressen erkannter Angreifer                    | Frankreich  |
+| GitHub, Inc., San Francisco     | Hosting der Dokumentation, Updates der Desktop-App | USA         |
 
 - **Auftragsverarbeitung:** Mit allen Dienstleistern haben wir Verträge nach Art. 28 DSGVO.
 - **Drittländer:** Cloudflare und GitHub sitzen in den USA. Beide sind nach dem EU-US Data Privacy
   Framework zertifiziert; die EU-Kommission hat dafür ein angemessenes Schutzniveau festgestellt
   (Art. 45 DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission aus den
-  Auftragsverarbeitungsverträgen beider Anbieter. Videos, die in R2 liegen, bleiben in Rechenzentren
-  in der EU; als US-Unternehmen kann Cloudflare dennoch Anfragen von US-Behörden unterliegen.
+  Auftragsverarbeitungsverträgen beider Anbieter. Ihre Videos und Inhalte verlassen die EU nicht.
 
 ## 6. Konto löschen
 

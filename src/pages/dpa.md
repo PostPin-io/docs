@@ -12,7 +12,7 @@ This is an English translation of the
 
 :::
 
-Last updated: 12 November 2026
+Last updated: 30 November 2026
 
 between
 
@@ -74,25 +74,20 @@ develop them further as long as the level of protection does not decrease.
 
 1. The Controller approves the following sub-processors:
 
-| Provider                                                         | Service                                                                                 | Place of processing  |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------- |
-| Contabo GmbH, Aschauer Straße 32a, 81549 Munich, Germany         | Server PostPin runs on, including the database and storage for videos and created files | Germany              |
-| Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA | Storage for videos and created files (R2)                                               | EU (EU jurisdiction) |
-| Scaleway SAS, 8 rue de la Ville l'Evêque, 75008 Paris, France    | Sending emails (Transactional Email)                                                    | France               |
-| Scaleway SAS (as above)                                          | Storage for backups (Object Storage)                                                    | EU                   |
-| CrowdSec SAS, Paris, France                                      | Attack detection: IP addresses of detected attackers                                    | France               |
+| Provider                                                      | Service                                                                                 | Place of processing |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------- |
+| Contabo GmbH, Aschauer Straße 32a, 81549 Munich, Germany      | Server PostPin runs on, including the database and storage for videos and created files | Germany             |
+| Scaleway SAS, 8 rue de la Ville l'Evêque, 75008 Paris, France | Sending emails (Transactional Email)                                                    | France              |
+| Scaleway SAS (as above)                                       | Storage for videos and created files and for backups (Object Storage)                   | France              |
+| CrowdSec SAS, Paris, France                                   | Attack detection: IP addresses of detected attackers                                    | France              |
 
-2. Cloudflare, Inc. is based in the USA. The transfer is safeguarded by its certification under
-   the EU-US Data Privacy Framework (Art. 45 GDPR) and additionally by the EU Commission's standard
-   contractual clauses in Cloudflare's data processing agreement. The data is stored in a storage
-   area with EU jurisdiction.
-3. The Processor stores videos and created files either on its server at Contabo or in Cloudflare
-   R2. It may decide and change this per file; both places are approved above and are in the EU. A
-   switch between them is not a new sub-processor within the meaning of para. 4.
-4. The Processor informs the Controller's owners by email in advance about new or replaced
+2. The Processor stores videos and created files either in Scaleway Object Storage or on its
+   server at Contabo. It may decide and change this per file; both places are approved above and
+   are in the EU. A switch between them is not a new sub-processor within the meaning of para. 3.
+3. The Processor informs the Controller's owners by email in advance about new or replaced
    sub-processors. The Controller may object within 14 days. In that case, either party may
    terminate the agreement.
-5. An agreement under Art. 28(4) GDPR is in place with every sub-processor.
+4. An agreement under Art. 28(4) GDPR is in place with every sub-processor.
 
 ## § 8 Assisting the Controller
 
@@ -110,7 +105,8 @@ develop them further as long as the level of protection does not decrease.
 ## § 9 Deletion and return
 
 1. When the Controller deletes content or its organization in the software, the data and files
-   are deleted immediately.
+   are deleted immediately. In Scaleway Object Storage, deleted files are kept as an older version
+   for another 14 days and are then removed for good.
 2. If the agreement ends in any other way, the Processor deletes the Controller's data within 30
    days, unless there is a legal obligation to retain it.
 3. The data disappears from backups as they expire on schedule, after 6 months at the latest.
@@ -142,7 +138,7 @@ information and documentation. On-site audits are possible after notice with a r
    force is available at [docs.postpin.io/avv](https://docs.postpin.io/avv); earlier versions are
    in the version history of that page on GitHub.
 2. The Processor announces changes 4 weeks in advance as described in the Terms of Service. § 7
-   para. 4 applies to new sub-processors.
+   para. 3 applies to new sub-processors.
 3. If a provision is invalid, the remaining provisions stay in effect.
 
 ## Annex
@@ -151,9 +147,9 @@ information and documentation. On-site audits are possible after notice with a r
 
 ### Confidentiality
 
-- **Server location:** Germany, data center of Contabo GmbH. Videos and created files there or in
-  Cloudflare R2 with EU jurisdiction.
-- **Physical access control:** by Contabo and Cloudflare in their data centers, see their data
+- **Server location:** Germany, data center of Contabo GmbH. Videos and created files in Scaleway
+  Object Storage (Paris, France) or on the server.
+- **Physical access control:** by Contabo and Scaleway in their data centers, see their data
   processing agreements and their technical and organizational measures.
 - **System access control:**
   - Sign-in with email and password. Passwords are stored only as a hash (scrypt).
@@ -178,7 +174,8 @@ information and documentation. On-site audits are possible after notice with a r
   the user's organizations and access grants.
 - **Encryption:**
   - Transmission exclusively via TLS.
-  - Videos in R2 are stored encrypted by Cloudflare.
+  - Videos in Scaleway Object Storage are stored encrypted by Scaleway (AES-256, each file with
+    its own key).
   - Server disks, including videos stored there: not encrypted.
 
 ### Integrity
@@ -197,7 +194,9 @@ information and documentation. On-site audits are possible after notice with a r
   Scaleway Object Storage (EU). The backups of the last 7 days, 4 weeks and 6 months are kept.
   They are encrypted before they leave the server and are additionally stored encrypted by
   Scaleway.
-- **Videos in Cloudflare R2:** are stored redundantly by Cloudflare and not backed up separately.
+- **Videos in Scaleway Object Storage:** are stored redundantly in several data centers by
+  Scaleway and not backed up separately. Deleted and overwritten files can be restored for 14
+  days.
 - **Updates:** Container images are updated automatically (Watchtower).
 
 ### Review and data minimization

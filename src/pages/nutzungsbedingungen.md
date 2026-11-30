@@ -7,7 +7,7 @@ description: Nutzungsbedingungen für die gehostete Version von PostPin auf post
 
 _English: [Terms of Service](/terms) (convenience translation; this German version is binding)_
 
-Stand: 12. November 2026
+Stand: 30. November 2026
 
 ## 1. Angebot
 
@@ -28,7 +28,7 @@ Stand: 12. November 2026
    erreicht, sind keine weiteren Uploads möglich.
 3. PostPin ist kein Archiv. Die Originale von Projekten und Medien bewahren die Nutzer selbst
    auf. Der Betreiber sichert die Datenbank und die Videos auf seinem eigenen Server regelmäßig;
-   Videos, die bei Cloudflare R2 liegen, sichert er nicht zusätzlich. Er garantiert nicht, dass
+   Videos, die in Scaleway Object Storage liegen, sichert er nicht zusätzlich. Er garantiert nicht, dass
    sich Daten wiederherstellen lassen. Marker lassen sich jederzeit über die Plugins in die Schnittsoftware
    übernehmen.
 
