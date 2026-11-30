@@ -84,12 +84,13 @@ export const GROUPS: Group[] = [
       {
         id: 'desktop',
         name: 'PostPin Desktop',
-        description: 'Standalone app for Avid Pro Tools, FilmCraft and REAPER',
+        description: 'Standalone app for Avid Pro Tools, FilmCraft, EffectCraft and REAPER',
         icon: {src: '/img/hosts/pro-tools.png'},
         guide: '/plugins/desktop',
         hosts: [
           {name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/desktop'},
           {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},
+          {name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft'},
           {name: 'REAPER', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper'},
         ],
         downloads: [
