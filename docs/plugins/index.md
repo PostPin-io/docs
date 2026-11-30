@@ -2,14 +2,14 @@
 title: Plugins
 sidebar_position: 1
 slug: /plugins
-description: "The PostPin plugins for DaVinci Resolve, Premiere Pro, After Effects, Pro Tools, FilmCraft, EffectCraft and REAPER render your timeline, upload it and sync markers both ways."
+description: "PostPin plugins for Resolve, Premiere Pro, After Effects, Pro Tools, FilmCraft, EffectCraft, REAPER and Baselight: upload your timeline, sync markers both ways."
 ---
 
 # Plugins
 
 The plugins connect [DaVinci Resolve](./resolve.md), [Premiere Pro](./premiere.md),
-[After Effects](./aftereffects.md), [Pro Tools](./desktop.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md) and
-[REAPER](./reaper.md) to PostPin. They
+[After Effects](./aftereffects.md), [Pro Tools](./desktop.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md),
+[REAPER](./reaper.md) and [Baselight](./baselight.md) to PostPin. They
 render the current timeline, upload it as a new export, and sync markers in both directions.
 
 Get them from the [Downloads](../downloads.md) page. All of them share the same window and work

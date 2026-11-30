@@ -1,0 +1,54 @@
+---
+title: Baselight (PostPin Desktop)
+sidebar_label: Baselight
+sidebar_position: 8
+description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: upload your scene for review and sync the notes back as Baselight marks."
+---
+
+# PostPin Desktop for Baselight
+
+[PostPin Desktop](./desktop.md) also works with FilmLight's Baselight. Pick **Baselight** in the
+**Program** menu on the host card. The window and the buttons are the same as for Pro Tools and the
+[Resolve plugin](./resolve.md).
+
+## Requirements
+
+- Baselight on the same Mac. PostPin is tried with Baselight LOOK 7.0.3 on macOS. PostPin Desktop
+  has no Linux version, so Baselight on Linux doesn't work with it.
+- [PostPin Desktop](./desktop.md#install).
+
+## Setting up Baselight
+
+PostPin talks to the running Baselight through FilmLight's scripting interface, FLAPI. To find
+Baselight, PostPin puts a small script, `postpin_baselight.py`, into
+`/Library/Application Support/FilmLight/scripts`. Baselight loads it when it starts, and the script
+tells PostPin where to reach it.
+
+So the first time you pick Baselight, PostPin sets it up and then asks you to start Baselight
+again: "PostPin has set Baselight up. Quit Baselight and start it again." Quit Baselight, start
+it, and open a scene. The host card connects. PostPin updates the script itself with new versions
+of PostPin Desktop.
+
+:::note
+
+PostPin signs in to Baselight with your FLAPI token in `~/Library/Preferences/FilmLight/flapi-token`,
+the one FilmLight's own scripts use. If PostPin says "Baselight didn't let PostPin in", check that
+this file exists.
+
+:::
+
+## Differences to the Resolve plugin
+
+- **A scene is the timeline, its job is the project.** PostPin links the scene that's open in
+  Baselight. The host card shows the scene's name as the timeline and the job's name as the project.
+  Without an open scene the host card says "Open a scene in Baselight first".
+- **Render & Upload renders the whole scene** as an H.264 QuickTime movie with AAC sound, on
+  Baselight's local render queue. It takes the format and colour space from the scene's first
+  deliverable that isn't disabled. The scene's deliverables stay as they were. There are no render
+  presets and no render to disk settings.
+- **Markers are marks.** PostPin markers become marks on the scene's timeline. Their colours are the
+  scene's mark categories, so a marker gets the category with its colour. The title is the first
+  line of the mark's note, the description the lines after it. Baselight can't edit a mark, so
+  PostPin replaces it when the marker changes. A marker before the start of the scene can't be pushed.
+- Each push or removal of markers is one undo step in Baselight.
+- The timeline view on the review screen shows the scene's shots on one track.
