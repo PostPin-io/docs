@@ -59,8 +59,8 @@ covers the whole window and builds what you need for your first review:
 Each form suggests a name, so **Continue** alone is enough. While the export uploads and
 processes, **Open your export** takes you to it. It plays as soon as it's ready.
 
-On the export, the **Your first review** tutorial (not on a phone) shows how to leave a marker, give it a category
-and reply to it. After that, the **PostPin Guides** tour shows where all
+On the export, the **Your first review** tutorial (not on a phone) shows how to leave a marker, give it a category,
+reply to it and close it once it's done. After that, the **PostPin Guides** tour shows where all
 [guides](./guides.md) are.
 
 **Skip tutorial** ends it at any step. A reload goes on where you were. To start it again, use the

@@ -1,7 +1,7 @@
 {
 	"repository": "https://github.com/PostPin-io/postpin",
 	"branch": "main",
-	"commit": "e4f185f561460ac706aba0776b089e2cd922d63a",
-	"commitSubject": "Merge pull request #135 from PostPin-io/feat/desktop-reaper",
-	"syncedAt": "2026-11-27"
+	"commit": "69eae93622098e3d3671ca08f0995a4207845585",
+	"commitSubject": "Merge pull request #149 from PostPin-io/feat/aftereffects-plugin",
+	"syncedAt": "2026-11-30"
 }

@@ -181,15 +181,12 @@ const steps: Record<string, () => Promise<void>> = {
 		// the marker with the longest thread
 		const thread = await newPage("alex@example.com");
 		await thread.goto(reviewUrl());
-		// Respond is in the expanded card
-		await thread
-			.getByText("Hold on the title a beat longer")
-			.first()
-			.locator("xpath=ancestor::*[.//button[@aria-label='Expand marker']][1]")
-			.getByRole("button", { name: "Expand marker" })
-			.click();
-		// exactly "Respond": a looser match also hits a button that opens the edit pane
-		await thread.getByRole("button", { name: "Respond", exact: true }).click();
+		// a click selects the card, one more opens it; Reply is in the open card's footer
+		const card = thread.locator("article", { hasText: "Hold on the title a beat longer" }).first();
+		await card.getByText("Hold on the title a beat longer").first().click();
+		await sleep(300);
+		await card.getByText("Hold on the title a beat longer").first().click();
+		await card.getByRole("button", { name: "Reply", exact: true }).click();
 		await thread.getByPlaceholder("Write a response…").fill("Looks great now, approved from our side.");
 		await sleep(800);
 		await shot(thread, "review-responses");

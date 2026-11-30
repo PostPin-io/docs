@@ -31,7 +31,8 @@ is a quick way to check your [SMTP settings](./configuration.md#email). **Refres
 ## Queues and jobs
 
 The worker processes uploads in two queues. `heavy` runs transcoding and other long jobs, `light`
-runs short ones. For each queue the page shows how many workers are connected and how many jobs are
+runs short ones. A third queue, `maintenance`, runs the daily cleanup and the
+[data migrations](#data-migrations). For each queue the page shows how many workers are connected and how many jobs are
 active, waiting, delayed, failed and completed.
 
 **Jobs** lists jobs by state. Click a job to see its data and, for failed jobs, the error. **Retry**
@@ -42,6 +43,15 @@ isn't running, and failed jobs show why processing stopped.
 
 Once a day at 3:00 (Europe/Berlin), the worker also deletes expired sessions, plugin login codes
 and verification links, and invitations that expired more than 30 days ago.
+
+### Data migrations
+
+Some updates change existing data in a way that needs more than a database migration, for example
+computing the blurred placeholders of thumbnails made before PostPin had them. The worker runs
+these data migrations when it starts, once however many workers you run. **Data migrations** lists
+each with its state (done, running or failed), when it started and how long it took. A failed one
+shows its error; click it to see all of it. It runs again on the next start of the worker. While
+one runs, its progress shows as the `dataMigrations` job in the job list.
 
 ## Storage
 

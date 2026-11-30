@@ -19,12 +19,17 @@ PostPin uses two endpoint settings:
 
 `S3_PUBLIC_ENDPOINT` is optional and falls back to `S3_ENDPOINT`.
 
-- **Bundled rustfs (default compose setup):** `compose.yml` sets `S3_ENDPOINT=http://rustfs:9000`;
+- **Bundled rustfs (default compose setup):** without `S3_ENDPOINT` in `.env`, `compose.yml` uses
+  `http://rustfs:9000`;
   point `S3_PUBLIC_ENDPOINT` at the public URL your reverse proxy serves rustfs on. App and worker talk to
   rustfs over the internal Docker network, so they keep working while your proxy, DNS or TLS
   certificate is still being set up, and large video transfers by the worker never have to leave the host.
-- **External S3 (AWS S3, Cloudflare R2, Backblaze B2, …):** set `S3_ENDPOINT` to the provider's
-  endpoint (leave it empty for AWS) and leave `S3_PUBLIC_ENDPOINT` unset.
+- **External S3 (AWS S3, Cloudflare R2, Backblaze B2, Scaleway, …):** set `S3_ENDPOINT` in `.env`
+  to the provider's endpoint, for AWS too: an empty value falls back to the bundled rustfs. Leave
+  `S3_PUBLIC_ENDPOINT` unset.
+
+Uploads go to S3 in parts of 32 MiB. Some providers, like Scaleway Object Storage, allow only 1000
+parts per upload, so files larger than 1000 × 32 MiB get bigger parts.
 
 On startup PostPin creates the bucket if it does not exist and sets a CORS rule that allows
 `BETTER_AUTH_URL` as origin. If your provider does not allow this via the API, create the bucket and

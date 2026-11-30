@@ -95,7 +95,8 @@ if it differs from the server's. Requests without the header aren't checked.
 `name`, a `frame` and a `categoryId`. `duration` (in frames) makes it a range. New markers without
 one are point markers (`0`), existing ones keep theirs. To update existing markers, pass their PostPin `id`, or an
 `nleId` that you chose yourself. A marker with an `nleId` that PostPin already knows is updated,
-not added again.
+not added again. `resolved: true` closes a marker as done, `false` opens it again; left out, the
+marker stays as it is. Closed markers come back with `resolvedAt` set.
 
 Marker frames are absolute timeline frames. At 24 fps, a timeline that starts at `01:00:00:00`
 begins at frame 86400. An export uploaded in the browser can start at another timecode than the
@@ -113,7 +114,8 @@ These endpoints follow the plugins' sync and are listed in the [reference](#refe
 won't need them for a simple import: use `PUT …/markers`.
 
 Categories come from `GET /api/v1/projects/{projectId}/categories`. `PUT` on the same path
-creates one from `{"name", "color"}`, with the colour as `#RRGGBB`. The markers of
+creates one from `{"name", "color"}`, with the colour as `#RRGGBB`. "Done" can't be a category
+name (HTTP 400), because a `#Done` tag closes markers in the plugins. The markers of
 [share link](../guide/sharing.md#share-links) guests go into a "Guest" category, which PostPin
 creates with the first share link of a project.
 
