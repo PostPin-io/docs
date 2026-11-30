@@ -2,7 +2,7 @@
 title: Downloads
 slug: /downloads
 displayed_sidebar: plugins
-description: "Download PostPin Desktop for Pro Tools, FilmCraft, EffectCraft and REAPER and the plugins for DaVinci Resolve, Premiere Pro and After Effects, for macOS and Windows."
+description: "PostPin Desktop for Pro Tools, FilmCraft, EffectCraft, REAPER and Baselight, and the Resolve, Premiere Pro and After Effects plugins, for macOS and Windows."
 ---
 
 import Downloads from '@site/src/components/Downloads';

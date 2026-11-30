@@ -95,7 +95,7 @@ export const GROUPS: Group[] = [
       {
         id: 'desktop',
         name: 'PostPin Desktop',
-        description: 'Standalone app for Avid Pro Tools, FilmCraft, EffectCraft and REAPER',
+        description: 'Standalone app for Avid Pro Tools, FilmCraft, EffectCraft, REAPER and Baselight',
         icon: {src: '/img/hosts/pro-tools.png'},
         guide: '/plugins/desktop',
         hosts: [
@@ -103,6 +103,7 @@ export const GROUPS: Group[] = [
           {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},
           {name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft'},
           {name: 'REAPER', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper'},
+          {name: 'Baselight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight'},
         ],
         downloads: [
           {os: 'mac', arch: 'Universal', pattern: /^PostPin-Desktop-.+-universal\.dmg$/},
