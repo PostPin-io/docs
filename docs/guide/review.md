@@ -39,6 +39,9 @@ The bar under the video has, from left to right:
 
 Pausing the video sets the speed back to 1×.
 
+When a jump or a seek takes longer than 150 ms, or playback waits for data, the picture dims and a
+loading animation shows until the new frame is there.
+
 **Show Shot Grid** replaces the video with one thumbnail per shot, with the name of its clip and
 its timecode. Click a shot to jump to it. The slider in the corner sets how many shots fit in a
 row; with few of them, the tiles get large and sharp. **Search shots** shows only the shots whose
@@ -98,7 +101,7 @@ of dialogue. On the ruler, a range is a bar with a light tint across the tracks.
 - Drag a range to move it, or drag its ends to change its start or end. With
   <kbd>⌥</kbd>/<kbd>Alt</kbd> held, dragging the diamond at a range's start or end on the ruler
   changes that end instead of moving the range.
-- The ↔ button (**Make it a range**) in the marker's edit pane turns a marker into a one-second
+- The ↔ button (**Make it a range**) in the marker's editor turns a marker into a one-second
   range, and back into a point marker.
 
 The plugins sync ranges with their length, see [Syncing markers](../plugins/index.md#syncing-markers).
@@ -146,17 +149,24 @@ window then shows how many markers it added.
 
 Press <kbd>M</kbd> or click **Add marker at playhead** (◇+) to add a marker at the current frame.
 With an in and an out point set, it becomes a [range](#ranges) and the in and out points are
-cleared. It gets the category you used last, and the edit pane opens.
+cleared. It gets the category you used last and is selected in the editor below the marker list.
 
 <Screenshot name="review-marker" alt="Editing a marker, with a box pointer on the picture" />
 
-In the edit pane (**Edit Marker**) you set the **Title**, the **Description** and the category.
-Changes save as you type. <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> closes the pane. The
-button next to the title field ("When creating a new marker, you can immediately start typing the
-title") puts the cursor into the title of every new marker, so you can type right after pressing
-<kbd>M</kbd>. Your browser remembers the setting. The bin (**Delete marker**) deletes the marker
-right away. Markers you may not edit open as **View Marker**, read-only. In a narrow marker panel,
-the category shrinks to its colour dot.
+In the editor (**Edit Marker**) you set the **Title**, the **Description** and the category of the
+selected marker. Changes save as you type. <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves and
+deselects the marker; outside the fields, <kbd>Esc</kbd> deselects it. The button next to the title field ("When
+creating a new marker, you can immediately start typing the title") puts the cursor into the title
+of every new marker, so you can type right after pressing <kbd>M</kbd>. Your browser remembers the
+setting. The bin (**Delete marker**) deletes the marker right away. Markers you may not edit open
+as **View Marker**, read-only. In a narrow marker panel, the category shrinks to its colour dot.
+Without a selected marker, the editor says **No marker selected**.
+
+To read markers without the editor, fold it away: click its title (**Fold the editor away (E)**)
+or press <kbd>E</kbd>. It becomes a bar below the list with the selected marker's title and
+category colour. Click the bar (**Open the editor (E)**) or press <kbd>E</kbd> again to open it.
+Your browser remembers whether it's folded. While it is, a new marker only opens it when the
+button for typing the title right away is on.
 
 ### Pointers
 
@@ -164,7 +174,7 @@ A pointer is an arrow or a box on the picture that shows what a marker is about,
 shot's background or a logo in the corner. A marker has up to 20 pointers.
 
 1. Open the marker and pause the video on a frame of the marker.
-2. Click the pointer button in the edit pane (**Add a pointer on the picture (P)**) or press
+2. Click the pointer button in the editor (**Add a pointer on the picture (P)**) or press
    <kbd>P</kbd>. A hint over the video says what to do.
 3. Click on the picture to place an arrow there, or drag to draw a box. Hold <kbd>Shift</kbd> to
    draw several in a row. <kbd>Esc</kbd> stops drawing.
@@ -180,16 +190,21 @@ in PostPin; the plugins don't sync them.
 
 ### The marker list
 
-Each card in the list shows the marker's title, or its category if it has no title, with a bar in
-the category colour on the left. The card of a point marker under the playhead is highlighted.
+Each card in the list shows a circle to [close](#closing-markers) the marker, its title, the number
+of replies and its category, with a bar in the category colour on the left. While the video plays,
+the card of the range under the playhead, or of the last marker the playhead passed, is outlined in
+red, and the list scrolls along to it. When you scroll the list yourself, it stops following for a
+few seconds.
 
-- Click a card to select it and open its edit pane. <kbd>⌥</kbd>/<kbd>Alt</kbd> + click also jumps
-  to the marker.
-- The target button on the card jumps to the marker.
-- The arrow button, a double click or <kbd>Enter</kbd> expands the card. It then shows the
-  description, the replies, **Respond**, the category, the author, the date and the timecode.
-  Markers of [share link](./sharing.md#share-links) guests show the guest's name as the author.
-- To move a marker, click its timecode in the expanded card and type a new one. <kbd>Enter</kbd>
+- Click a card to select it and show it in the editor. The playhead stays where it is, so you can
+  look through the markers while you watch. <kbd>⌥</kbd>/<kbd>Alt</kbd> + click jumps to the marker.
+- The target button on the card (**Jump to the marker**) jumps to it.
+- Click the selected card once more, or press <kbd>Enter</kbd>, to open it. It stays open until you
+  click it again. An open card shows who closed it, if it's closed, the description, the replies
+  under **Responses** with their number (click to fold them in or out), the author, the date,
+  **Reply** and the timecode. Markers of [share link](./sharing.md#share-links) guests show the
+  guest's name as the author.
+- To move a marker, click its timecode in the open card and type a new one. <kbd>Enter</kbd>
   saves it, <kbd>Esc</kbd> cancels. Only the people who may edit the marker can change it.
 - A range shows one end at a time. Click the half diamond in front of the timecode to switch
   between its start and its end. Changing the end changes the range's length.
@@ -203,15 +218,40 @@ search or a category filter is active, a button next to it clears all filters. T
 
 - **Filter for Category** shows only markers of the chosen categories.
 - **Sort by** sorts by **Timecode** (the default), **Updated at**, **Created at** or **User**.
-- **Expand All / Collapse All** expands or collapses every card.
+- **Expand All / Collapse All** opens or closes every card.
 - **Export…** saves the markers as a file, see [Exporting markers](#exporting-markers).
+
+### Closing markers
+
+When a marker is taken care of, close it with the circle in front of its title (**Close marker
+(done)**). Closed markers leave the list, and a message says so: "Marker closed · show them with
+the archive button". The archive button next to the search shows how many markers are closed.
+Click it (**Show closed markers**) to show them in the list and on the timeline, faded, with a green
+tint and their title struck through. Click it again to hide them. Your browser remembers the
+choice. When all markers are closed, the list says so and has a **Show closed markers** button.
+
+The circle of a closed marker is ticked. Its tooltip, and the open card, say who closed it ("Closed
+by …"). Click the circle to reopen the marker. <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes
+closing and reopening like any other marker change.
+
+A reply opens a closed marker again, unless it comes from the person who closed it, for example to
+note "fixed in v3", or from someone who may not reopen it.
+
+Members, admins and owners can close and reopen any marker, reviewers only their own.
+[Share link](./sharing.md#share-links) guests close and reopen their own markers, and see "Closed by
+the team" when someone of the team closed one. On a phone, **Close** and **Reopen** are at the top
+of an opened marker.
+
+The plugins sync closed markers with a `#Done` tag, see
+[Syncing markers](../plugins/index.md#syncing-markers).
 
 ### Exporting markers
 
 **Export…** in the **⋯** menu of the marker list opens **Export markers**:
 
 - **Format**: **PDF**, **Excel** or **CSV**. Each marker is a row with timecode in, out and
-  duration (for ranges), category, title, description and author.
+  duration (for ranges), category, title, description and author. Excel and CSV add a **Status**
+  column, "Open" or "Closed"; in a PDF, the title of a closed marker starts with "[Closed]".
 - **Thumbnails**: **Frame with its pointers** adds a picture of each marker's frame, with its
   [pointers](#pointers) drawn on it, in **Small**, **Medium** or **Large**. CSV has no pictures.
   For a PDF, the size sets how many markers fit on a page.
@@ -241,13 +281,19 @@ works between exports and browser windows, for example to carry open notes over 
 version: PostPin keeps what you copied, not your browser. Cut markers are shown faded until you
 paste them; <kbd>Esc</kbd> cancels the cut.
 
-With two or more markers selected, the edit pane changes them together, for example
+With two or more markers selected, the editor changes them together, for example
 **3 markers selected** (team only, not on share links):
 
 - **Category** puts them all into one category. The button next to it creates a new one.
 - **Move** shifts them all: the arrows by a frame or a second, or type a number of frames (`-12`)
   or a timecode (`+00:00:01:00`) and press <kbd>Enter</kbd>.
-- The bin deletes them, **✕** clears the selection.
+- The arrows button opens the selected markers in the list (**Expand the 3 markers**), or closes
+  them if some are open.
+- The tick button closes them as done (**Close 3 markers (done)**). When all of them are closed, it
+  reopens them (**Reopen 3 markers**).
+- The bin deletes them, **✕** (**Deselect (Esc)**) clears the selection.
+
+Like the editor, this pane folds away with its title or <kbd>E</kbd>.
 
 Markers you may not change stay as they are; the pane says how many. It also says how many of the
 selected markers the list's filters hide.
@@ -264,10 +310,10 @@ undoing yours.
 
 ## Replies
 
-Click **Respond** on a marker to open its thread. Type your reply and send it with the button or
-<kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd>. The arrow button goes back to the edit pane.
-The expanded marker card lists the replies under **Responses** with their number. Click
-**Responses** to fold them in or out.
+Click **Reply** in an open marker card to open its thread below the list. Type your reply and send
+it with the button or <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd>. The arrow button (**Back to
+editor**) goes back to the editor. The open marker card lists the replies under **Responses** with
+their number. Click **Responses** to fold them in or out.
 
 <Screenshot name="review-responses" alt="The replies of a marker" />
 
@@ -292,6 +338,7 @@ To manage categories, open a marker and click **New category** next to the categ
 <Screenshot name="categories" alt="The categories of a project" />
 
 - **Search categories** filters the list.
+- No category can be called "Done", in any case: in the plugins, a `#Done` tag closes a marker.
 - Type a name under **New category name** and click **Add** to add a category.
 - Click the colour swatch to change the colour, the pencil to rename a category and the bin to
   delete it. If markers still use the category, PostPin asks which category to move them to:
@@ -351,6 +398,7 @@ These work anywhere on the review screen, except while you type in a field. <kbd
 | <kbd>I</kbd> / <kbd>O</kbd>                         | Set in / out point for the next marker     |
 | <kbd>C</kbd> or <kbd>Shift</kbd> + <kbd>X</kbd>     | Clear in and out point                     |
 | <kbd>P</kbd>                                        | Draw a [pointer](#pointers) for the open marker |
+| <kbd>E</kbd>                                        | Show or fold away the marker editor        |
 | <kbd>⌘</kbd> + scroll                               | Zoom the timeline                          |
 | <kbd>?</kbd>                                        | Show the list of shortcuts                 |
 
@@ -368,7 +416,7 @@ instead, and a tap close to one jumps to it.
 <Screenshot name="review-phone-marker" alt="A marker opened full screen on a phone, with its edit pane" />
 
 - The clock button opens **Jump to time**, where you enter a timecode or frame number.
-- Tap a marker to jump to it. The pencil opens it full screen with its edit pane, its replies and
+- Tap a marker to jump to it. The circle in front of it closes it. The pencil opens it full screen with its edit pane, its replies and
   **Change position**, which moves it to a typed timecode or to the playhead. Swipe left or right
   to go to the next or previous marker, and swipe down to close it.
 - Turn the phone sideways to fill the screen with the video. On an iPhone, **Fullscreen** opens

@@ -17,7 +17,7 @@ those notes back into your timeline as markers.
 ## How it works
 
 1. **Upload from your editor.** The [DaVinci Resolve plugin](../plugins/resolve.md), the
-   [Premiere Pro plugin](../plugins/premiere.md) and [PostPin Desktop](../plugins/desktop.md) (for
+   [Premiere Pro plugin](../plugins/premiere.md), the [After Effects plugin](../plugins/aftereffects.md) and [PostPin Desktop](../plugins/desktop.md) (for
    Pro Tools, [FilmCraft](../plugins/filmcraft.md), [EffectCraft](../plugins/effectcraft.md) and [REAPER](../plugins/reaper.md)) render the current timeline and upload it to PostPin in one click. Each upload becomes a new [export](./concepts.md#exports) of that
    timeline.
 2. **Review in the browser.** Reviewers open the export, play it, and press <kbd>M</kbd> to drop a

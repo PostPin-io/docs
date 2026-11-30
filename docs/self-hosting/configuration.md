@@ -31,6 +31,7 @@ These only configure `compose.yml` itself:
 | `BETTER_AUTH_SECRET` |         | Secret for signing sessions, at least 32 characters. Generate one with `openssl rand -hex 32`. Changing it signs everyone out.                                                                                            |
 | `ADMIN_EMAILS`       | (empty) | Comma-separated emails that get system admin access (`/admin`). Only applies once the address is verified.                                                                                                                |
 | `LANDING_PAGE`       | `false` | `true` shows the PostPin landing page on `/` to visitors who aren't signed in. Off, `/` goes straight to the login.                                                                                                     |
+| `SEO_INDEXING`       | `false` | Off, `/robots.txt` asks crawlers to stay away and every page is sent with `X-Robots-Tag: noindex`, so your instance stays out of search results. `true` lets search engines index the landing page only, with a sitemap at `/sitemap.xml`; share links, the login and the app stay `noindex`. |
 
 ### Legal links
 
@@ -65,7 +66,7 @@ See [Storage and uploads](./storage.md) for how the two endpoints work together.
 
 | Variable              | Default                                     | Description                                                                                                                            |
 | --------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `S3_ENDPOINT`         | _set by compose.yml_ (`http://rustfs:9000`) | Endpoint app and worker use for all S3 operations. Leave empty for AWS S3.                                                             |
+| `S3_ENDPOINT`         | `http://rustfs:9000` (compose.yml)          | Endpoint app and worker use for all S3 operations. Set it in `.env` for an external provider; `compose.yml` falls back to the bundled rustfs. |
 | `S3_PUBLIC_ENDPOINT`  | `S3_ENDPOINT`                               | Endpoint in presigned URLs for browsers and plugins. Required with the bundled rustfs: the public URL your reverse proxy serves it on. |
 | `S3_FORCE_PATH_STYLE` | _set by compose.yml_ (`true`)               | `true` for URLs like `endpoint/bucket/key`, which most self-hosted S3 servers (including rustfs) need.                                 |
 | `S3_ACCESS_KEY`       |                                             | Access key. For the bundled rustfs this also sets its admin user.                                                                      |

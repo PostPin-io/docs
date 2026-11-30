@@ -14,8 +14,8 @@ someone outside the team, like a client, send a [share link](#share-links). It n
 
 | Role         | Can                                                                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Reviewer** | Watch exports, add markers and replies, edit and delete their own markers, add categories and edit or delete the ones they added. Can't use the [plugins](../plugins/index.md).                                        |
-| **Member**   | Everything a reviewer can, plus use the plugins, create, rename and delete projects, timelines and exports, upload, edit and delete anyone's markers and categories, add categories from presets, save category presets and delete their own, invite people and change or revoke their own invitations, create share links and edit or delete their own, and run [screenings](./screening.md). |
+| **Reviewer** | Watch exports, add markers and replies, edit, delete and close their own markers, add categories and edit or delete the ones they added. Can't use the [plugins](../plugins/index.md).                                        |
+| **Member**   | Everything a reviewer can, plus use the plugins, create, rename and delete projects, timelines and exports, upload, edit, delete and close anyone's markers, edit and delete anyone's categories, add categories from presets, save category presets and delete their own, invite people and change or revoke their own invitations, create share links and edit or delete their own, and run [screenings](./screening.md). |
 | **Admin**    | Everything a member can, plus change roles, remove members, revoke anyone's invitations and access, edit or delete anyone's share links, and delete anyone's category presets. |
 | **Owner**    | Everything an admin can, plus rename and delete the organization.                                                                                                        |
 
@@ -140,8 +140,9 @@ Then they get the review screen with the panels the link shows and the note over
 <Screenshot name="share-view" alt="The review screen of a share link" />
 
 - Guests add markers with <kbd>M</kbd> or **Add marker at playhead** like the team, and edit,
-  move and delete their own markers, ranges included. They only see their own markers, not the
-  team's or other guests'.
+  move, delete and [close](./review.md#closing-markers) their own markers, ranges included. They
+  only see their own markers, not the team's or other guests'. When someone of the team closed one
+  of them, it says "Closed by the team".
 - Their markers go into the link's category. They can't pick a category or reply to markers.
   They can copy, cut and paste their markers within the link's export, and undo and redo their
   changes. If the team renames the category, changes its colour or merges it into another, guests

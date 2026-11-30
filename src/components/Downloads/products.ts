@@ -82,6 +82,17 @@ export const GROUPS: Group[] = [
         ],
       },
       {
+        id: 'aftereffects',
+        name: 'PostPin for After Effects',
+        description: 'Panel for Adobe After Effects (Beta)',
+        icon: {src: '/img/hosts/after-effects.png'},
+        guide: '/plugins/aftereffects',
+        downloads: [
+          // a UXP plugin like Premiere's: one .ccx for macOS and Windows
+          {os: ['mac', 'windows'], arch: '', pattern: /^PostPin-AfterEffects-.+\.ccx$/},
+        ],
+      },
+      {
         id: 'desktop',
         name: 'PostPin Desktop',
         description: 'Standalone app for Avid Pro Tools, FilmCraft, EffectCraft and REAPER',

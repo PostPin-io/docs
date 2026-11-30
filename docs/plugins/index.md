@@ -2,13 +2,13 @@
 title: Plugins
 sidebar_position: 1
 slug: /plugins
-description: "The PostPin plugins for DaVinci Resolve, Premiere Pro, Pro Tools, FilmCraft, EffectCraft and REAPER render your timeline, upload it and sync markers both ways."
+description: "The PostPin plugins for DaVinci Resolve, Premiere Pro, After Effects, Pro Tools, FilmCraft, EffectCraft and REAPER render your timeline, upload it and sync markers both ways."
 ---
 
 # Plugins
 
 The plugins connect [DaVinci Resolve](./resolve.md), [Premiere Pro](./premiere.md),
-[Pro Tools](./desktop.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md) and
+[After Effects](./aftereffects.md), [Pro Tools](./desktop.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md) and
 [REAPER](./reaper.md) to PostPin. They
 render the current timeline, upload it as a new export, and sync markers in both directions.
 
@@ -118,7 +118,8 @@ versions (2160p for 4K timelines, 1080p, 720p and 480p) on your computer, with t
 brings along, and uploads them with the render. A separate bar shows the encoding progress. This
 takes load off the server, and the review is ready sooner. If encoding fails, or the server is
 [set up](../self-hosting/configuration.md#transcoding) to encode itself, the plugin leaves the
-streaming versions out and the server encodes them.
+streaming versions out and the server encodes them. The [After Effects plugin](./aftereffects.md)
+always leaves them to the server.
 
 ## Plugin and server versions
 
@@ -186,6 +187,8 @@ nothing changed, the plugin skips the preview and says **Nothing to sync.**
   line of the note as `#Category`, followed by a blank line, except for colour categories like
   "Resolve Blue", where the colour already says it.
 - The marker colour is the editor colour closest to the category colour.
+- A [closed](../guide/review.md#closing-markers) marker gets `#Done` in the same first line, after
+  the category: `#VFX #Done`, or `#Done` alone for colour categories.
 - A marker pulled before is updated in place instead of added twice.
 - Replies stay in PostPin.
 
@@ -199,6 +202,9 @@ Markers go to the selected export, ranges with their length. A marker whose note
 `#Category` line goes into that category, if a blank line follows or a category of that name exists
 in the project (upper and lower case don't matter). Other markers go into a category named after
 their colour, for example "Resolve Blue". PostPin creates missing categories.
+
+A marker with `#Done` in that first line is closed in PostPin, on its own (`#Done`) or after the
+category (`#VFX #Done`). Type it in your editor to close a marker, or remove it to reopen one.
 
 With **Match**, markers that came from this timeline and that you deleted in your editor are
 deleted in PostPin too.
