@@ -106,6 +106,7 @@ export const GROUPS: Group[] = [
           {name: 'Baselight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight'},
           {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},
           {name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft'},
+          {name: 'SoundCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft'},
         ],
         downloads: [
           {os: 'mac', arch: 'Universal', pattern: /^PostPin-Desktop-.+-universal\.dmg$/},

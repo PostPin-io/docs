@@ -29,7 +29,7 @@ link a PostPin project to a project in your editor.
 ## Timelines
 
 A timeline in PostPin stands for one timeline (Resolve), sequence (Premiere Pro, FilmCraft), composition (After Effects, EffectCraft), session
-(Pro Tools), project (REAPER) or scene (Baselight) in your editor. Once
+(Pro Tools, SoundCraft), project (REAPER) or scene (Baselight) in your editor. Once
 linked, the plugin preselects the right PostPin timeline whenever you open that timeline in your
 editor.
 
