@@ -46,11 +46,44 @@
   border-radius: 9px;
 }
 
-.hostIcons {
+/* the programs an app like PostPin Desktop works with, each a link to its install guide */
+.hosts {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.hostsLabel {
+  margin-right: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.2rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  transition: border-color 0.15s;
+}
+
+.host:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.hostIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
 }
 
 .mono {

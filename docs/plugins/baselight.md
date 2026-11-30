@@ -1,7 +1,7 @@
 ---
 title: Baselight (PostPin Desktop)
 sidebar_label: Baselight
-sidebar_position: 8
+sidebar_position: 6
 description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: upload your scene for review and sync the notes back as Baselight marks."
 ---
 

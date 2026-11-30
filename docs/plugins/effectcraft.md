@@ -1,7 +1,7 @@
 ---
 title: EffectCraft (PostPin Desktop)
 sidebar_label: EffectCraft
-sidebar_position: 6
+sidebar_position: 8
 description: "Connect the EffectCraft compositor to PostPin with PostPin Desktop: upload your composition for review and sync the notes back as composition markers."
 ---
 

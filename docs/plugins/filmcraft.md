@@ -1,7 +1,7 @@
 ---
 title: FilmCraft (PostPin Desktop)
 sidebar_label: FilmCraft
-sidebar_position: 5
+sidebar_position: 7
 description: "Connect the FilmCraft editor to PostPin with PostPin Desktop: upload your timeline for review and sync the notes back as markers."
 ---
 
