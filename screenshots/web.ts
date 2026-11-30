@@ -19,12 +19,16 @@ const TIMEOUT = 60_000;
 // one login per user, reused by all steps
 const sessions = new Map<string, any>();
 
-async function newPage(email?: string) {
+// a phone (iPhone 15 size) for the shots of the phone layout
+const PHONE = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
+
+async function newPage(email?: string, device: Partial<typeof PHONE> = {}) {
 	const options = {
 		viewport: { width: 1440, height: 900 },
 		deviceScaleFactor: 2,
 		colorScheme: "light" as const,
 		reducedMotion: "reduce" as const,
+		...device,
 	};
 	if (email && !sessions.has(email)) {
 		const context = await browser.newContext(options);
@@ -190,6 +194,25 @@ const steps: Record<string, () => Promise<void>> = {
 		await sleep(800);
 		await shot(thread, "review-responses");
 		await thread.close();
+	},
+
+	async phone() {
+		// the review screen on a phone: video on top, markers below, a marker opened full screen
+		const page = await newPage("alex@example.com", PHONE);
+		await page.goto(reviewUrl());
+		await page.locator("video").first().waitFor();
+		const marker = page.locator("article", { hasText: "Grade doesn't match" }).first();
+		await marker.waitFor();
+		await sleep(3000); // HLS + thumbnails
+		// a tap jumps to the marker
+		await marker.getByText("Grade doesn't match").click();
+		await sleep(1500);
+		await shot(page, "review-phone", { phone: true });
+		await marker.getByRole("button", { name: "Edit marker" }).click();
+		await page.getByTitle("Change position").first().waitFor();
+		await sleep(800);
+		await shot(page, "review-phone-marker", { phone: true });
+		await page.close();
 	},
 
 	async categories() {

@@ -364,6 +364,9 @@ On a phone, and in browser windows narrower than 1024 pixels, the review screen 
 top and the markers below it. There is no timeline and no shot grid; markers sit on the scrub bar
 instead, and a tap close to one jumps to it.
 
+<Screenshot name="review-phone" alt="The review screen on a phone: the video on top, the marker list below it" />
+<Screenshot name="review-phone-marker" alt="A marker opened full screen on a phone, with its edit pane" />
+
 - The clock button opens **Jump to time**, where you enter a timecode or frame number.
 - Tap a marker to jump to it. The pencil opens it full screen with its edit pane, its replies and
   **Change position**, which moves it to a typed timecode or to the playhead. Swipe left or right

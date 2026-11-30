@@ -1,5 +1,6 @@
 .window,
-.cutout {
+.cutout,
+.phone {
   margin: 1.5rem 0;
 }
 
@@ -84,4 +85,29 @@
 .cutout .image {
   display: block;
   max-width: min(100%, 560px);
+}
+
+/* Phone shots: narrow, with a rounded bezel */
+.phone {
+  display: inline-block;
+  width: min(100%, 260px);
+  margin-right: 1.5rem;
+  vertical-align: top;
+  border: 6px solid #d4d4dc;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(15, 15, 30, 0.12);
+}
+
+[data-theme='dark'] .phone {
+  border-color: #3c3c44;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.phone .image {
+  display: block;
+  width: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }

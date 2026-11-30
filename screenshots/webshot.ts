@@ -14,6 +14,8 @@ export interface ShotInfo {
 	url: string;
 	/** a whole page (shown in a browser frame) or a cutout of one */
 	page: boolean;
+	/** taken on a phone: shown in a phone frame instead of a browser window */
+	phone?: boolean;
 }
 
 function updateManifest(name: string, info: ShotInfo) {
@@ -32,7 +34,7 @@ export type Clip = { x: number; y: number; width: number; height: number };
  * so switching the emulated scheme restyles the same page state without redoing the step.
  * `clip` can be a function, because the cutout may move when the theme changes.
  */
-export async function webShot(page: Page, name: string, opts: { fullPage?: boolean; clip?: Clip | (() => Promise<Clip>) } = {}) {
+export async function webShot(page: Page, name: string, opts: { fullPage?: boolean; clip?: Clip | (() => Promise<Clip>); phone?: boolean } = {}) {
 	fs.mkdirSync(dir, { recursive: true });
 	await page.waitForLoadState("networkidle");
 	await sleep(500); // thumbnails and fonts settle a moment after network idle
@@ -45,6 +47,6 @@ export async function webShot(page: Page, name: string, opts: { fullPage?: boole
 	}
 	await page.emulateMedia({ colorScheme: "light" });
 	const url = new URL(page.url());
-	updateManifest(name, { url: url.pathname + url.search, page: !opts.clip });
+	updateManifest(name, { url: url.pathname + url.search, page: !opts.clip, ...(opts.phone && { phone: true }) });
 	console.log(`  web/${name}.png (+ dark)`);
 }
