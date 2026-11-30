@@ -41,6 +41,21 @@ lives in `source.json`. Never document features that only exist on feature branc
 - `screenshots/`: Playwright script, demo seed and the throwaway backing services
   (`compose.yml`, own project name and ports, nothing persisted).
 
+## A new editor
+
+When a sync brings a newly supported editing program (a new adapter in
+`packages/desktop/src/adapters/` or a new `packages/plugin-*`), every page that lists the programs
+needs it. The main repo has the whole list in `docs/adding-an-editor.md`. Here:
+
+- `docs/plugins/<id>.md`: a page of its own, with a `description:`
+- `docs/plugins/index.md`, `docs/guide/index.md`, `docs/guide/concepts.md` (what a timeline is
+  called in that program), `docs/guide/guides.md` (the install tutorials and the plugin question)
+- `docs/downloads.md` (`description:`), `src/components/Downloads/products.ts`, and its logo in
+  `static/img/hosts/<icon>.png`, copied from `packages/plugin-core/src/ui/logos/`
+- the list of programs under "Layout" above
+
+Check with `grep -rn "EffectCraft" docs src` that no list of programs was missed.
+
 ## Search engines
 
 Every page in `docs/` has a `description:` in its frontmatter: one sentence of 100–160
