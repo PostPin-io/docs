@@ -1,13 +1,13 @@
 ---
 title: Baselight (PostPin Desktop)
 sidebar_label: Baselight
-sidebar_position: 8
+sidebar_position: 6
 description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: upload your scene for review and sync the notes back as Baselight marks."
 ---
 
 # PostPin Desktop for Baselight
 
-[PostPin Desktop](./desktop.md) also works with FilmLight's Baselight. Pick **Baselight** in the
+[PostPin Desktop](./protools.md) also works with FilmLight's Baselight. Pick **Baselight** in the
 **Program** menu on the host card. The window and the buttons are the same as for Pro Tools and the
 [Resolve plugin](./resolve.md).
 
@@ -15,7 +15,7 @@ description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: uploa
 
 - Baselight on the same Mac. PostPin is tried with Baselight LOOK 7.0.3 on macOS. PostPin Desktop
   has no Linux version, so Baselight on Linux doesn't work with it.
-- [PostPin Desktop](./desktop.md#install).
+- [PostPin Desktop](./protools.md#install).
 
 ## Setting up Baselight
 

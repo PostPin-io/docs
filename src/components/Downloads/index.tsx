@@ -78,30 +78,19 @@ function ProductIcon({product}: {product: Product}) {
   return <Icon name={product.icon.name} className={clsx(styles.productIcon, styles.mono)} />;
 }
 
-/** The app icons of an app like PostPin Desktop's hosts, one below the other */
-function HostIcons({hosts}: {hosts: Host[]}) {
+/** "Works with" and the hosts of an app like PostPin Desktop, each linking to its install guide */
+function HostList({hosts}: {hosts: Host[]}) {
   const {withBaseUrl} = useBaseUrlUtils();
   return (
-    <div className={styles.hostIcons}>
+    <div className={styles.hosts}>
+      <span className={styles.hostsLabel}>Works with</span>
       {hosts.map((host) => (
-        <img key={host.name} src={withBaseUrl(host.icon)} alt="" className={styles.productIcon} />
+        <Link key={host.name} to={host.guide} className={styles.host} title={`Install guide for ${host.name}`}>
+          <img src={withBaseUrl(host.icon)} alt="" className={styles.hostIcon} />
+          {host.name}
+        </Link>
       ))}
     </div>
-  );
-}
-
-/** "Install guide: Pro Tools · FilmCraft" */
-function HostGuides({hosts}: {hosts: Host[]}) {
-  return (
-    <>
-      Install guide:{' '}
-      {hosts.map((host, i) => (
-        <span key={host.name}>
-          {i > 0 && ' · '}
-          <Link to={host.guide}>{host.name}</Link>
-        </span>
-      ))}
-    </>
   );
 }
 
@@ -119,7 +108,7 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
   return (
     <div className={styles.product}>
       <div className={styles.info}>
-        {product.hosts ? <HostIcons hosts={product.hosts} /> : <ProductIcon product={product} />}
+        <ProductIcon product={product} />
         <div>
           <div className={styles.name}>{product.name}</div>
           <div className={styles.description}>{product.description}</div>
@@ -132,12 +121,6 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
             ) : (
               'Not released yet'
             )}
-            {product.hosts && (
-              <>
-                {' · '}
-                <HostGuides hosts={product.hosts} />
-              </>
-            )}
             {!product.link && !product.hosts && (
               <>
                 {' · '}
@@ -145,6 +128,7 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
               </>
             )}
           </div>
+          {product.hosts && <HostList hosts={product.hosts} />}
         </div>
       </div>
       <div className={styles.buttons}>

@@ -1,13 +1,13 @@
 ---
 title: FilmCraft (PostPin Desktop)
 sidebar_label: FilmCraft
-sidebar_position: 5
+sidebar_position: 7
 description: "Connect the FilmCraft editor to PostPin with PostPin Desktop: upload your timeline for review and sync the notes back as markers."
 ---
 
 # PostPin Desktop for FilmCraft
 
-[PostPin Desktop](./desktop.md) also works with FilmCraft, the editor from ArtCraft. Pick
+[PostPin Desktop](./protools.md) also works with FilmCraft, the editor from ArtCraft. Pick
 **FilmCraft** in the **Program** menu on the host card. The window and the buttons are the same as
 for Pro Tools and the [Resolve plugin](./resolve.md).
 
@@ -15,7 +15,7 @@ for Pro Tools and the [Resolve plugin](./resolve.md).
 
 - FilmCraft installed on the same computer, in the default location: `/Applications` or
   `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\FilmCraft` on Windows.
-- [PostPin Desktop](./desktop.md#install).
+- [PostPin Desktop](./protools.md#install).
 
 ## Connecting
 

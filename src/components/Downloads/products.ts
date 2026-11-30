@@ -30,8 +30,8 @@ export interface Product {
   /** a monochrome icon in currentColor, or an image in static/ (host app icons) */
   icon: {name: IconName} | {src: string};
   /**
-   * For an app that works with several hosts (PostPin Desktop): their app icons, one below the
-   * other, instead of `icon`, and an install guide each instead of `guide`
+   * For an app that works with several hosts (PostPin Desktop): a row of them under the
+   * description, each with its app icon and install guide, instead of `guide`
    */
   hosts?: Host[];
   guide: string;
@@ -95,15 +95,17 @@ export const GROUPS: Group[] = [
       {
         id: 'desktop',
         name: 'PostPin Desktop',
-        description: 'Standalone app for Avid Pro Tools, FilmCraft, EffectCraft, REAPER and Baselight',
-        icon: {src: '/img/hosts/pro-tools.png'},
-        guide: '/plugins/desktop',
+        description: 'Standalone app that runs next to the programs below',
+        // the app's own icon (plugin-electron/assets/icon.png in the main repo, 128 px)
+        icon: {src: '/img/postpin-desktop.png'},
+        guide: '/plugins/protools',
         hosts: [
-          {name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/desktop'},
-          {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},
-          {name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft'},
+          // the professional programs first, the ArtCraft apps after them
+          {name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools'},
           {name: 'REAPER', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper'},
           {name: 'Baselight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight'},
+          {name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft'},
+          {name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft'},
         ],
         downloads: [
           {os: 'mac', arch: 'Universal', pattern: /^PostPin-Desktop-.+-universal\.dmg$/},
