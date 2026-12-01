@@ -46,44 +46,75 @@
   border-radius: 9px;
 }
 
-/* the programs an app like PostPin Desktop works with, each a link to its install guide */
-.hosts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
+/* the program tiles: the page asks for the visitor's program first */
+.programs {
+  display: grid;
+  /* 3 × 3 for the nine programs, 2 columns on a phone */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-.hostsLabel {
-  margin-right: 0.15rem;
-  font-size: 0.8rem;
+@media (max-width: 600px) {
+  .programs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.program {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-card-background-color);
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.program:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.programChosen,
+.programChosen:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 1px var(--ifm-color-primary);
+}
+
+.programIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+/* its maker, and the name under it */
+.programText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.programVendor {
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--ifm-color-emphasis-700);
 }
 
-.host {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.55rem 0.15rem 0.2rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ifm-font-color-base);
-  transition: border-color 0.15s;
-}
-
-.host:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-font-color-base);
-  text-decoration: none;
-}
-
-.hostIcon {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
+/* the other programs PostPin Desktop works with */
+.alsoFor {
+  padding: 0.6rem 1.25rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
 }
 
 .mono {
@@ -165,7 +196,7 @@
   align-items: center;
   justify-content: center;
   /* about the height of the list, which depends on how the buttons wrap */
-  min-height: 512px;
+  min-height: 400px;
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 10px;
   color: var(--ifm-color-emphasis-600);
@@ -174,7 +205,7 @@
 
 @media (max-width: 600px) {
   .placeholder {
-    min-height: 750px;
+    min-height: 640px;
   }
 }
 
