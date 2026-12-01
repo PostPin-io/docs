@@ -154,13 +154,16 @@ function ProductRow({
 }
 
 const PARAM = 'program';
+/** chosen when the URL names none, or one that doesn't exist */
+const DEFAULT_PROGRAM = 'resolve';
 
 /** The program tiles, then the downloads for the chosen one. The choice is in the URL. */
 function ProgramPicker({releases, platform}: {releases: Release[]; platform: Platform}) {
   const {withBaseUrl} = useBaseUrlUtils();
   const location = useLocation();
   const history = useHistory();
-  const chosen = PROGRAMS.find((p) => p.id === new URLSearchParams(location.search).get(PARAM));
+  const id = new URLSearchParams(location.search).get(PARAM) ?? DEFAULT_PROGRAM;
+  const chosen = PROGRAMS.find((p) => p.id === id) ?? PROGRAMS.find((p) => p.id === DEFAULT_PROGRAM)!;
 
   const choose = (program: Program) => {
     const search = new URLSearchParams(location.search);
@@ -169,9 +172,9 @@ function ProgramPicker({releases, platform}: {releases: Release[]; platform: Pla
     history.replace({...location, search: `?${search}`});
   };
 
-  const product = chosen && PRODUCTS[chosen.product];
+  const product = PRODUCTS[chosen.product];
   // the other programs the same download covers, e.g. PostPin Desktop's
-  const alsoFor = chosen ? PROGRAMS.filter((p) => p.product === chosen.product && p !== chosen) : [];
+  const alsoFor = PROGRAMS.filter((p) => p.product === chosen.product && p !== chosen);
 
   return (
     <section>
@@ -187,24 +190,20 @@ function ProgramPicker({releases, platform}: {releases: Release[]; platform: Pla
             onClick={() => choose(program)}>
             <img src={withBaseUrl(program.icon)} alt="" className={styles.programIcon} />
             <span className={styles.programText}>
-              <span>{program.name}</span>
               <span className={styles.programVendor}>{program.vendor}</span>
+              <span>{program.name}</span>
             </span>
           </button>
         ))}
       </div>
-      {product ? (
-        <div className={styles.list}>
-          <ProductRow product={product} program={chosen} releases={releases} platform={platform} />
-          {alsoFor.length > 0 && (
-            <div className={styles.alsoFor}>
-              The same app also works with {listOf(alsoFor.map((p) => p.name))}.
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className={styles.choose}>Choose your program to see its downloads.</div>
-      )}
+      <div className={styles.list}>
+        <ProductRow product={product} program={chosen} releases={releases} platform={platform} />
+        {alsoFor.length > 0 && (
+          <div className={styles.alsoFor}>
+            The same app also works with {listOf(alsoFor.map((p) => p.name))}.
+          </div>
+        )}
+      </div>
     </section>
   );
 }
