@@ -1,13 +1,14 @@
 ---
 title: Reviewing an export
 sidebar_position: 5
-description: "Review a cut in PostPin: frame-accurate markers on the player and timeline, replies, categories, keyboard shortcuts and PDF, Excel or CSV exports."
+description: "Review a cut in PostPin: frame-accurate markers, replies, vertical video with Reels and TikTok safe zones, subtitles, and PDF, Excel, EDL or SRT exports."
 ---
 
 # Reviewing an export
 
 The review screen has the player and the timeline on the left and the markers on the right. Drag
 the divider between them to resize the panes. PostPin remembers the layout in your browser.
+[Vertical video](#vertical-video) gets a layout of its own, with the video on the left.
 
 <Screenshot name="review" alt="The review screen" />
 
@@ -28,14 +29,31 @@ The bar under the video has, from left to right:
 - **Add marker at playhead** (◇+), in the colour of the category new markers get
 - **Jump to previous/next Marker**, and play/pause
 - while processing runs, the [processing](#processing) indicator
-- for [web uploads](#estimated-cuts), the scissors button for the estimated cuts. For uploads from
-  a plugin, the document button to [import markers](#importing-an-edl-or-fcpxml).
+- **Mute** / **Unmute** (not on phones)
+- the gear (**Playback settings**), see below
+- the **⋯** (**Cuts and import**): the [cut detection](#estimated-cuts) and the imports of a
+  [timeline, markers](#importing-an-edl-or-fcpxml) or [subtitles](#subtitles). Not in share links.
+- **Fullscreen**
 - the timeline size. The button cycles through **Compact Timeline** (one lane for video and one
   for audio), **Hide Timeline** and **Show Timeline** (all tracks).
-- the quality: **Auto** picks the streaming version that fits your connection and the size of the
+- **Show Shot Grid**
+
+**Playback settings** only change what you see and hear, in your browser. A setting that doesn't
+apply right now stays in the popover, greyed out with the reason. While the quality, the subtitles
+or the safe zone isn't on its default, the gear is tinted.
+
+- **Volume**: a slider, and the speaker button to mute. On phones, use the phone's buttons. During
+  a [screening](./screening.md), only mute reaches the screening window.
+- **Quality**: **Auto** picks the streaming version that fits your connection and the size of the
   player, or choose one yourself: 1080p, 720p or 480p, and 2160p for uploads in 4K. An upload
-  doesn't get versions larger than itself.
-- mute, **Fullscreen** and **Show Shot Grid**
+  doesn't get versions larger than itself. The versions are named by the short side, so a vertical
+  1080×1920 video plays in 1080p.
+- **Subtitles**: **Off**, or **On** to show the export's [subtitles](#subtitles) over the video.
+  With several subtitle tracks, pick one by its name.
+- **Safe zone**: **Off**, **Reels** or **TikTok** draws the app's interface over a
+  [vertical video](#safe-zones). Only for vertical video.
+
+Your browser remembers the volume, the quality, the safe zone and whether subtitles are on.
 
 Pausing the video sets the speed back to 1×.
 
@@ -74,6 +92,35 @@ steps PostPin works through. After that, a small round indicator in the bar unde
 the remaining steps, and a red cross if a step failed. Click it to see the steps and the reason a
 step failed. You can start reviewing before processing has finished.
 
+## Vertical video
+
+PostPin reviews vertical video, for example for Reels, TikTok or Shorts, upright. Phone videos are
+turned by the rotation the phone saved with them. The thumbnails on the export list, the preview
+images on the ruler and the shots in the shot grid are in portrait, too.
+
+On a computer, exports with a portrait picture (narrower than 9:10, so 9:16 and 4:5 but not
+square) open in a layout of their own: the video takes the full height on the left, and the markers and the timeline
+share the column beside it. The bar under the video sits on top of the timeline there. With enough
+room, the marker list and the editor stand side by side, and the editor folds away to the right.
+
+The layout button in the header switches between video on the left and video on top, and so does
+<kbd>L</kbd>. Its tooltip says which layout is on, for example "Video on the left. Switch to video on
+top (L)". Landscape video can use the layout with the video on the left as well. Your browser
+remembers the choice separately for vertical and landscape video. [Share link](./sharing.md#share-links) guests can switch too, for their visit. The
+button isn't there on phones or while you run a [screening](./screening.md).
+
+On a phone held upright, vertical video fills the screen, see [On a phone](#on-a-phone).
+
+### Safe zones
+
+To check what the apps' buttons and captions cover, the player draws Instagram's or TikTok's
+interface over a vertical video: choose **Reels** or **TikTok** under **Safe zone** in the
+[playback settings](#player), or press <kbd>S</kbd> to step through **Off**, **Reels** and
+**TikTok**. The picture then sits in a 9:16 phone screen as the app would show it, with the app's
+header, action buttons, caption and tab bar, and the safe zone outlined. Keep text and faces inside
+it. Your browser remembers the choice for the next vertical video. Landscape video has no safe
+zones.
+
 ## Timeline
 
 Under the player, PostPin draws the timeline as it was in your editor when you uploaded it, with
@@ -101,8 +148,11 @@ of dialogue. On the ruler, a range is a bar with a light tint across the tracks.
 - Drag a range to move it, or drag its ends to change its start or end. With
   <kbd>⌥</kbd>/<kbd>Alt</kbd> held, dragging the diamond at a range's start or end on the ruler
   changes that end instead of moving the range.
-- The ↔ button (**Make it a range**) in the marker's editor turns a marker into a one-second
-  range, and back into a point marker.
+- The ↔ button (**Make it a range**) in the marker's editor asks for the **Length of the range** in
+  seconds, for example `2` or `1.5` (`1,5` works too). **Make range** or <kbd>Enter</kbd> turns the
+  marker into a range of that length, or shorter where the timeline ends. Your browser remembers
+  the length for the next range. On a range, the same button (**Make it a point marker**) turns it
+  back into a point marker.
 
 The plugins sync ranges with their length, see [Syncing markers](../plugins/index.md#syncing-markers).
 
@@ -110,40 +160,72 @@ The plugins sync ranges with their length, see [Syncing markers](../plugins/inde
 
 A [web upload](./projects.md#upload-from-the-browser) without timeline data has no timeline from an
 editor. PostPin estimates one from the picture: one video track, split into shots where the picture
-changes. The scissors button under the video says so. Its window, **Estimate Cuts**, sets how
-**Sensitive**, **Medium** or **Insensitive** the detection is, or **No cuts** for one clip over
-the whole video. PostPin then rebuilds the shots and their images. Members, admins and owners can
-change this once processing is done. If cut detection was off for the upload, only **No cuts** is
-available.
+changes. The **⋯** under the video (**Cuts and import**) shows it under **Cut detection**: how many
+video clips on how many tracks, and how **Sensitive**, **Medium** or **Insensitive** the detection
+is, or **No cuts** for one clip over the whole video. Pick another one, and PostPin rebuilds the
+shots and their images. Members, admins and owners can change this once processing is done. If cut
+detection was off for the upload, only **No cuts** is available ("Cut detection was off.").
 
-If the upload came with an EDL or FCPXML, the timeline comes from that file instead. The button
-then shows a document icon, and its window, **Import Timeline or Markers**, says how many clips and
-tracks the timeline has. If it was the wrong file, members, admins and owners can go back to
-estimated cuts there: pick a sensitivity under **Or detect the cuts from the video** and confirm
-with **Replace**. Markers imported from the file stay.
+If the upload came with an EDL or FCPXML, the timeline comes from that file instead, and the section
+is called **Timeline from the EDL** (or FCPXML). If it was the wrong file, members, admins and owners
+can go back to estimated cuts there: pick a sensitivity under "Or detect the cuts from the video"
+and confirm with **Replace**. Markers imported from the file stay. If PostPin couldn't use the file
+that came with the upload, a dot on the **⋯** says so, and the menu gives the reason.
+
+For uploads from a plugin, the timeline comes from your editor, and the cut detection is greyed out
+("The plugin brings the timeline").
 
 ### Importing an EDL or FCPXML
 
 You can bring the timeline or the markers of an editing software into an export later, for example
 from a colleague who works without a plugin. PostPin reads CMX3600 EDLs and FCPXML files (also
-`.fcpxmld` bundles). The import is not available on phones or in share links.
+`.fcpxmld` bundles). **Import from a file** in the **⋯** menu has:
 
-- On a **web upload**, the window of the scissors or document button has a drop zone: **Drop an EDL
-  or FCPXML here or click to choose one**. A file with video clips replaces the timeline, and its
-  markers come along. Only members, admins and owners can replace the timeline; for everyone else,
-  only the markers of the file are imported.
-- On an **upload from a plugin**, the document button under the video (**Import markers from an EDL
-  or FCPXML**) imports the markers of a file. The timeline from your editor stays as it is.
+- **Timeline**: the clips of the file become the timeline of a web upload, exact cuts instead of
+  estimated ones, and its markers come along. Members, admins and owners, once the video is
+  processed. Uploads from a plugin keep the timeline from your editor.
+- **Markers**: only the markers of the file are added to the export, on any upload. Everyone who
+  can add markers can import them.
+- **Subtitles**: see [Subtitles](#subtitles).
 
-You can also drop a file on the button itself, which imports it right away. Everyone who can add
-markers can import them.
+Each opens a window with a drop zone: **Drop an EDL or FCPXML here or click to choose one**. You can
+also drop a file on the **⋯** itself, which imports it right away: a file with video clips as the
+timeline, where you may replace it, otherwise its markers. An entry you can't use right now is
+greyed out with the reason, for example "Needs the upload right" or "Once the video is processed".
+The import is not available on phones or in share links.
 
-<Screenshot name="marker-import" alt="Importing markers from an EDL or FCPXML" />
+<Screenshot name="marker-import" alt="The ⋯ menu with cut detection and the import of a timeline, markers or subtitles" />
 
 Imported markers keep their position, length, name and note. Their category follows their colour or
 type in the file, for example "Resolve Blue", "Avid Red" or "Final Cut To-do"; PostPin creates
 missing categories. Importing the same file again skips the markers that are already there. The
 window then shows how many markers it added.
+
+### Subtitles
+
+**Subtitles** under **Import from a file** in the **⋯** menu reads an SRT or WebVTT file, from web
+uploads and plugin uploads alike. Drop it on **Drop an SRT or WebVTT here or click to choose one**
+(or on the **⋯**). The window shows the file with the number of subtitles and the timecodes of the
+first and the last one before anything is imported. **Choose another** picks a different file.
+**Import as** decides what the subtitles become:
+
+- **Subtitles**: a subtitle track of the export, shown over the bottom of the picture. Switch them
+  on under **Subtitles** in the [playback settings](#player). Everyone who watches the export sees
+  them, [share link](./sharing.md#share-links) guests too. In the full timeline, each track gets a
+  lane of its own above the video tracks; click a subtitle there to jump to it. Subtitles past the
+  end of the video are left out. Members, admins and owners add subtitle tracks, once the video is
+  processed. The window lists the tracks under **Subtitles on this export**; the bin (**Remove these
+  subtitles**) takes one off the export for everyone.
+- **Markers**: every subtitle becomes a marker. **Markers as** **Points** sets a marker at the
+  start of each subtitle, **Ranges** one from its in to its out. A subtitle that starts with a
+  category in brackets, like "[Color] Warmer", goes into that category, as the
+  [marker export](#exporting-markers) writes it; the others go into a "Subtitles" category. A
+  subtitle without a category becomes the title of its marker; a long one is cut short, with the
+  whole text in the description. Everyone who can add markers can import them, and importing the
+  same file again adds nothing twice.
+
+**Add _n_ subtitles** or **Add _n_ markers** imports them. Subtitles timed from 00:00:00 land at the
+start of the timeline, also when it starts at 01:00:00:00. Files in Windows-1252 keep their umlauts.
 
 ## Markers
 
@@ -249,17 +331,36 @@ The plugins sync closed markers with a `#Done` tag, see
 
 **Export…** in the **⋯** menu of the marker list opens **Export markers**:
 
-- **Format**: **PDF**, **Excel** or **CSV**. Each marker is a row with timecode in, out and
-  duration (for ranges), category, title, description and author. Excel and CSV add a **Status**
-  column, "Open" or "Closed"; in a PDF, the title of a closed marker starts with "[Closed]".
+- **Format**, in two groups:
+  - **List**, to read and pass around: **PDF**, **Excel** or **CSV**. Each marker is a row with
+    timecode in, out and duration (for ranges), category, title, description and author. Excel and
+    CSV add a **Status** column, "Open" or "Closed"; in a PDF, the title of a closed marker starts
+    with "[Closed]".
+  - **For the NLE**: **EDL**, **SRT** or **WebVTT**, see below.
 - **Thumbnails**: **Frame with its pointers** adds a picture of each marker's frame, with its
-  [pointers](#pointers) drawn on it, in **Small**, **Medium** or **Large**. CSV has no pictures.
-  For a PDF, the size sets how many markers fit on a page.
+  [pointers](#pointers) drawn on it, in **Small**, **Medium** or **Large**. Only PDF and Excel have
+  pictures. For a PDF, the size sets how many markers fit on a page.
 - **Markers**: **All, by timecode**, **As in the panel** (with its search, filters and sorting),
-  or **Only selected** when markers are selected.
+  or **Only selected** when markers are selected. EDL and subtitles are always in timecode order,
+  so only the panel's search and filters count for them.
 
-**Export** grabs the frames from the video in your browser and downloads the file. Your browser
-remembers the choices for the next export.
+**Export _n_ markers** grabs the frames from the video in your browser and downloads the file. Your
+browser remembers the choices for the next export.
+
+**EDL** writes the markers as timeline markers for DaVinci Resolve, without a plugin: in Resolve's
+Media Pool, right-click the timeline → **Timelines** → **Import** → **Timeline Markers from EDL**.
+The markers land in that timeline at their timecode. Each one takes the Resolve marker colour
+closest to its category, the same one the [Resolve plugin](../plugins/resolve.md) picks, and its
+name carries the category, title and description, as such an EDL has no notes. Markers past 24
+hours of timecode are left out.
+
+**SRT** and **WebVTT** write the markers as subtitles, for a player or an editor that shows them
+over the picture. Every marker becomes a subtitle with "[Category] Title" over its description,
+timed from 00:00:00 of the video, whatever timecode the timeline starts at: a point marker for a
+second, a range from its in to its out. Overlapping markers stay overlapping. Markers outside the
+video are left out, and the dialog says how many. The button then says **Export _n_ subtitles**.
+[Imported as markers](#subtitles) again, the file brings the markers back on the same frames, in
+the same categories, with the same titles and descriptions.
 
 ### Selecting, copying and deleting markers
 
@@ -389,6 +490,8 @@ These work anywhere on the review screen, except while you type in a field. <kbd
 | <kbd>Space</kbd>                                    | Play / pause                               |
 | <kbd>+</kbd> / <kbd>-</kbd>                         | Faster / slower                            |
 | <kbd>F</kbd>                                        | Fullscreen                                 |
+| <kbd>L</kbd>                                        | Video on top / on the left ([layout](#vertical-video)) |
+| <kbd>S</kbd>                                        | [Safe zones](#safe-zones) for Reels / TikTok (vertical video) |
 | <kbd>←</kbd> / <kbd>→</kbd>                         | Previous / next marker                     |
 | <kbd>↑</kbd> / <kbd>↓</kbd>                         | Previous / next cut                        |
 | <kbd>⌘</kbd> + <kbd>←</kbd> / <kbd>→</kbd>          | One frame back / forward                   |
@@ -419,5 +522,29 @@ instead, and a tap close to one jumps to it.
 - Tap a marker to jump to it. The circle in front of it closes it. The pencil opens it full screen with its edit pane, its replies and
   **Change position**, which moves it to a typed timecode or to the playhead. Swipe left or right
   to go to the next or previous marker, and swipe down to close it.
+- The gear opens the [playback settings](#player) as a sheet along the bottom. The volume is the
+  phone's own. The imports in the **⋯** menu need a computer.
 - Turn the phone sideways to fill the screen with the video. On an iPhone, **Fullscreen** opens
   the system player, which doesn't show markers.
+
+### Vertical video on a phone
+
+A [vertical video](#vertical-video) on a phone held upright fills the screen, like in the apps it
+is made for. The header, the marker at the playhead, a slim scrub bar with the markers on it and a
+column of buttons float over the picture, and fade while the video plays until you touch the
+screen. A tap on the picture plays and pauses. Drag along the scrub bar to see preview images.
+
+The buttons on the right, from top to bottom:
+
+- **Add marker at playhead** sets a marker without opening it, so you can set the next one right
+  away.
+- **Add marker with note** sets a marker and opens it, ready to type its title.
+- **Markers**, with the number of open markers, draws the marker list up from the bottom as a
+  sheet, while the video keeps playing above it. Drag the handle to make it full height or smaller,
+  tap the handle to switch between half and full height, and tap the picture above it to put it
+  away. A play button over the picture plays and pauses while the sheet is open.
+- the gear, the [playback settings](#player)
+- **Fullscreen**
+
+Tap the marker at the playhead to open it. With a [safe zone](#safe-zones) on, only the safe area
+is outlined here, as PostPin's own buttons stand where the app's would.

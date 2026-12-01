@@ -49,7 +49,7 @@ Guides you start from this page run even while guides are switched off.
 | **Installing the Resolve plugin** | Install the PostPin plugin in DaVinci Resolve Studio on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
 | **Installing the Premiere Pro plugin** | Install the PostPin panel in Premiere Pro on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
 | **Installing the After Effects plugin** | Install the PostPin panel in After Effects on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
-| **Installing PostPin Desktop** | Install PostPin Desktop for Pro Tools, REAPER, Baselight, FilmCraft, EffectCraft or SoundCraft on macOS or Windows, connect it and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
+| **Installing PostPin Desktop** | Install PostPin Desktop for Pro Tools, REAPER, Baselight, FilmCraft, EffectCraft or SoundCraft on macOS, Windows or Linux, connect it and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
 | **Using the plugin** | The plugin's panel: where exports go, and markers from PostPin into your program and back. | On its own on the dashboard once a plugin is signed in and an export has markers, or right after an install tutorial. | Member |
 
 The install tutorials pick your operating system and let you switch to the other one. They notice

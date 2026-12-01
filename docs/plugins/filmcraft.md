@@ -14,7 +14,8 @@ for Pro Tools and the [Resolve plugin](./resolve.md).
 ## Requirements
 
 - FilmCraft installed on the same computer, in the default location: `/Applications` or
-  `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\FilmCraft` on Windows.
+  `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\FilmCraft` on Windows,
+  `/usr/bin`, `/usr/local/bin` or `/snap/bin` on Linux (the snap: `sudo snap install filmcraft`).
 - [PostPin Desktop](./protools.md#install).
 
 ## Connecting

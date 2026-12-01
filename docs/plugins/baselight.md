@@ -13,8 +13,9 @@ description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: uploa
 
 ## Requirements
 
-- Baselight on the same Mac. PostPin is tried with Baselight LOOK 7.0.3 on macOS. PostPin Desktop
-  has no Linux version, so Baselight on Linux doesn't work with it.
+- Baselight on the same computer, macOS or Linux. PostPin is tried with Baselight LOOK 7.0.3 on
+  macOS; on Linux PostPin Desktop uses Baselight's usual folders (`/usr/fl/scripts`,
+  `~/.filmlight`) but hasn't been tried with it yet.
 - [PostPin Desktop](./protools.md#install).
 
 ## Setting up Baselight

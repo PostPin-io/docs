@@ -227,13 +227,13 @@ const steps: Record<string, () => Promise<void>> = {
 	},
 
 	async markerImport() {
-		// the import of markers from an EDL or FCPXML, a dropdown under the player
+		// the ⋯ menu in the player bar: cut detection and the import of a timeline, markers or
+		// subtitles from a file
 		const page = await newPage("alex@example.com");
 		await page.goto(reviewUrl());
 		await page.locator("video").first().waitFor();
-		// a <summary>, which has no button role
-		await page.locator('summary[aria-label="Import markers"]').click();
-		const panel = page.locator("details[open] .dropdown-content");
+		await page.getByRole("button", { name: "Cuts and import" }).click();
+		const panel = page.locator(".timeline-data-menu:popover-open");
 		await panel.waitFor();
 		await sleep(500);
 		const pad = 24;

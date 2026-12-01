@@ -22,6 +22,8 @@ export interface Download {
   label?: string;
   /** CPU architecture for highlighting the visitor's platform, if the download is specific */
   cpu?: 'x64' | 'arm64';
+  /** another format of its OS' main download (.deb next to the AppImage): never highlighted */
+  alternative?: boolean;
 }
 
 export interface Product {
@@ -52,6 +54,11 @@ export interface Program {
   guide: string;
   /** the product it needs, a key of PRODUCTS */
   product: keyof typeof PRODUCTS;
+  /**
+   * The OSes it runs on, when the product has downloads for more (PostPin Desktop has a Linux
+   * build, Pro Tools no Linux version): the page leaves the others out
+   */
+  os?: Os[];
 }
 
 export const PRODUCTS = {
@@ -96,6 +103,10 @@ export const PRODUCTS = {
       {os: 'mac', arch: 'Universal', pattern: /^PostPin-Desktop-.+-universal\.dmg$/},
       {os: 'windows', arch: 'x64', cpu: 'x64', pattern: /^PostPin-Desktop-.+-x64\.exe$/},
       {os: 'windows', arch: 'ARM64', cpu: 'arm64', pattern: /^PostPin-Desktop-.+-arm64\.exe$/},
+      // x64 only. The AppImage runs on any distribution; deb and rpm install like other packages
+      {os: 'linux', arch: 'AppImage', cpu: 'x64', pattern: /^PostPin-Desktop-.+-x86_64\.AppImage$/},
+      {os: 'linux', arch: '.deb', cpu: 'x64', alternative: true, pattern: /^PostPin-Desktop-.+-amd64\.deb$/},
+      {os: 'linux', arch: '.rpm', cpu: 'x64', alternative: true, pattern: /^PostPin-Desktop-.+-x86_64\.rpm$/},
     ],
   },
 } satisfies Record<string, Product>;
@@ -104,14 +115,14 @@ export const PRODUCTS = {
 // the ArtCraft apps after them.
 export const PROGRAMS: Program[] = [
   {id: 'resolve', name: 'DaVinci Resolve', vendor: 'Blackmagic Design', icon: '/img/hosts/davinci-resolve.png', guide: '/plugins/resolve', product: 'resolve'},
-  {id: 'baselight', name: 'Baselight', vendor: 'FilmLight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight', product: 'desktop'},
+  {id: 'baselight', name: 'Baselight', vendor: 'FilmLight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight', product: 'desktop', os: ['mac', 'linux']},
   {id: 'premiere', name: 'Premiere Pro', vendor: 'Adobe', icon: '/img/hosts/premiere-pro.png', guide: '/plugins/premiere', product: 'premiere'},
   {id: 'aftereffects', name: 'After Effects', vendor: 'Adobe', icon: '/img/hosts/after-effects.png', guide: '/plugins/aftereffects', product: 'aftereffects'},
-  {id: 'effectcraft', name: 'EffectCraft', vendor: 'ArtCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft', product: 'desktop'},
-  {id: 'filmcraft', name: 'FilmCraft', vendor: 'ArtCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft', product: 'desktop'},
-  {id: 'protools', name: 'Pro Tools', vendor: 'Avid', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools', product: 'desktop'},
-  {id: 'reaper', name: 'REAPER', vendor: 'Cockos', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper', product: 'desktop'},
-  {id: 'soundcraft', name: 'SoundCraft', vendor: 'ArtCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft', product: 'desktop'},
+  {id: 'effectcraft', name: 'EffectCraft', vendor: 'ArtCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft', product: 'desktop', os: ['mac', 'windows']},
+  {id: 'filmcraft', name: 'FilmCraft', vendor: 'ArtCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft', product: 'desktop', os: ['mac', 'windows', 'linux']},
+  {id: 'protools', name: 'Pro Tools', vendor: 'Avid', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools', product: 'desktop', os: ['mac', 'windows']},
+  {id: 'reaper', name: 'REAPER', vendor: 'Cockos', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper', product: 'desktop', os: ['mac', 'windows', 'linux']},
+  {id: 'soundcraft', name: 'SoundCraft', vendor: 'ArtCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft', product: 'desktop', os: ['mac', 'windows']},
 ];
 
 export const SERVER: Product = {
@@ -124,5 +135,5 @@ export const SERVER: Product = {
   link: {label: 'Installation guide', to: '/self-hosting/installation', release: /^compose\.yml$/},
 };
 
-export const OS_LABEL: Record<Os, string> = {mac: 'macOS', windows: 'Windows', linux: 'Docker'};
-export const OS_ICON: Record<Os, IconName> = {mac: 'apple', windows: 'windows', linux: 'docker'};
+export const OS_LABEL: Record<Os, string> = {mac: 'macOS', windows: 'Windows', linux: 'Linux'};
+export const OS_ICON: Record<Os, IconName> = {mac: 'apple', windows: 'windows', linux: 'linux'};

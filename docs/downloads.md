@@ -2,7 +2,7 @@
 title: Downloads
 slug: /downloads
 displayed_sidebar: plugins
-description: "Download PostPin for your editor: the plugins for DaVinci Resolve, Premiere Pro and After Effects, and PostPin Desktop for Pro Tools, REAPER, Baselight and more."
+description: "Download the PostPin plugins for DaVinci Resolve, Premiere Pro and After Effects, and PostPin Desktop for Pro Tools, REAPER, Baselight and more, Linux too."
 ---
 
 import Downloads from '@site/src/components/Downloads';
