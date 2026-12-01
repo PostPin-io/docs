@@ -147,6 +147,10 @@ Then they get the review screen with the panels the link shows and the note over
   They can copy, cut and paste their markers within the link's export, and undo and redo their
   changes. If the team renames the category, changes its colour or merges it into another, guests
   see it without a reload.
+- Guests see the export's [subtitles](./review.md#subtitles) and can switch them on in the
+  player's settings. The layout button in the header switches between video on top and video on
+  the left, the layout for [vertical video](./review.md#vertical-video), for their visit. The **⋯** menu with
+  the cut detection and the imports is for the team only.
 - The team sees guest markers on the export with the guest's name as the author.
 - The browser remembers the guest, so opening the link again continues with the same name. A link
   accepts at most 500 guests, a screening link only as many as its guest limit.

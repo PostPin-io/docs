@@ -13,7 +13,7 @@ the host card. The window and the buttons are the same as for Pro Tools and the
 
 ## Requirements
 
-- REAPER on the same computer, started at least once.
+- REAPER on the same computer, started at least once. macOS, Windows or Linux.
 - [PostPin Desktop](./protools.md#install).
 
 ## Setting up REAPER

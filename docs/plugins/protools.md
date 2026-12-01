@@ -41,6 +41,18 @@ The Windows installer isn't code-signed yet. On first start Windows SmartScreen 
 
 :::
 
+**Linux** (for [REAPER](./reaper.md), [Baselight](./baselight.md) and
+[FilmCraft](./filmcraft.md); Pro Tools has no Linux version): make
+`PostPin-Desktop-<version>-x86_64.AppImage` executable, in its properties or with
+`chmod +x PostPin-Desktop-<version>-x86_64.AppImage`, and open it. It runs without installing.
+Instead of the AppImage there is a `.deb` for Debian and Ubuntu and an `.rpm` for Fedora and Rocky
+Linux; install it with your package manager and start PostPin Desktop from your apps. All three
+are for x64.
+
+PostPin Desktop only shows the programs that run on your system in its **Program** menu: on
+Linux REAPER, Baselight and FilmCraft; on Windows everything but Baselight, which has no Windows
+version.
+
 Then start Pro Tools, open your session, start PostPin Desktop and
 [log in](./index.md#logging-in).
 

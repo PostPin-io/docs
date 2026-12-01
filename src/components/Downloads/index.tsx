@@ -60,14 +60,21 @@ function detectPlatform(): Platform {
   const nav = navigator as Navigator & {userAgentData?: {platform?: string}};
   // the first source that says anything; mixing them lets a stale one win
   const text = (nav.userAgentData?.platform || navigator.userAgent || navigator.platform).toLowerCase();
-  const os: Os | null = /mac/.test(text) ? 'mac' : /win/.test(text) ? 'windows' : /linux/.test(text) ? 'linux' : null;
+  // Android and ChromeOS say Linux too, but can't run the Linux build
+  const os: Os | null = /mac/.test(text)
+    ? 'mac'
+    : /win/.test(text)
+      ? 'windows'
+      : /linux/.test(text) && !/android|cros/.test(text)
+        ? 'linux'
+        : null;
   const cpu = /arm|aarch64/.test(text) ? 'arm64' : os === 'windows' ? 'x64' : null;
   return {os, cpu};
 }
 
 const osesOf = (d: Download): Os[] => (Array.isArray(d.os) ? d.os : [d.os]);
 const isMine = (d: Download, p: Platform) =>
-  !d.label && !!p.os && osesOf(d).includes(p.os) && (!d.cpu || !p.cpu || d.cpu === p.cpu);
+  !d.label && !d.alternative && !!p.os && osesOf(d).includes(p.os) && (!d.cpu || !p.cpu || d.cpu === p.cpu);
 /** "macOS · Universal", or "macOS & Windows" for a file that works on both */
 const buttonLabel = (d: Download) =>
   d.label ?? [osesOf(d).map((os) => OS_LABEL[os]).join(' & '), d.arch].filter(Boolean).join(' · ');
@@ -92,6 +99,8 @@ function ProductRow({
   platform: Platform;
 }) {
   const downloads = product.downloads
+    // PostPin Desktop runs on Linux, Pro Tools doesn't: only the OSes of the chosen program
+    .filter((d) => !program?.os || osesOf(d).some((os) => program.os!.includes(os)))
     .map((d) => ({d, found: find(releases, d.pattern)}))
     .filter((x): x is {d: Download; found: Found} => !!x.found)
     // the visitor's platform, highlighted, goes last: next to the edge, like a primary button
