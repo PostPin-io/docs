@@ -19,7 +19,7 @@ It docks into After Effects like any other panel and has the same window as the
 
 ## Install
 
-1. Download **PostPin for After Effects** from the [Downloads](../downloads.md) page,
+1. Download **PostPin for After Effects** from the [Downloads](/downloads?program=aftereffects) page,
    `PostPin-AfterEffects-<version>.ccx`.
 2. Double-click the file. The Creative Cloud desktop app opens and warns that the plugin doesn't
    come from the Adobe Marketplace. Click **Install**.

@@ -1,9 +1,10 @@
 import {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import {useHistory, useLocation} from '@docusaurus/router';
 import useBaseUrl, {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import clsx from 'clsx';
 import {Icon} from './icons';
-import {GROUPS, OS_ICON, OS_LABEL, type Download, type Host, type Os, type Product} from './products';
+import {OS_ICON, OS_LABEL, PRODUCTS, PROGRAMS, SERVER, type Download, type Os, type Product, type Program} from './products';
 import styles from './styles.module.css';
 
 const REPO = 'PostPin-io/postpin';
@@ -78,23 +79,18 @@ function ProductIcon({product}: {product: Product}) {
   return <Icon name={product.icon.name} className={clsx(styles.productIcon, styles.mono)} />;
 }
 
-/** "Works with" and the hosts of an app like PostPin Desktop, each linking to its install guide */
-function HostList({hosts}: {hosts: Host[]}) {
-  const {withBaseUrl} = useBaseUrlUtils();
-  return (
-    <div className={styles.hosts}>
-      <span className={styles.hostsLabel}>Works with</span>
-      {hosts.map((host) => (
-        <Link key={host.name} to={host.guide} className={styles.host} title={`Install guide for ${host.name}`}>
-          <img src={withBaseUrl(host.icon)} alt="" className={styles.hostIcon} />
-          {host.name}
-        </Link>
-      ))}
-    </div>
-  );
-}
-
-function ProductRow({product, releases, platform}: {product: Product; releases: Release[]; platform: Platform}) {
+function ProductRow({
+  product,
+  program,
+  releases,
+  platform,
+}: {
+  product: Product;
+  /** the program it was chosen for: names it in the description, links its install guide */
+  program?: Program;
+  releases: Release[];
+  platform: Platform;
+}) {
   const downloads = product.downloads
     .map((d) => ({d, found: find(releases, d.pattern)}))
     .filter((x): x is {d: Download; found: Found} => !!x.found)
@@ -111,7 +107,9 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
         <ProductIcon product={product} />
         <div>
           <div className={styles.name}>{product.name}</div>
-          <div className={styles.description}>{product.description}</div>
+          <div className={styles.description}>
+            {product.description.replace('{program}', program?.name ?? 'your editor')}
+          </div>
           <div className={styles.version}>
             {release ? (
               <>
@@ -121,14 +119,13 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
             ) : (
               'Not released yet'
             )}
-            {!product.link && !product.hosts && (
+            {program && (
               <>
                 {' · '}
-                <Link to={product.guide}>Install guide</Link>
+                <Link to={program.guide}>Install guide for {program.name}</Link>
               </>
             )}
           </div>
-          {product.hosts && <HostList hosts={product.hosts} />}
         </div>
       </div>
       <div className={styles.buttons}>
@@ -155,6 +152,63 @@ function ProductRow({product, releases, platform}: {product: Product; releases: 
     </div>
   );
 }
+
+const PARAM = 'program';
+
+/** The program tiles, then the downloads for the chosen one. The choice is in the URL. */
+function ProgramPicker({releases, platform}: {releases: Release[]; platform: Platform}) {
+  const {withBaseUrl} = useBaseUrlUtils();
+  const location = useLocation();
+  const history = useHistory();
+  const chosen = PROGRAMS.find((p) => p.id === new URLSearchParams(location.search).get(PARAM));
+
+  const choose = (program: Program) => {
+    const search = new URLSearchParams(location.search);
+    search.set(PARAM, program.id);
+    // replace, not push: picking another tile shouldn't fill the back button
+    history.replace({...location, search: `?${search}`});
+  };
+
+  const product = chosen && PRODUCTS[chosen.product];
+  // the other programs the same download covers, e.g. PostPin Desktop's
+  const alsoFor = chosen ? PROGRAMS.filter((p) => p.product === chosen.product && p !== chosen) : [];
+
+  return (
+    <section>
+      <h2 className={styles.groupTitle}>Which program do you work in?</h2>
+      <div className={styles.programs} role="radiogroup" aria-label="Your editing program">
+        {PROGRAMS.map((program) => (
+          <button
+            key={program.id}
+            type="button"
+            role="radio"
+            aria-checked={program === chosen}
+            className={clsx(styles.program, program === chosen && styles.programChosen)}
+            onClick={() => choose(program)}>
+            <img src={withBaseUrl(program.icon)} alt="" className={styles.programIcon} />
+            <span>{program.name}</span>
+          </button>
+        ))}
+      </div>
+      {product ? (
+        <div className={styles.list}>
+          <ProductRow product={product} program={chosen} releases={releases} platform={platform} />
+          {alsoFor.length > 0 && (
+            <div className={styles.alsoFor}>
+              The same app also works with {listOf(alsoFor.map((p) => p.name))}.
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className={styles.choose}>Choose your program to see its downloads.</div>
+      )}
+    </section>
+  );
+}
+
+/** "A, B and C" */
+const listOf = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 export default function Downloads(): ReactNode {
   const [releases, setReleases] = useState<Release[] | null>(null);
@@ -200,16 +254,13 @@ export default function Downloads(): ReactNode {
 
   return (
     <div className={clsx(styles.downloads, styles.appear)}>
-      {GROUPS.map((group) => (
-        <section key={group.title}>
-          <h2 className={styles.groupTitle}>{group.title}</h2>
-          <div className={styles.list}>
-            {group.products.map((product) => (
-              <ProductRow key={product.id} product={product} releases={releases} platform={platform} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <ProgramPicker releases={releases} platform={platform} />
+      <section>
+        <h2 className={styles.groupTitle}>Server</h2>
+        <div className={styles.list}>
+          <ProductRow product={SERVER} releases={releases} platform={platform} />
+        </div>
+      </section>
     </div>
   );
 }

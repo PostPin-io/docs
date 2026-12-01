@@ -20,7 +20,7 @@ Resolve.
 
 ## Install on macOS
 
-1. Download **PostPin for DaVinci Resolve** for macOS from the [Downloads](../downloads.md) page.
+1. Download **PostPin for DaVinci Resolve** for macOS from the [Downloads](/downloads?program=resolve) page.
    It's a signed installer package, `PostPin-Resolve-<version>.pkg`.
 2. Open it and follow the installer. macOS asks for an administrator password, because the plugin
    goes into the system library:
@@ -40,7 +40,7 @@ To uninstall, delete the `io.postpin.plugin.resolve` folder above and restart Re
 
 ## Install on Windows
 
-1. Download **PostPin for DaVinci Resolve** for Windows from the [Downloads](../downloads.md)
+1. Download **PostPin for DaVinci Resolve** for Windows from the [Downloads](/downloads?program=resolve)
    page, `PostPin-Resolve-<version>.exe`. The same installer works on x64 and ARM64 and installs
    the right version for your PC.
 2. Run it. The installer isn't signed yet, so Windows SmartScreen may warn you. Click

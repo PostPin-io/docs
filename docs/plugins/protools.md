@@ -26,7 +26,7 @@ tries again every few seconds, so you can start Pro Tools afterwards.
 
 ## Install
 
-Download PostPin Desktop for your system from the [Downloads](../downloads.md) page.
+Download PostPin Desktop for your system from the [Downloads](/downloads?program=protools) page.
 
 **macOS:** open `PostPin-Desktop-<version>-universal.dmg` and drag PostPin Desktop into your
 Applications folder. The app is signed and notarized.

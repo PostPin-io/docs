@@ -24,7 +24,7 @@ PostPin on top, the buttons in the middle, Premiere at the bottom.
 
 ## Install
 
-1. Download **PostPin for Premiere Pro** from the [Downloads](../downloads.md) page,
+1. Download **PostPin for Premiere Pro** from the [Downloads](/downloads?program=premiere) page,
    `PostPin-Premiere-<version>.ccx`.
 2. Double-click the file. The Creative Cloud desktop app installs it. The plugin isn't from the
    Adobe Marketplace, so Creative Cloud asks you to confirm the installation first.
