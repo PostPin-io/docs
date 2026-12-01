@@ -186,7 +186,10 @@ function ProgramPicker({releases, platform}: {releases: Release[]; platform: Pla
             className={clsx(styles.program, program === chosen && styles.programChosen)}
             onClick={() => choose(program)}>
             <img src={withBaseUrl(program.icon)} alt="" className={styles.programIcon} />
-            <span>{program.name}</span>
+            <span className={styles.programText}>
+              <span>{program.name}</span>
+              <span className={styles.programVendor}>{program.vendor}</span>
+            </span>
           </button>
         ))}
       </div>

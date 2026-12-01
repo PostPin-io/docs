@@ -44,6 +44,8 @@ export interface Program {
   /** in the page's URL, ?program=<id>; the slug of its page under /plugins */
   id: string;
   name: string;
+  /** who makes it, the small line under the name */
+  vendor: string;
   /** its app icon in static/img/hosts/ */
   icon: string;
   /** its page with the install steps */
@@ -101,15 +103,15 @@ export const PRODUCTS = {
 // The order of the main repo's PLUGIN_PROGRAMS (packages/postpin/src/lib/plugin-programs.ts):
 // the professional programs first, the ArtCraft apps after them.
 export const PROGRAMS: Program[] = [
-  {id: 'resolve', name: 'DaVinci Resolve', icon: '/img/hosts/davinci-resolve.png', guide: '/plugins/resolve', product: 'resolve'},
-  {id: 'premiere', name: 'Premiere Pro', icon: '/img/hosts/premiere-pro.png', guide: '/plugins/premiere', product: 'premiere'},
-  {id: 'aftereffects', name: 'After Effects', icon: '/img/hosts/after-effects.png', guide: '/plugins/aftereffects', product: 'aftereffects'},
-  {id: 'protools', name: 'Pro Tools', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools', product: 'desktop'},
-  {id: 'reaper', name: 'REAPER', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper', product: 'desktop'},
-  {id: 'baselight', name: 'Baselight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight', product: 'desktop'},
-  {id: 'filmcraft', name: 'FilmCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft', product: 'desktop'},
-  {id: 'effectcraft', name: 'EffectCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft', product: 'desktop'},
-  {id: 'soundcraft', name: 'SoundCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft', product: 'desktop'},
+  {id: 'resolve', name: 'DaVinci Resolve', vendor: 'Blackmagic Design', icon: '/img/hosts/davinci-resolve.png', guide: '/plugins/resolve', product: 'resolve'},
+  {id: 'premiere', name: 'Premiere Pro', vendor: 'Adobe', icon: '/img/hosts/premiere-pro.png', guide: '/plugins/premiere', product: 'premiere'},
+  {id: 'aftereffects', name: 'After Effects', vendor: 'Adobe', icon: '/img/hosts/after-effects.png', guide: '/plugins/aftereffects', product: 'aftereffects'},
+  {id: 'protools', name: 'Pro Tools', vendor: 'Avid', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools', product: 'desktop'},
+  {id: 'reaper', name: 'REAPER', vendor: 'Cockos', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper', product: 'desktop'},
+  {id: 'baselight', name: 'Baselight', vendor: 'FilmLight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight', product: 'desktop'},
+  {id: 'filmcraft', name: 'FilmCraft', vendor: 'ArtCraft', icon: '/img/hosts/filmcraft.png', guide: '/plugins/filmcraft', product: 'desktop'},
+  {id: 'effectcraft', name: 'EffectCraft', vendor: 'ArtCraft', icon: '/img/hosts/effectcraft.png', guide: '/plugins/effectcraft', product: 'desktop'},
+  {id: 'soundcraft', name: 'SoundCraft', vendor: 'ArtCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft', product: 'desktop'},
 ];
 
 export const SERVER: Product = {

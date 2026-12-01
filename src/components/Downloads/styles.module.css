@@ -95,6 +95,20 @@
   border-radius: 6px;
 }
 
+/* the name, and its maker under it */
+.programText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.programVendor {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-700);
+}
+
 /* before a program is chosen, where its downloads will be */
 .choose {
   display: flex;
