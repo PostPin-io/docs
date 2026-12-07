@@ -101,8 +101,10 @@ one is already open.
   guests can only watch.
 - **Note:** an optional text the guest sees over the video. It also goes into the e-mail when you
   send the link.
-- **Expiry:** 24 hours (**24h**), 7 days (**7d**, the default), 30 days (**30d**) or
-  **infinitely**: the link then works until it is deleted.
+- **Expiry:** 24 hours (**24h**), 7 days (**7d**, the default), 30 days (**30d**),
+  **infinitely** (the link then works until it is deleted) or a day of your choice: click the
+  calendar and pick a day, at most a year ahead. The link works until the end of that day, in your
+  time zone, and the button shows the day.
 
 Click the check mark to create the link. The share button in the header then shows the number of
 active links of the export.
@@ -114,9 +116,9 @@ link without expiry.
 [Screening](./screening.md) links also have a projector icon. Its buttons:
 
 - **Edit** (the gear) changes the panels and the note. A click on the panels icon opens the same
-  form. The expiry keeps its time left unless you
-  pick a new one, which then counts from now. Expired links stay in the list, greyed out, and
-  editing them with a new expiry makes them work again.
+  form. The expiry keeps its time left unless you pick a new one; a preset then counts from now.
+  Expired links stay in the list, greyed out, and editing them with a new expiry makes them work
+  again.
 - **Details** shows the link itself, the visits and guests, when it was last opened, the exact
   expiry (or "Never expires"), who created it, the whole note, and the category its guests' markers go into. Screening
   links also show their guest limit.
