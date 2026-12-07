@@ -7,7 +7,7 @@ description: Datenschutzerklärung für postpin.io, docs.postpin.io und die Post
 
 _English: [Privacy Policy](/privacy) (convenience translation; this German version is binding)_
 
-Stand: 30. November 2026
+Stand: 7. Dezember 2026
 
 ## 1. Verantwortlicher
 
@@ -179,24 +179,22 @@ Der lokale Speicher bleibt in Ihrem Browser und wird nicht an uns übertragen.
 ## 5. Empfänger und Übermittlung in Drittländer
 
 - **Kein Tracking:** Wir binden keine Analyse-, Werbe- oder Trackingdienste ein.
-- **Eine Ausnahme bei Drittinhalten:** Die API-Dokumentation unter postpin.io/api/v1/docs lädt
-  die Anzeige-Software Swagger UI von cdnjs (Cloudflare, Inc., USA). Dabei erfährt Cloudflare Ihre
-  IP-Adresse. Alle anderen Seiten liefern wir vollständig selbst aus.
+- **Keine Drittinhalte:** Alle Seiten liefern wir vollständig selbst aus, auch die
+  API-Dokumentation unter postpin.io/api/v1/docs.
 - **Empfänger Ihrer Daten** sind nur unsere Dienstleister:
 
-| Dienstleister                   | Leistung                                           | Ort         |
-| ------------------------------- | -------------------------------------------------- | ----------- |
-| Contabo GmbH, München           | Server, auf dem PostPin läuft, Speicher für Videos | Deutschland |
-| Scaleway SAS, Paris             | Speicher für Videos, Versand der E-Mails, Backups  | EU          |
-| Cloudflare, Inc., San Francisco | Swagger UI über cdnjs                              | USA         |
-| CrowdSec SAS, Paris             | IP-Adressen erkannter Angreifer                    | Frankreich  |
-| GitHub, Inc., San Francisco     | Hosting der Dokumentation, Updates der Desktop-App | USA         |
+| Dienstleister               | Leistung                                           | Ort         |
+| --------------------------- | -------------------------------------------------- | ----------- |
+| Contabo GmbH, München       | Server, auf dem PostPin läuft, Speicher für Videos | Deutschland |
+| Scaleway SAS, Paris         | Speicher für Videos, Versand der E-Mails, Backups  | EU          |
+| CrowdSec SAS, Paris         | IP-Adressen erkannter Angreifer                    | Frankreich  |
+| GitHub, Inc., San Francisco | Hosting der Dokumentation, Updates der Desktop-App | USA         |
 
 - **Auftragsverarbeitung:** Mit allen Dienstleistern haben wir Verträge nach Art. 28 DSGVO.
-- **Drittländer:** Cloudflare und GitHub sitzen in den USA. Beide sind nach dem EU-US Data Privacy
-  Framework zertifiziert; die EU-Kommission hat dafür ein angemessenes Schutzniveau festgestellt
-  (Art. 45 DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission aus den
-  Auftragsverarbeitungsverträgen beider Anbieter. Ihre Videos und Inhalte verlassen die EU nicht.
+- **Drittländer:** GitHub sitzt in den USA und ist nach dem EU-US Data Privacy Framework
+  zertifiziert; die EU-Kommission hat dafür ein angemessenes Schutzniveau festgestellt (Art. 45
+  DSGVO). Zusätzlich gelten die Standardvertragsklauseln der EU-Kommission aus dem
+  Auftragsverarbeitungsvertrag von GitHub. Ihre Videos und Inhalte verlassen die EU nicht.
 
 ## 6. Konto löschen
 
