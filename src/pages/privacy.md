@@ -12,7 +12,7 @@ version is legally binding.
 
 :::
 
-Last updated: 30 November 2026
+Last updated: 7 December 2026
 
 ## 1. Controller
 
@@ -176,24 +176,22 @@ Local storage stays in your browser and is not sent to us.
 ## 5. Recipients and transfers to third countries
 
 - **No tracking:** We do not use any analytics, advertising or tracking services.
-- **One exception for third-party content:** The API documentation at postpin.io/api/v1/docs loads
-  the Swagger UI viewer from cdnjs (Cloudflare, Inc., USA). Cloudflare learns your IP address in
-  the process. We serve all other pages entirely ourselves.
+- **No third-party content:** We serve all pages entirely ourselves, including the API
+  documentation at postpin.io/api/v1/docs.
 - **Recipients of your data** are only our service providers:
 
-| Service provider                | Service                                               | Location |
-| ------------------------------- | ----------------------------------------------------- | -------- |
-| Contabo GmbH, Munich            | Server PostPin runs on, storage for videos            | Germany  |
-| Scaleway SAS, Paris             | Storage for videos, sending emails, backups           | EU       |
-| Cloudflare, Inc., San Francisco | Swagger UI via cdnjs                                  | USA      |
-| CrowdSec SAS, Paris             | IP addresses of detected attackers                    | France   |
-| GitHub, Inc., San Francisco     | Hosting the documentation, updates of the desktop app | USA      |
+| Service provider            | Service                                               | Location |
+| --------------------------- | ----------------------------------------------------- | -------- |
+| Contabo GmbH, Munich        | Server PostPin runs on, storage for videos            | Germany  |
+| Scaleway SAS, Paris         | Storage for videos, sending emails, backups           | EU       |
+| CrowdSec SAS, Paris         | IP addresses of detected attackers                    | France   |
+| GitHub, Inc., San Francisco | Hosting the documentation, updates of the desktop app | USA      |
 
 - **Data processing:** We have agreements under Art. 28 GDPR with all service providers.
-- **Third countries:** Cloudflare and GitHub are based in the USA. Both are certified under the
-  EU-US Data Privacy Framework, for which the EU Commission has found an adequate level of
-  protection (Art. 45 GDPR). In addition, the EU Commission's standard contractual clauses from
-  both providers' data processing agreements apply. Your videos and content do not leave the EU.
+- **Third countries:** GitHub is based in the USA. It is certified under the EU-US Data Privacy
+  Framework, for which the EU Commission has found an adequate level of protection (Art. 45 GDPR).
+  In addition, the EU Commission's standard contractual clauses from GitHub's data processing
+  agreement apply. Your videos and content do not leave the EU.
 
 ## 6. Deleting your account
 
