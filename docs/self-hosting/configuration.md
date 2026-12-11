@@ -92,8 +92,13 @@ See [Storage limits](./storage.md#storage-limits) for how quotas are counted and
 | ---------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TRANSCODE_MODE` | `plugin` | Who encodes the streaming versions of an upload. `plugin`: the editor plugins encode them on the editor's computer and upload them with the render; the worker checks them and only encodes when a plugin can't. This takes load off your server. `server`: the worker always encodes them. |
 
-The streaming versions are 1080p, 720p and 480p, plus 2160p for uploads in 4K. Web uploads are
-always encoded by the worker.
+The streaming versions are 1080p, 720p and 480p, plus 2160p for uploads in 4K. Uploads from the
+browser are always encoded by a worker. With `plugin`, each organization can still choose under
+[Settings → Workers](../guide/organization.md#workers) to have the server encode its uploads.
+
+| Variable                | Default | Description                                                                                                                                                                                                              |
+| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `REMOTE_WORKER_TIMEOUT` | `120`   | Seconds an upload waits for a [remote worker](./workers.md) to take it while one is online. After that, or right away when none is online, the server's own worker processes it. `0` turns remote workers off. |
 
 ### Screenings
 

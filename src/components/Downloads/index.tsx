@@ -4,7 +4,7 @@ import {useHistory, useLocation} from '@docusaurus/router';
 import useBaseUrl, {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import clsx from 'clsx';
 import {Icon} from './icons';
-import {OS_ICON, OS_LABEL, PRODUCTS, PROGRAMS, SERVER, type Download, type Os, type Product, type Program} from './products';
+import {OS_ICON, OS_LABEL, PRODUCTS, PROGRAMS, SERVER, WORKER, type Download, type Os, type Product, type Program} from './products';
 import styles from './styles.module.css';
 
 const REPO = 'PostPin-io/postpin';
@@ -105,6 +105,10 @@ function ProductRow({
     .filter((x): x is {d: Download; found: Found} => !!x.found)
     // the visitor's platform, highlighted, goes last: next to the edge, like a primary button
     .sort((a, b) => Number(isMine(a.d, platform)) - Number(isMine(b.d, platform)));
+  const [expanded, setExpanded] = useState(false);
+  // only collapse when the visitor's own download is there to show
+  const collapsed = !!product.collapse && !expanded && downloads.some(({d}) => isMine(d, platform));
+  const shown = collapsed ? downloads.filter(({d}) => isMine(d, platform)) : downloads;
   // all downloads of a product normally come from the same release
   const release = product.link
     ? find(releases, product.link.release)?.release
@@ -134,6 +138,12 @@ function ProductRow({
                 <Link to={program.guide}>Install guide for {program.name}</Link>
               </>
             )}
+            {product.guide && (
+              <>
+                {' · '}
+                <Link to={product.guide.to}>{product.guide.label}</Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -143,7 +153,21 @@ function ProductRow({
             {product.link.label}
           </Link>
         )}
-        {downloads.map(({d, found}) => (
+        {product.extra && (
+          <Link to={product.extra.to} className={styles.button}>
+            <Icon name={product.extra.icon} className={styles.osIcon} />
+            <span className={styles.buttonText}>
+              <span className={styles.buttonLabel}>{product.extra.label}</span>
+              <span className={styles.buttonMeta}>{product.extra.meta}</span>
+            </span>
+          </Link>
+        )}
+        {collapsed && (
+          <button type="button" className={clsx(styles.button, styles.linkButton)} onClick={() => setExpanded(true)}>
+            Other platforms
+          </button>
+        )}
+        {shown.map(({d, found}) => (
           <a
             key={d.pattern.source}
             href={found.asset.browser_download_url}
@@ -270,6 +294,10 @@ export default function Downloads(): ReactNode {
         <h2 className={styles.groupTitle}>Server</h2>
         <div className={styles.list}>
           <ProductRow product={SERVER} releases={releases} platform={platform} />
+          {/* hidden until a release has it */}
+          {WORKER.downloads.some((d) => find(releases, d.pattern)) && (
+            <ProductRow product={WORKER} releases={releases} platform={platform} />
+          )}
         </div>
       </section>
     </div>

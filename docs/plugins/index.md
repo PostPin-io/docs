@@ -86,7 +86,7 @@ to pick another server.
 ### Choosing the timeline and export
 
 The first time you upload a timeline, choose where it goes. Click **Choose timeline** under
-**Upload to** and pick a project and timeline, or create new ones with **+**. **Choose export**
+**Upload to** and pick a project and timeline, or create new ones with **+**. The projects and timelines changed last come first. **Choose export**
 under **Exchange markers with** picks the export the markers sync with.
 
 ![Choosing the PostPin timeline to upload to](/img/screenshots/plugins/resolve-choose-destination.png)
@@ -117,10 +117,52 @@ stay as they are.
 The upload starts as soon as the render is done. While it runs, the plugin encodes the streaming
 versions (2160p for 4K timelines, 1080p, 720p and 480p) on your computer, with the ffmpeg it
 brings along, and uploads them with the render. A separate bar shows the encoding progress. This
-takes load off the server, and the review is ready sooner. If encoding fails, or the server is
+takes load off the server, and the review is ready sooner. If encoding fails, or your organization
+[chose](../guide/organization.md#workers) to encode on the server, or the server is
 [set up](../self-hosting/configuration.md#transcoding) to encode itself, the plugin leaves the
 streaming versions out and the server encodes them. The [After Effects plugin](./aftereffects.md)
 always leaves them to the server.
+
+## PostPin Desktop
+
+[PostPin Desktop](../downloads.md) is the app for Pro Tools, REAPER, Baselight, FilmCraft,
+EffectCraft and SoundCraft. Besides the sections above, it uploads video files and can process
+your organizations' uploads.
+
+### Uploading video files
+
+PostPin Desktop also uploads video files without an editing program, for example a large file
+you would otherwise upload in the browser. Drop video files on the window, or click the box under
+**Upload files**, and choose the timeline they go to. **Cuts** sets how the cuts are
+[estimated](../guide/review.md#estimated-cuts), as for an upload in the browser.
+
+In the web app, the [upload dialog](../guide/projects.md#upload-from-the-browser) has **Upload it
+with PostPin Desktop**, which opens PostPin Desktop with that timeline chosen.
+
+PostPin Desktop encodes the streaming versions on your computer and uploads them first, so the
+export can be reviewed while the original is still uploading: **Review** opens it in the browser.
+An interrupted upload continues where it stopped, also after a restart (**Continue**). When it is
+done, the file says "Uploaded, PostPin is processing it." **Clear finished** removes the finished
+ones from the list.
+
+### Processing uploads on your computer
+
+PostPin Desktop can process your organizations' uploads on your computer instead of on the
+server, as a [remote worker](../self-hosting/workers.md). Click the chip button in the title bar
+(**Process uploads on this machine**) and turn on **Process uploads on this machine**. It encodes
+the streaming versions of your organizations' uploads, one at a time, with the graphics chip where
+it can.
+
+- **For** lists your organizations. Tick those to process uploads for; until you tick one, it
+  says "Choose an organization to process uploads for". An organization whose admins don't allow
+  it is greyed out, see [Workers](../guide/organization.md#workers).
+- **Upload limit** caps how much of your upload bandwidth it uses, from 10 to 250 Mbit/s, or
+  **None**.
+- **Pause on battery** (on by default) pauses it while a laptop runs on battery.
+
+Your computer only gets the uploads you can see yourself. Below the switch, the dialog says what
+it is doing, for example "Waiting for uploads", "Processing: …" with the step and its progress, or
+"Paused on battery". The button is coloured while it's on and pulses while it works.
 
 ## Plugin and server versions
 
@@ -151,6 +193,8 @@ A sync only transfers what changed since the last sync between the two:
   it over.
 - A marker changed on both sides gets the version of the side the sync comes from.
 - A marker deleted on either side stays deleted, unless you choose **Match** in the preview.
+- [Closed](../guide/review.md#closing-markers) markers stay in PostPin only. Your editor shows what
+  is still open, see [Done markers](#done-markers).
 
 ### The preview
 
@@ -162,10 +206,12 @@ Before a sync writes anything, it shows what it changes, titled **To PostPin** o
 - **Added / changed** on the left: new markers (**+**) and changed ones (pencil). Hover over a
   changed marker to see what changes, for example `Name: "A" → "B"` or **Moved**.
 - **Deleted** on the right: markers deleted on the side the sync comes from since the last sync.
+  When the sync takes [done markers](#done-markers) out of your editor, the column is called
+  **Removed**, and those lines have the archive icon.
 
 Click a line to leave that marker out, click again to include it.
 
-If markers were deleted on either side since the last sync, the preview has two tabs:
+The preview has two tabs:
 
 - **Add & update** writes the new and changed markers and deletes nothing. The deleted markers stay
   left out.
@@ -173,7 +219,22 @@ If markers were deleted on either side since the last sync, the preview has two 
   markers under **Deleted** and brings back markers that were deleted on the other side. Those are
   marked **was deleted**.
 
-The plugin keeps the tab you used last until you close it.
+When nothing was deleted on either side, both do the same, and the tabs are greyed out. The plugin
+keeps the tab you used last until you close it.
+
+#### Filtering the sync
+
+**Filter** above the list syncs only some markers. It offers the categories of the markers in this
+sync, with how many each has (**All categories**, or one or several), and their status: **Open &
+done**, **Open** or **Done**. An option that changes nothing right now is greyed out, for example
+when all markers are in one category. Next to **Filter**, the preview sums up the active filter,
+and **Reset** clears it.
+
+Only the markers in the filter are synced. The others stay as they are on both sides, so a later
+sync without the filter carries on as before. A marker counts as in the filter when it is in it on
+either side: one moved from "VFX" to "Sound" in your editor still reaches PostPin with the filter
+"VFX". **Match** only makes the other side the same within the filter. The message after the sync
+says how many changed markers the filter left out. The filter stays set until you close the plugin.
 
 Notes below the list say, for example, how many markers keep the other side's version, or that the
 export starts at another timecode than the timeline (see below). The button applies the selection,
@@ -187,9 +248,10 @@ nothing changed, the plugin skips the preview and says **Nothing to sync.**
 - The title and description become the marker's name and note. The category goes into the first
   line of the note as `#Category`, followed by a blank line, except for colour categories like
   "Resolve Blue", where the colour already says it.
-- The marker colour is the editor colour closest to the category colour.
-- A [closed](../guide/review.md#closing-markers) marker gets `#Done` in the same first line, after
-  the category: `#VFX #Done`, or `#Done` alone for colour categories.
+- The marker colour is the editor colour closest to the category colour. A category named after
+  your editor and one of its colours, like "Resolve Green", always gets exactly that colour.
+- [Closed](../guide/review.md#closing-markers) markers are left out, and the ones your editor
+  still has are taken out of it, see [Done markers](#done-markers).
 - A marker pulled before is updated in place instead of added twice.
 - Replies stay in PostPin.
 
@@ -205,10 +267,27 @@ in the project (upper and lower case don't matter). Other markers go into a cate
 their colour, for example "Resolve Blue". PostPin creates missing categories.
 
 A marker with `#Done` in that first line is closed in PostPin, on its own (`#Done`) or after the
-category (`#VFX #Done`). Type it in your editor to close a marker, or remove it to reopen one.
+category (`#VFX #Done`). Type it in your editor to close a marker. The sync then takes it out of
+your editor, see [Done markers](#done-markers).
 
 With **Match**, markers that came from this timeline and that you deleted in your editor are
 deleted in PostPin too.
+
+### Done markers
+
+Markers [closed](../guide/review.md#closing-markers) in PostPin stay in PostPin only, so the
+markers in your editor are the ones still to do.
+
+- A sync into your editor leaves out the markers closed in PostPin and takes the ones your editor
+  still has out of it. The preview, or the message when there is none, says how many, for example
+  "2 done markers stay in PostPin only. Open one again there to bring it here."
+- A sync to PostPin closes the markers you marked `#Done` in your editor and takes them out of it.
+- Reopen a marker in PostPin, and the next sync into your editor brings it back.
+
+Taking a done marker out deletes nothing in PostPin, so it also happens with **Add & update**. In
+the preview, these lines are under **Removed**, and each can be left out like any other. A done
+marker missing from your editor doesn't count as deleted there. The [History](#history) can undo
+it.
 
 ### Exports that start at another timecode
 

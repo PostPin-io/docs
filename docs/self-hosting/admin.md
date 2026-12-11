@@ -7,8 +7,8 @@ description: "The PostPin admin area: server status, background jobs and queues,
 # System admin
 
 The admin area at `/admin` shows the state of your PostPin server and its background jobs, and
-how much storage it uses. It has four tabs: **System**, **Storage**, **Organizations** and
-**Users**.
+how much storage it uses. It has five tabs: **System**, **Storage**, **Workers**,
+**Organizations** and **Users**.
 
 <Screenshot name="admin" alt="The system admin page" />
 
@@ -35,11 +35,18 @@ runs short ones. A third queue, `maintenance`, runs the daily cleanup and the
 [data migrations](#data-migrations). For each queue the page shows how many workers are connected and how many jobs are
 active, waiting, delayed, failed and completed.
 
-**Jobs** lists jobs by state. Click a job to see its data and, for failed jobs, the error. **Retry**
-runs a failed job again, **Remove** deletes it.
+**Jobs** lists jobs by state, starting with **Active**. Click a job to see its data and, for failed
+jobs, the error. **Retry** runs a failed job again. For a step of processing an upload, it starts
+the upload's whole processing again, with the options the upload chose, so the steps that waited
+for the failed one run too. **Remove** deletes a job.
+
+A step that fails, for example because the storage or its DNS doesn't answer for a few minutes, is
+tried five times, after 1, 2, 4 and 8 minutes, before it counts as failed.
 
 If uploads stay at "processing", check here first: no connected worker means the worker container
-isn't running, and failed jobs show why processing stopped.
+isn't running, and failed jobs show why processing stopped. While a [remote
+worker](./workers.md) processes an upload, its jobs wait under **Delayed** until the remote worker
+is done; the **Workers** tab shows who works on what.
 
 Once a day at 3:00 (Europe/Berlin), the worker also deletes expired sessions, plugin login codes
 and verification links, and invitations that expired more than 30 days ago.
@@ -52,6 +59,13 @@ these data migrations when it starts, once however many workers you run. **Data 
 each with its state (done, running or failed), when it started and how long it took. A failed one
 shows its error; click it to see all of it. It runs again on the next start of the worker. While
 one runs, its progress shows as the `dataMigrations` job in the job list.
+
+## Workers
+
+**Workers** lists the [remote workers](./workers.md) connected to this server and the worker keys
+for the whole instance. See [Worker keys](./workers.md#worker-keys).
+
+<Screenshot name="admin-workers" alt="The workers tab of the admin area" />
 
 ## Storage
 

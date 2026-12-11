@@ -4,7 +4,7 @@
 import { chromium, type Page } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
-import { BASE, OUT, PASSWORD, WORK, api, sleep } from "./lib.ts";
+import { BASE, OUT, PASSWORD, WORK, api, q, sleep, sql } from "./lib.ts";
 import { webShot } from "./webshot.ts";
 import { DEMO_VIDEO } from "./demo-video.ts";
 
@@ -89,6 +89,52 @@ async function openDialog(page: Page, button: ReturnType<Page["getByRole"]>) {
 		}
 		await page.waitForLoadState("networkidle");
 	}
+}
+
+/**
+ * Remote workers for the workers pages: two keys of the organization, one of the instance and
+ * Priya's PostPin Desktop. Their rows are written as a worker's hello would; lastSeenAt is set
+ * now, so they show as online for a minute. Idempotent, so a retry only refreshes them.
+ */
+function seedWorkers() {
+	const org = `(SELECT id FROM organization WHERE slug = 'northlight-studio')`;
+	const user = (email: string) => `(SELECT id FROM "user" WHERE email = ${q(email)})`;
+	const steps = `ARRAY['transcode','probe','thumbnail','seekSprites','movieBarcode','sceneDetect','shotThumbnails']`;
+	const keys: [string, string, string | null, string, number][] = [
+		["wk-render-box", "Render box", org, "ppw_7Kq2", 0],
+		["wk-edit-bay", "Edit bay 2", org, "ppw_Hn4x", 2],
+		["wk-cloud-gpu", "Cloud GPU", null, "ppw_c9Tm", 6],
+	];
+	for (const [id, name, orgId, prefix, days] of keys)
+		sql(`INSERT INTO worker_key (id, name, "organizationId", hash, prefix, "createdById", "createdAt", "lastUsedAt")
+			VALUES (${q(id)}, ${q(name)}, ${orgId ?? "NULL"}, ${q(id + "-hash")}, ${q(prefix)}, ${user("alex@example.com")}, now() - interval '${days + 3} days', now())
+			ON CONFLICT (id) DO UPDATE SET "lastUsedAt" = now()`);
+	const gb = 1024 ** 3;
+	const workers = [
+		{
+			id: "w-render-box", name: "render-box", key: "wk-render-box", platform: "docker-linux-x64", encoders: ["h264_nvenc", "libx264"], concurrency: 4,
+			diagnostics: { runtime: "docker", os: "Debian GNU/Linux 13 (trixie)", arch: "x64", cpu: "AMD Ryzen 9 7950X 16-Core Processor", cores: 32, memory: 64 * gb, ffmpeg: "9.1", gpus: ["NVIDIA driver 580.95"], hardware: [{ encoder: "h264_nvenc", works: true }] },
+		},
+		{
+			id: "w-edit-bay", name: "EDIT-BAY-2", key: "wk-edit-bay", platform: "win32-x64", encoders: ["libx264"], concurrency: 2,
+			diagnostics: { runtime: "program", os: "Windows 11 Pro", arch: "x64", cpu: "Intel(R) Core(TM) i7-12700K", cores: 20, memory: 32 * gb, ffmpeg: "9.1", gpus: ["NVIDIA GeForce GTX 1060 6GB"], hardware: [{ encoder: "h264_nvenc", works: false, error: "Driver does not support the required nvenc API version. Required: 13.0 Found: 12.1" }, { encoder: "h264_qsv", works: false, error: "Error creating a MFX session: -9." }] },
+		},
+		{
+			id: "w-cloud-gpu", name: "gpu-worker-01", key: "wk-cloud-gpu", platform: "docker-linux-x64", encoders: ["h264_nvenc", "libx264"], concurrency: 6,
+			diagnostics: { runtime: "docker", os: "Debian GNU/Linux 13 (trixie)", arch: "x64", cpu: "AMD EPYC 9354 32-Core Processor", cores: 16, memory: 96 * gb, ffmpeg: "9.1", gpus: ["NVIDIA driver 580.95"], hardware: [{ encoder: "h264_nvenc", works: true }] },
+		},
+		{
+			id: "w-priya-mac", name: "Priya's MacBook Pro", user: "priya@example.com", platform: "darwin-arm64", encoders: ["h264_videotoolbox", "libx264"], concurrency: 1,
+			diagnostics: { runtime: "desktop", os: "macOS 15.4", arch: "arm64", cpu: "Apple M3 Pro", cores: 12, memory: 36 * gb, ffmpeg: "9.1", gpus: ["Apple M3 Pro"], hardware: [{ encoder: "h264_videotoolbox", works: true }] },
+		},
+	];
+	const arr = (a: string[]) => `ARRAY[${a.map(q).join(",")}]::text[]`;
+	for (const w of workers)
+		sql(`INSERT INTO processing_worker (id, name, "keyId", "userId", "organizationIds", version, protocol, platform, steps, encoders, concurrency, diagnostics, "lastSeenAt", "createdAt")
+			VALUES (${q(w.id)}, ${q(w.name)}, ${w.key ? q(w.key) : "NULL"}, ${w.user ? user(w.user) : "NULL"},
+				${w.user ? `ARRAY[${org}]::text[]` : "ARRAY[]::text[]"}, '0.11.0', 1, ${q(w.platform)}, ${steps}, ${arr(w.encoders)},
+				${w.concurrency}, ${q(JSON.stringify(w.diagnostics))}::jsonb, now(), now() - interval '2 days')
+			ON CONFLICT (id) DO UPDATE SET "lastSeenAt" = now(), stopped = false`);
 }
 
 const reviewUrl = () => {
@@ -383,6 +429,13 @@ const steps: Record<string, () => Promise<void>> = {
 		await shot(page, "members", { fullPage: true });
 		await page.goto(`${BASE}/organizations/northlight-studio/settings`);
 		await shot(page, "organization-settings");
+		seedWorkers();
+		await page.goto(`${BASE}/organizations/northlight-studio/settings/workers`);
+		await page.getByText("render-box").waitFor();
+		// the app scrolls inside its layout, so fullPage doesn't grow: a taller window shows the keys too
+		await page.setViewportSize({ width: 1440, height: 1240 });
+		await sleep(500);
+		await shot(page, "organization-workers");
 		await page.goto(`${BASE}/profile`);
 		await shot(page, "profile", { fullPage: true });
 		await page.close();
@@ -397,6 +450,12 @@ const steps: Record<string, () => Promise<void>> = {
 		await shot(page, "admin-storage", { fullPage: true });
 		await page.goto(`${BASE}/admin/users`);
 		await shot(page, "admin-users", { fullPage: true });
+		seedWorkers();
+		await page.goto(`${BASE}/admin/workers`);
+		await page.getByRole("button", { name: "EDIT-BAY-2" }).waitFor();
+		await shot(page, "admin-workers", { fullPage: true });
+		await openDialog(page, page.getByRole("button", { name: "EDIT-BAY-2" }));
+		await shotDialog(page, "worker-details");
 		await page.close();
 	},
 };

@@ -12,7 +12,7 @@ PostPin runs database migrations on startup, so you update by pulling the new im
 docker compose pull && docker compose up -d
 ```
 
-This can be automated by Watchtower or similar tools. The app and worker images share the same version, so always update both at the same time. Pin `POSTPIN_VERSION` to a version like `1.4.2` if you want to decide yourself when to update. If you set `SKIP_MIGRATIONS` to `true`, PostPin skips the migrations and may fail to start if the database is not up to date.
+This can be automated by Watchtower or similar tools. The app and worker images share the same version, so always update both at the same time, and [remote workers](./workers.md) that run the image too. The `postpin-worker` program updates itself. Pin `POSTPIN_VERSION` to a version like `1.4.2` if you want to decide yourself when to update. If you set `SKIP_MIGRATIONS` to `true`, PostPin skips the migrations and may fail to start if the database is not up to date.
 
 The editor plugins have to match the API version of your server. After an update that changes it,
 the plugins show **Plugin update required** and link to the matching download, see
