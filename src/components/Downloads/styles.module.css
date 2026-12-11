@@ -161,6 +161,13 @@
   transition: border-color 0.15s, background 0.15s;
 }
 
+/* "Other platforms" is a <button>: no browser background or font */
+button.button {
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
 .button:hover {
   border-color: var(--ifm-color-primary);
   color: var(--ifm-font-color-base);

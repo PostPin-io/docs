@@ -24,7 +24,8 @@ to every [release](https://github.com/PostPin-io/postpin/releases).
 ## Requirements
 
 - a Linux server with Docker and Docker Compose. A small VPS works, but transcoding videos needs
-  CPU and may be slow on small instances.
+  CPU and may be slow on small instances. [Remote workers](./workers.md) can take that work to
+  other machines, for example one with a graphics card.
 - a domain name and TLS certificates. PostPin needs HTTPS for sign-in and media uploads. You need
   two hostnames pointing to the server, one for the app and one for media storage, e.g.
   `postpin.example.com` and `media.example.com`.

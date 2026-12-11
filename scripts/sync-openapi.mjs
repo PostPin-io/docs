@@ -22,6 +22,7 @@ const TAGS = [
 	[/\/categories/, "Categories"],
 	[/^\/v1\/projects/, "Projects"],
 	[/^\/v1\/(openapi\.json|docs|config)$/, "Meta"],
+	[/^\/v1\/worker\//, "Workers"],
 ];
 const used = new Set();
 for (const [p, ops] of Object.entries(spec.paths)) {
@@ -34,7 +35,7 @@ for (const [p, ops] of Object.entries(spec.paths)) {
 		op.tags.forEach((t) => used.add(t));
 	}
 }
-const order = ["Projects", "Timelines", "Exports", "Markers", "Categories", "Meta", "Other"];
+const order = ["Projects", "Timelines", "Exports", "Markers", "Categories", "Meta", "Workers", "Other"];
 spec.tags = order.filter((t) => used.has(t)).map((name) => ({ name }));
 spec.info.title = "PostPin REST API";
 spec.servers = [

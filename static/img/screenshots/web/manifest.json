@@ -11,12 +11,16 @@
 		"url": "/admin/users",
 		"page": true
 	},
+	"admin-workers": {
+		"url": "/admin/workers",
+		"page": true
+	},
 	"categories": {
-		"url": "/projects/cmx3nzt4u0000dq9w5nb6pmqy/timelines/cmx3nzt5k000xdq9wcg6r90bg/exports/cmx3o009a0019dq9wyzsig4z4",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"category-presets": {
-		"url": "/projects/cmx3nzt4u0000dq9w5nb6pmqy/timelines/cmx3nzt5k000xdq9wcg6r90bg/exports/cmx3o009a0019dq9wyzsig4z4",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"dashboard": {
@@ -24,11 +28,11 @@
 		"page": true
 	},
 	"device-approve": {
-		"url": "/auth/device?user_code=M288VF24",
+		"url": "/auth/device?user_code=SM2C73PC",
 		"page": true
 	},
 	"exports": {
-		"url": "/projects/cmx3nzt4u0000dq9w5nb6pmqy/timelines/cmx3nzt5k000xdq9wcg6r90bg/exports",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports",
 		"page": true
 	},
 	"first-upload": {
@@ -44,7 +48,7 @@
 		"page": true
 	},
 	"invite-links": {
-		"url": "/projects/cmwux0tae0000fh9wjtgbrbft",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx",
 		"page": false
 	},
 	"login": {
@@ -52,7 +56,7 @@
 		"page": true
 	},
 	"marker-import": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"members": {
@@ -63,74 +67,78 @@
 		"url": "/organizations/northlight-studio/settings",
 		"page": true
 	},
+	"organization-workers": {
+		"url": "/organizations/northlight-studio/settings/workers",
+		"page": true
+	},
 	"profile": {
 		"url": "/profile",
 		"page": true
 	},
 	"project": {
-		"url": "/projects/cmx3nzt4u0000dq9w5nb6pmqy",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx",
 		"page": true
 	},
 	"review": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true
 	},
 	"review-marker": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true
 	},
 	"review-phone": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true,
 		"phone": true
 	},
 	"review-phone-marker": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true,
 		"phone": true
 	},
 	"review-responses": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true
 	},
 	"screening-end": {
-		"url": "/projects/cmwuwv4nx0000zb9w972vb3y2/timelines/cmwuwv4on000xzb9wg24tfhtt/exports/cmwuwv9un0019zb9wr97cf8r5",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"screening-remote": {
-		"url": "/projects/cmwuwv4nx0000zb9w972vb3y2/timelines/cmwuwv4on000xzb9wg24tfhtt/exports/cmwuwv9un0019zb9wr97cf8r5",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": true
 	},
 	"screening-slate": {
-		"url": "/projects/cmwuwv4nx0000zb9w972vb3y2/timelines/cmwuwv4on000xzb9wg24tfhtt/exports/cmwuwv9un0019zb9wr97cf8r5/screening?session=f4e735f3-8f99-4d6d-89ce-30c2c15c5850",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j/screening?session=42e38a5d-27f8-45eb-8616-40163b11fb88",
 		"page": true
 	},
 	"screening-start": {
-		"url": "/projects/cmwuwv4nx0000zb9w972vb3y2/timelines/cmwuwv4on000xzb9wg24tfhtt/exports/cmwuwv9un0019zb9wr97cf8r5",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"share-access": {
-		"url": "/projects/cmwux0tae0000fh9wjtgbrbft",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx",
 		"page": false
 	},
 	"share-join": {
-		"url": "/s/BJJCJR2WT6QD5gekohjdj90cGMrW_TYSxXSsggPQC2U",
+		"url": "/s/RdLxJE9uf7FEw327bYHjz-VdCUTd9QW6pD6Pxm30VVw",
 		"page": true
 	},
 	"share-link-new": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"share-links": {
-		"url": "/projects/cmx4p8x1s0000e79wcunnri0u/timelines/cmx4p8x2i000xe79wdb7rdko6/exports/cmx4p942x0019e79w235v4780",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports/cmxjfazw30019g09wt7nsin0j",
 		"page": false
 	},
 	"share-project": {
-		"url": "/projects/cmwux0tae0000fh9wjtgbrbft",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx",
 		"page": false
 	},
 	"share-view": {
-		"url": "/s/BJJCJR2WT6QD5gekohjdj90cGMrW_TYSxXSsggPQC2U",
+		"url": "/s/RdLxJE9uf7FEw327bYHjz-VdCUTd9QW6pD6Pxm30VVw",
 		"page": true
 	},
 	"signup": {
@@ -138,7 +146,11 @@
 		"page": true
 	},
 	"upload": {
-		"url": "/projects/cmwuwv4nx0000zb9w972vb3y2/timelines/cmwuwv4on000xzb9wg24tfhtt/exports",
+		"url": "/projects/cmxjfaus80000g09wccdjv2lx/timelines/cmxjfausz000xg09ww6q6qmgi/exports",
+		"page": false
+	},
+	"worker-details": {
+		"url": "/admin/workers",
 		"page": false
 	}
 }

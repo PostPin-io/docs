@@ -1,7 +1,7 @@
 {
 	"repository": "https://github.com/PostPin-io/postpin",
 	"branch": "main",
-	"commit": "f20448f0b9946335af294e33452caa8a90d93b3b",
-	"commitSubject": "Merge pull request #154 from PostPin-io/feat/desktop-linux",
-	"syncedAt": "2026-12-01"
+	"commit": "6991381d4aa519e9dbb401cdf8523c2b6f22fac4",
+	"commitSubject": "Merge pull request #194 from PostPin-io/feat/remote-workers",
+	"syncedAt": "2026-12-11"
 }

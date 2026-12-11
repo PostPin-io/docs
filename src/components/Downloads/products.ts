@@ -39,6 +39,12 @@ export interface Product {
    * from a file, like the server. `release` finds the release whose version the row shows.
    */
   link?: {label: string; to: string; release: RegExp};
+  /** a docs page about it, linked next to the version */
+  guide?: {label: string; to: string};
+  /** a button to a docs page for a way to get it that isn't a release file, e.g. a Docker image */
+  extra?: {label: string; meta: string; icon: IconName; to: string};
+  /** many downloads: only the visitor's own shows, the others behind "Other platforms" */
+  collapse?: boolean;
 }
 
 /** A program PostPin works with. The page asks for it first, then shows what to download. */
@@ -133,6 +139,26 @@ export const SERVER: Product = {
   // the setup script downloads compose.yml and env.example itself
   downloads: [],
   link: {label: 'Installation guide', to: '/self-hosting/installation', release: /^compose\.yml$/},
+};
+
+// The headless remote worker (packages/worker in the main repo, the release's worker-binary job):
+// postpin-worker-<os>-<arch>.tar.gz, .zip on Windows. Shown under Server, once a release has it.
+export const WORKER: Product = {
+  id: 'worker',
+  name: 'postpin-worker',
+  description: 'Remote worker that processes uploads on another machine, with its graphics card',
+  icon: {name: 'chip'},
+  downloads: [
+    {os: 'mac', arch: 'Apple silicon', cpu: 'arm64', pattern: /^postpin-worker-macos-arm64\.tar\.gz$/},
+    // the browser doesn't tell an Intel Mac apart: Apple silicon is the one highlighted
+    {os: 'mac', arch: 'Intel', cpu: 'x64', alternative: true, pattern: /^postpin-worker-macos-x64\.tar\.gz$/},
+    {os: 'windows', arch: 'x64', cpu: 'x64', pattern: /^postpin-worker-windows-x64\.zip$/},
+    {os: 'linux', arch: 'x64', cpu: 'x64', pattern: /^postpin-worker-linux-x64\.tar\.gz$/},
+    {os: 'linux', arch: 'ARM64', cpu: 'arm64', pattern: /^postpin-worker-linux-arm64\.tar\.gz$/},
+  ],
+  guide: {label: 'Remote workers guide', to: '/self-hosting/workers'},
+  extra: {label: 'Docker image', meta: 'Linux · x64, ARM64', icon: 'docker', to: '/self-hosting/workers#the-worker-image'},
+  collapse: true,
 };
 
 export const OS_LABEL: Record<Os, string> = {mac: 'macOS', windows: 'Windows', linux: 'Linux'};

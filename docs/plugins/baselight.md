@@ -48,7 +48,11 @@ this file exists.
   deliverable that isn't disabled. The scene's deliverables stay as they were. There are no render
   presets and no render to disk settings.
 - **Markers are marks.** PostPin markers become marks on the scene's timeline. Their colours are the
-  scene's mark categories, so a marker gets the category with its colour. The title is the first
+  scene's mark categories, so a marker gets the category with its colour. A PostPin category named
+  "Baselight" and a mark category, like "Baselight VFX", always gets that mark category. If the
+  scene doesn't have it yet, PostPin adds it in the category's colour from PostPin. A name the scene
+  already uses, also for a strip category, is never overwritten. If a category can't be added, the
+  marks carry it in their note as `#Baselight VFX`, and the plugin warns about it. The title is the first
   line of the mark's note, the description the lines after it. Baselight can't edit a mark, so
   PostPin replaces it when the marker changes. A marker before the start of the scene can't be pushed.
 - Each push or removal of markers is one undo step in Baselight.

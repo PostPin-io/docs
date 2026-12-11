@@ -9,7 +9,13 @@ description: "Organize video review in PostPin: the dashboard, projects, timelin
 ## Dashboard
 
 The dashboard lists the projects of your active organization. Each card shows a thumbnail of the
-latest export, and when the project was created and last updated.
+latest export, and when the project was last updated and when it was created.
+
+"Updated" is the last real change to a project or anything in it: a new or edited marker, a reply,
+a finished upload, a rename, a new category. Syncing a plugin without changes doesn't count. A
+project only counts the timelines you can see. The same goes for timelines (their exports) and
+exports (their markers and replies). Tables show the day and time, like "Today, 14:32" or
+"28 Nov, 10:00", cards how long ago, like "5 h" or "3 d". Hover over it for the exact moment.
 
 <Screenshot name="dashboard" alt="The dashboard with three projects" />
 
@@ -18,8 +24,8 @@ latest export, and when the project was created and last updated.
 - **Search projects** filters by name.
 - The **Table / Cards** toggle switches between the card grid and a list. Phones always show
   cards.
-- **⋯ › Sort by** sorts by name, creation date or last update. The arrow button next to it flips
-  the order.
+- **⋯ › Sort by** sorts by **Name**, **Updated** or **Created**. The arrow button next to it flips
+  the order. Your browser remembers the choice.
 
 A click on a project's thumbnail, its name or **Open** opens it. The **⋯** menu of a project card
 has **Open project**, [**Invitations**](./sharing.md#share-a-project-or-timeline), **Rename
@@ -100,7 +106,10 @@ browser. Reviewers can't.
 
 1. Drop a video into the dialog or click to choose one. MP4, MOV, WebM and MXF with H.264, HEVC,
    ProRes, VP9 or MPEG-2 work. If the server limits the file size, the dialog says how large a file
-   may be.
+   may be. For a large file, **Upload it with PostPin Desktop** (not on phones) opens
+   [PostPin Desktop](../plugins/index.md#uploading-video-files) with this timeline chosen. It
+   prepares the streaming versions on your computer, so the export can be reviewed sooner, and
+   continues after a break. **Get it** opens the download.
 2. PostPin reads the file in the browser and fills in the **Name**, the **Frame rate** and the
    **Start timecode** (from the timecode track of MOV and MP4 files). These values are marked
    _estimated_; check them and change them if they're wrong. Phone videos often have a variable

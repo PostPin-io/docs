@@ -128,3 +128,7 @@ exist in the web app.
 ## Reference
 
 The pages under **Reference** in the sidebar are generated from the server's OpenAPI spec.
+
+The endpoints under **Workers** are the API that [remote workers](../self-hosting/workers.md) and
+PostPin Desktop use to process uploads. They sign in with a worker key or a PostPin session. You
+don't need them for your own tools.

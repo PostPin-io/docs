@@ -1,7 +1,7 @@
 ---
 title: Sharing and roles
 sidebar_position: 6
-description: "Share PostPin projects with your team through roles, and send clients a share link to review a cut and leave notes without an account."
+description: "Share PostPin projects with your team through roles, and send clients a share link to review a cut, leave notes and answer shared markers without an account."
 ---
 
 # Sharing and roles
@@ -15,7 +15,7 @@ someone outside the team, like a client, send a [share link](#share-links). It n
 | Role         | Can                                                                                                                                                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Reviewer** | Watch exports, add markers and replies, edit, delete and close their own markers, add categories and edit or delete the ones they added. Can't use the [plugins](../plugins/index.md).                                        |
-| **Member**   | Everything a reviewer can, plus use the plugins, create, rename and delete projects, timelines and exports, upload, edit, delete and close anyone's markers, edit and delete anyone's categories, add categories from presets, save category presets and delete their own, invite people and change or revoke their own invitations, create share links and edit or delete their own, and run [screenings](./screening.md). |
+| **Member**   | Everything a reviewer can, plus use the plugins, create, rename and delete projects, timelines and exports, upload, edit, delete and close anyone's markers, edit and delete anyone's categories, add categories from presets, save category presets and delete their own, invite people and change or revoke their own invitations, create share links and edit or delete their own, [share markers with guests](#sharing-markers-with-guests) and reply to guests, and run [screenings](./screening.md). |
 | **Admin**    | Everything a member can, plus change roles, remove members, revoke anyone's invitations and access, edit or delete anyone's share links, and delete anyone's category presets. |
 | **Owner**    | Everything an admin can, plus rename and delete the organization.                                                                                                        |
 
@@ -101,8 +101,10 @@ one is already open.
   guests can only watch.
 - **Note:** an optional text the guest sees over the video. It also goes into the e-mail when you
   send the link.
-- **Expiry:** 24 hours (**24h**), 7 days (**7d**, the default), 30 days (**30d**) or
-  **infinitely**: the link then works until it is deleted.
+- **Expiry:** 24 hours (**24h**), 7 days (**7d**, the default), 30 days (**30d**),
+  **infinitely** (the link then works until it is deleted) or a day of your choice: click the
+  calendar and pick a day, at most a year ahead. The link works until the end of that day, in your
+  time zone, and the button shows the day.
 
 Click the check mark to create the link. The share button in the header then shows the number of
 active links of the export.
@@ -114,9 +116,9 @@ link without expiry.
 [Screening](./screening.md) links also have a projector icon. Its buttons:
 
 - **Edit** (the gear) changes the panels and the note. A click on the panels icon opens the same
-  form. The expiry keeps its time left unless you
-  pick a new one, which then counts from now. Expired links stay in the list, greyed out, and
-  editing them with a new expiry makes them work again.
+  form. The expiry keeps its time left unless you pick a new one; a preset then counts from now.
+  Expired links stay in the list, greyed out, and editing them with a new expiry makes them work
+  again.
 - **Details** shows the link itself, the visits and guests, when it was last opened, the exact
   expiry (or "Never expires"), who created it, the whole note, and the category its guests' markers go into. Screening
   links also show their guest limit.
@@ -140,18 +142,23 @@ Then they get the review screen with the panels the link shows and the note over
 <Screenshot name="share-view" alt="The review screen of a share link" />
 
 - Guests add markers with <kbd>M</kbd> or **Add marker at playhead** like the team, and edit,
-  move, delete and [close](./review.md#closing-markers) their own markers, ranges included. They
-  only see their own markers, not the team's or other guests'. When someone of the team closed one
-  of them, it says "Closed by the team".
-- Their markers go into the link's category. They can't pick a category or reply to markers.
-  They can copy, cut and paste their markers within the link's export, and undo and redo their
-  changes. If the team renames the category, changes its colour or merges it into another, guests
+  move, delete and [close](./review.md#closing-markers) their own markers, ranges included. Besides
+  their own, they only see the markers the team [shared with guests](#sharing-markers-with-guests),
+  marked "Team", or with the name of the guest who left it. When someone of the team closed one of
+  their markers, it says "Closed by the team".
+- Guests reply to their own markers and to shared ones with **Reply**. Under the field, PostPin says
+  who reads it: "The team sees your reply", or "The team and the other guests see your reply" on a
+  shared marker. They can delete their own replies.
+- Their markers go into the link's category. They can't pick a category. They can copy, cut and
+  paste their markers within the link's export, and undo and redo their changes. If the team renames the category, changes its colour or merges it into another, guests
   see it without a reload.
 - Guests see the export's [subtitles](./review.md#subtitles) and can switch them on in the
   player's settings. The layout button in the header switches between video on top and video on
   the left, the layout for [vertical video](./review.md#vertical-video), for their visit. The **⋯** menu with
   the cut detection and the imports is for the team only.
 - The team sees guest markers on the export with the guest's name as the author.
+- The button with the sun, moon or screen at the right of the header switches between **System**,
+  **Light** and **Dark**, like the account menu for the team. The browser remembers the choice.
 - The browser remembers the guest, so opening the link again continues with the same name. A link
   accepts at most 500 guests, a screening link only as many as its guest limit.
 
@@ -163,6 +170,22 @@ links after a rename, PostPin creates a new "Guest" category. Screening links ha
 
 When a link expires or is deleted, guests who have it open see "This link is no longer active"
 right away, not only with their next click.
+
+### Sharing markers with guests
+
+The team's markers stay with the team unless someone shares them. A shared marker is shown to the
+guests of every share link of the export, and they can reply to it. Use it to ask a client about a
+shot, or to tell them a note of theirs was taken care of.
+
+- **Share** next to **Reply** in an open marker, or the globe in the batch pane, shares markers.
+  See [Sharing markers with guests](./review.md#sharing-markers-with-guests).
+- Replies on a marker guests see, a shared one or a guest's own, go to the guests unless you pick
+  **Internal**. Internal notes are yellow, with a lock, and guests never see them. See
+  [Replies](./review.md#replies).
+- A guest's reply opens a closed marker again.
+
+Members, admins and owners can share markers and reply to guests. Reviewers' replies on these
+markers are internal notes. [Screening](./screening.md) links show no shared markers.
 
 ## Invite to the whole organization
 
