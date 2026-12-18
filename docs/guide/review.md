@@ -15,8 +15,15 @@ the divider between them to resize the panes. PostPin remembers the layout in yo
 Changes from other reviewers, and from your own other tabs, appear without a reload: new, moved and
 deleted markers, replies and category changes.
 
-Members, admins and owners can drop a video file on the review screen to upload it as a new export
+With [Viewer](./sharing.md#on-a-project-timeline-or-export) access you only watch: there is no
+marker editor, a selected marker opens in the list, and the keys that add or edit markers and
+pasting do nothing.
+
+Editors and up can drop a video file on the review screen to upload it as a new export
 of the same timeline. See [Upload from the browser](./projects.md#upload-from-the-browser).
+
+A link to the review screen with `?marker=<id>` at the end, as the plugins open it, selects that
+marker and pauses the video on it.
 
 ## Player
 
@@ -99,6 +106,11 @@ step failed. You can start reviewing before processing has finished. Uploads fro
 [PostPin Desktop](../plugins/index.md#postpin-desktop) can be reviewed on the streaming versions
 while the original is still uploading.
 
+An export whose upload hasn't finished has no timeline yet. Opened, it shows the upload status
+instead, the same as its thumbnail in the [export list](./projects.md#exports): the progress of an
+upload from a plugin or PostPin Desktop, **Resume** for an interrupted upload from your browser, or
+"Upload incomplete".
+
 ## Vertical video
 
 PostPin reviews vertical video, for example for Reels, TikTok or Shorts, upright. Phone videos are
@@ -170,11 +182,11 @@ editor. PostPin estimates one from the picture: one video track, split into shot
 changes. The **⋯** under the video (**Cuts and import**) shows it under **Cut detection**: how many
 video clips on how many tracks, and how **Sensitive**, **Medium** or **Insensitive** the detection
 is, or **No cuts** for one clip over the whole video. Pick another one, and PostPin rebuilds the
-shots and their images. Members, admins and owners can change this once processing is done. If cut
+shots and their images. Editors and up can change this once processing is done. If cut
 detection was off for the upload, only **No cuts** is available ("Cut detection was off.").
 
 If the upload came with an EDL or FCPXML, the timeline comes from that file instead, and the section
-is called **Timeline from the EDL** (or FCPXML). If it was the wrong file, members, admins and owners
+is called **Timeline from the EDL** (or FCPXML). If it was the wrong file, editors and up
 can go back to estimated cuts there: pick a sensitivity under "Or detect the cuts from the video"
 and confirm with **Replace**. Markers imported from the file stay. If PostPin couldn't use the file
 that came with the upload, a dot on the **⋯** says so, and the menu gives the reason.
@@ -189,7 +201,7 @@ from a colleague who works without a plugin. PostPin reads CMX3600 EDLs and FCPX
 `.fcpxmld` bundles). **Import from a file** in the **⋯** menu has:
 
 - **Timeline**: the clips of the file become the timeline of a web upload, exact cuts instead of
-  estimated ones, and its markers come along. Members, admins and owners, once the video is
+  estimated ones, and its markers come along. Editors and up, once the video is
   processed. Uploads from a plugin keep the timeline from your editor.
 - **Markers**: only the markers of the file are added to the export, on any upload. Everyone who
   can add markers can import them.
@@ -220,7 +232,7 @@ first and the last one before anything is imported. **Choose another** picks a d
   on under **Subtitles** in the [playback settings](#player). Everyone who watches the export sees
   them, [share link](./sharing.md#share-links) guests too. In the full timeline, each track gets a
   lane of its own above the video tracks; click a subtitle there to jump to it. Subtitles past the
-  end of the video are left out. Members, admins and owners add subtitle tracks, once the video is
+  end of the video are left out. Editors and up add subtitle tracks, once the video is
   processed. The window lists the tracks under **Subtitles on this export**; the bin (**Remove these
   subtitles**) takes one off the export for everyone.
 - **Markers**: every subtitle becomes a marker. **Markers as** **Points** sets a marker at the
@@ -248,7 +260,7 @@ deselects the marker; outside the fields, <kbd>Esc</kbd> deselects it. The butto
 creating a new marker, you can immediately start typing the title") puts the cursor into the title
 of every new marker, so you can type right after pressing <kbd>M</kbd>. Your browser remembers the
 setting. The bin (**Delete marker**) deletes the marker right away. Markers you may not edit open
-as **View Marker**, read-only. In a narrow marker panel, the category shrinks to its colour dot.
+as **View Marker**, with the title and the description as text. In a narrow marker panel, the category shrinks to its colour dot.
 Without a selected marker, the editor says **No marker selected**.
 
 To read markers without the editor, fold it away: click its title (**Fold the editor away (E)**)
@@ -279,38 +291,86 @@ in PostPin; the plugins don't sync them.
 
 ### The marker list
 
-Each card in the list shows an arrow to open it, a circle to [close](#closing-markers) the marker,
-its title, the number of replies and its category with a border in its colour, and a bar in the
-category colour on the left. A globe marks a marker [shared with guests](#sharing-markers-with-guests).
-A marker without a title shows the first line of its description, or "Untitled". While the video plays,
-the card of the range under the playhead, or of the last marker the playhead passed, is outlined in
-red, and the list scrolls along to it. When you scroll the list yourself, it stops following for a
-few seconds.
+The marker list is a table, one row per marker. Every row starts with an arrow to open it and a
+circle to [close](#closing-markers) the marker, then the title and the columns you picked. A stroke
+on the left has the category's colour, every other row is a shade lighter, and the selected one
+lighter still. A marker without a title shows the first line of its description, or "Untitled".
+The target button at the end of the row (**Jump to the marker**) jumps to it.
 
-- Click a card to select it and show it in the editor. The playhead stays where it is, so you can
+- Click a row to select it and show it in the editor. The playhead stays where it is, so you can
   look through the markers while you watch. <kbd>⌥</kbd>/<kbd>Alt</kbd> + click jumps to the marker.
-- The target button on the card (**Jump to the marker**) jumps to it.
-- The arrow at the card's left edge (**Open** / **Close**) opens and closes a marker with one click,
-  whether it's selected or not. It shows when you hover over a card, and on the selected and the
-  open ones. Clicking the selected card once more, or pressing <kbd>Enter</kbd>, opens it too. A
+- The arrow at the row's left edge (**Open** / **Close**) opens and closes a marker with one click,
+  whether it's selected or not. It shows when you hover over a row, and on the selected and the
+  open ones. Clicking the selected row once more, or pressing <kbd>Enter</kbd>, opens it too. A
   double-click opens a marker that isn't selected yet. It stays open until you close it again.
-- An open card shows the whole title, with the author and the date below it and the category, the
-  number of replies and the shared state on the right. When the marker was edited shows in the
-  date's tooltip. Below that come who closed it, if it's closed, the description and the replies
+- An open marker shows the whole title, with the author and the date below it, and on the right the
+  number of replies and the category when no column shows them. When the marker was edited shows in
+  the date's tooltip. Below that come who closed it, if it's closed, the description and the replies
   under **Responses** with their number (click to fold them in or out). At the bottom are the
   timecode on the left and **Share** and **Reply** on the right. Markers of
   [share link](./sharing.md#share-links) guests show the guest's name as the author.
-- To move a marker, click its timecode in the open card and type a new one. <kbd>Enter</kbd>
+- To move a marker, click its timecode in the open marker and type a new one. <kbd>Enter</kbd>
   saves it, <kbd>Esc</kbd> cancels. Only the people who may edit the marker can change it.
 - A range shows one end at a time. Click the half diamond in front of the timecode to switch
   between its start and its end. Changing the end changes the range's length.
 
-When you select a marker on the timeline, the list scrolls to its card. <kbd>Space</kbd> still
-plays and pauses while a card has the focus.
+When you select a marker on the timeline, the list scrolls to its row. <kbd>Space</kbd> still
+plays and pauses while a row has the focus.
+
+#### Columns and row size
+
+The button at the end of the headings (**Columns and row size**), or a right-click on the headings,
+opens a menu:
+
+<Screenshot name="review-marker-list" alt="The menu for the marker list's row size, columns and sort order" />
+
+- **Row size**: four buttons, from **Small rows** for many markers at once over **Medium rows** to
+  **Large rows** with a line of the description under the title and **Extra large rows** with two.
+  The team starts at medium, [share link](./sharing.md#share-links) guests at large.
+- **Columns**: the title is always there. Tick the others you want:
+
+  | Column        | Shows                                                       |
+  | ------------- | ----------------------------------------------------------- |
+  | **Timecode**  | where the marker starts, in front of the title              |
+  | **Duration**  | the length of a range, "–" for a point marker               |
+  | **Shared**    | a globe on markers [shared with guests](#sharing-markers-with-guests). Not for guests. |
+  | **Author**    | who wrote it, as initials in their colour; the name is in the tooltip |
+  | **Responses** | the number of replies                                       |
+  | **Category**  | the category's name                                         |
+  | **Created**   | the day it was made; the tooltip has the time               |
+  | **Updated**   | the day it was last changed                                 |
+  | **Closed**    | the day it was closed, "–" while it's open; the tooltip says by whom |
+
+  Shared, Author, Responses and Category are on at first. Their headings are icons; hover over one
+  for its name.
+- **Sort by**, see below.
+- **Reset columns** goes back to the first choice.
+
+Your browser remembers the columns and the row size, for every export. Columns that don't fit a
+narrow list drop out from the right and come back when the list is wider. The menu marks them
+"doesn't fit", and the button shows how many.
+
+#### Sorting
+
+Click a heading to sort by it, and again to sort the other way round. A chevron marks the column the
+list is sorted by. You can sort by **Timecode** (the default), **Title**, **Category**,
+**Responses**, **Author**, **Created**, **Updated** and **Closed**, also under **Sort by** in the
+column menu, for a column that isn't shown. Markers that are alike, for example in the same
+category, stay in timeline order. Markers without a value, an untitled one by title or an open one
+by **Closed**, come last either way round.
+
+#### The playhead in the list
+
+While the list is sorted by timecode, a thin red line between the rows shows where the playhead is.
+The timecode of the marker it's on, the range it's in or the last marker it passed, turns red.
+Without the Timecode column, or sorted by something else, a small red flag at the left edge marks
+that row instead. While the video plays, the list scrolls along. When you scroll it yourself, it
+stops following for a few seconds.
+
+#### Search and filters
 
 The header of the list has a **Search** field. It finds markers by title, description, replies,
-author or guest name, and creation date, also names with umlauts. The arrow button next to it flips
-the sort order.
+author or guest name, and creation date, also names with umlauts.
 
 Below the header, **Filter** opens the filters:
 
@@ -325,8 +385,7 @@ filters also apply to the markers on the timeline and the scrub bar.
 
 The **⋯** menu has:
 
-- **Sort by** sorts by **Timecode** (the default), **Updated at**, **Created at** or **User**.
-- **Expand All / Collapse All** opens or closes every card.
+- **Expand All / Collapse All** opens or closes every marker.
 - **Export…** saves the markers as a file, see [Exporting markers](#exporting-markers).
 
 ### Closing markers
@@ -334,21 +393,21 @@ The **⋯** menu has:
 When a marker is taken care of, close it with the circle in front of its title (**Close marker
 (done)**). Closed markers leave the list, and a message says so: "Marker closed · show them with
 the archive button". The archive button next to the search shows how many markers are closed.
-Click it (**Show closed markers**) to show them in the list and on the timeline, faded, with a green
-tint and their title struck through. Click it again to hide them. Your browser remembers the
+Click it (**Show closed markers**) to show them in the list and on the timeline, faded and with their
+title struck through. Click it again to hide them. Your browser remembers the
 choice. When all markers are closed, the list says so and has a **Show closed markers** button.
 
-The circle of a closed marker is ticked. Its tooltip, and the open card, say who closed it ("Closed
+The circle of a closed marker is ticked. Its tooltip, and the open marker, say who closed it ("Closed
 by …"). Click the circle to reopen the marker. <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes
 closing and reopening like any other marker change.
 
 A reply opens a closed marker again, unless it comes from the person who closed it, for example to
 note "fixed in v3", or from someone who may not reopen it.
 
-Members, admins and owners can close and reopen any marker, reviewers only their own.
+Editors and up can close and reopen any marker, reviewers only their own.
 [Share link](./sharing.md#share-links) guests close and reopen their own markers, and see "Closed by
-the team" when someone of the team closed one. On a phone, **Close** and **Reopen** are at the top
-of an opened marker.
+the team" when someone of the team closed one. On a phone, the same circle stands in front of the
+marker in the list and of its title when you open it.
 
 Closed markers stay in PostPin only: a plugin sync takes them out of your editor, and a `#Done`
 tag in your editor closes a marker in PostPin. See [Done markers](../plugins/index.md#done-markers).
@@ -357,15 +416,15 @@ tag in your editor closes a marker in PostPin. See [Done markers](../plugins/ind
 
 Guests of a [share link](./sharing.md#share-links) see their own markers. To show them one of the
 team's markers too, for example to ask a client about a shot, click **Share** next to **Reply** in
-the open marker. It then says **Shared**, and a click on it stops sharing. A shared marker that
-isn't open shows a globe. To share several markers at once, select them and use the globe in the
+the open marker. It then says **Shared**, and a click on it stops sharing. The **Shared** column of the
+[marker list](#columns-and-row-size) shows a globe on shared markers. To share several markers at once, select them and use the globe in the
 [batch pane](#selecting-copying-and-deleting-markers).
 
 The guests of all share links of the export then see the marker, marked "Team", and can reply to
 it. **Shared with guests** under **Filter** shows only the shared markers. A
 [screening](./screening.md) shows no shared markers.
 
-Sharing a marker and replying to guests need the Member role or higher, like creating share links.
+Sharing a marker and replying to guests need Editor access or higher, like creating share links.
 
 ### Exporting markers
 
@@ -422,6 +481,22 @@ works between exports and browser windows, for example to carry open notes over 
 version: PostPin keeps what you copied, not your browser. Cut markers are shown faded until you
 paste them; <kbd>Esc</kbd> cancels the cut.
 
+When the markers don't all fit, PostPin asks before it pastes. Each answer is a card with a small
+sketch of what happens to the markers; **Cancel** pastes nothing.
+
+- **Different frame rates**: the markers come from a video at another frame rate. **Same moments**
+  puts them at the same moments in the video as before. **Same frame numbers** keeps their
+  distances in frames, so they end up further apart or closer together, and ranges get longer or
+  shorter.
+- **The markers don't fit** or **Some markers don't fit**: markers would land after the end of the
+  video. **Put them at the end** puts them on the last frame; ranges keep their length and end
+  there. **Leave them out** (**Don't paste** when it's all of them) skips them.
+- **A range runs past the end** or **Some ranges run past the end**: ranges start in the video but
+  end after it. **Cut them off at the end** keeps their start and ends them on the last frame.
+  **Leave them out** skips them.
+
+Markers you cut and left out stay where they were, still cut, so you can paste them somewhere else.
+
 With two or more markers selected, the editor changes them together, for example
 **3 markers selected** (team only, not on share links):
 
@@ -431,7 +506,7 @@ With two or more markers selected, the editor changes them together, for example
 - The arrows button opens the selected markers in the list (**Expand the 3 markers**), or closes
   them if some are open.
 - The globe shares them with the guests of the share links (**Share 3 markers with guests**), or
-  stops sharing them when all are shared. Only for members, admins and owners.
+  stops sharing them when all are shared. Only for editors and up.
 - The tick button closes them as done (**Close 3 markers (done)**). When all of them are closed, it
   reopens them (**Reopen 3 markers**).
 - The bin deletes them, **✕** (**Deselect (Esc)**) clears the selection.
@@ -453,9 +528,9 @@ undoing yours.
 
 ## Replies
 
-Click **Reply** in an open marker card to open its thread below the list. Type your reply and send
+Click **Reply** in an open marker to open its thread below the list. Type your reply and send
 it with the button or <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd>. The reply field grows with the
-pane. The arrow button (**Back to editor**) goes back to the editor. The open marker card lists the
+pane. The arrow button (**Back to editor**) goes back to the editor. The open marker lists the
 replies under **Responses** with their number. Click **Responses** to fold them in or out.
 
 <Screenshot name="review-responses" alt="The replies of a marker" />
@@ -505,7 +580,7 @@ To manage categories, open a marker and click **New category** next to the categ
 - **Presets** opens the [category presets](#category-presets).
 
 Everyone in the team can add categories. Reviewers can edit and delete the categories they added;
-members, admins and owners can edit and delete all of them, and add categories from a
+editors and up can edit and delete all of them, and add categories from a
 [preset](#category-presets). Reviewers don't see **Presets**.
 
 ### Category presets
@@ -531,15 +606,16 @@ categories of a project as a preset, click **New preset**, select the categories
 **Save**, then enter a **Preset name** and click **Save preset**. The preset is available in every
 project of the organization.
 
-Members, admins and owners can save presets. Members can delete the presets they saved, admins and
+Editors and up can save presets. Editors and managers can delete the presets they saved, admins and
 owners any of them: select the preset and click the bin twice. Built-in presets can't be changed
 or deleted.
 
 ## Keyboard shortcuts
 
 These work anywhere on the review screen, except while you type in a field. <kbd>?</kbd>, or
-**Keyboard shortcuts** in the account menu, shows the list in PostPin. Where the table says
-<kbd>⌘</kbd>, use <kbd>Ctrl</kbd> on Windows and Linux.
+**Keyboard shortcuts** in the account menu, shows the list in PostPin. It leaves out the shortcuts
+that do nothing for you, for example the marker shortcuts on a share link without markers. Where
+the table says <kbd>⌘</kbd>, use <kbd>Ctrl</kbd> on Windows and Linux.
 
 | Key                                                 | Action                                     |
 | --------------------------------------------------- | ------------------------------------------ |
@@ -573,13 +649,24 @@ top and the markers below it. There is no timeline and no shot grid; markers sit
 instead, and a tap close to one jumps to it.
 
 <Screenshot name="review-phone" alt="The review screen on a phone: the video on top, the marker list below it" />
-<Screenshot name="review-phone-marker" alt="A marker opened full screen on a phone, with its edit pane" />
+<Screenshot name="review-phone-marker" alt="A marker opened full screen on a phone, to be read, with its replies" />
 
 - The clock button opens **Jump to time**, where you enter a timecode or frame number.
-- Tap a marker to jump to it. The circle in front of it closes it. The pencil opens it full screen
-  with its edit pane, its replies and **Change position**, which moves it to a typed timecode or to
-  the playhead. The globe at the top shares it with guests. Swipe left or right to go to the next
-  or previous marker, and swipe down to close it.
+- The markers are rows: the title, and under it the category and who wrote it, when it wasn't you.
+  Tap a row to jump to the marker. The circle in front of it closes it. The playhead line shows
+  between the rows here too. The sort button next to the search flips the order and says what the
+  list is sorted by, unless it's the timecode; **Sort by** in the **⋯** menu picks it.
+- The chevron at the end of a row (**Open marker**) opens the marker full screen to be read: the
+  category, the timecode, who wrote it and when, the title and the description, then the replies
+  like a chat, oldest first. The reply field stays at the bottom, and a sent reply shows right
+  above it. The circle in front of the title closes the marker or opens it again. The globe at the
+  top shares it with guests. Swipe left or right to go to the next or previous marker, and swipe
+  down to close it.
+- **Edit** in the top right corner, or a tap on the title, switches to the editor (**Edit
+  Marker**), with **Change position**, which moves the marker to a typed timecode or to the
+  playhead, and the bin to delete it. **Done** in the same corner, or swiping down, goes back to
+  reading. While you edit, swiping to the next marker is off. A marker you just added opens in the
+  editor, ready for its title.
 - The gear opens the [playback settings](#player) as a sheet along the bottom. The volume is the
   phone's own. The imports in the **⋯** menu need a computer.
 - Turn the phone sideways to fill the screen with the video. On an iPhone, **Fullscreen** opens

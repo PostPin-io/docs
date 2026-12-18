@@ -42,15 +42,15 @@ Guides you start from this page run even while guides are switched off.
 
 ## Tutorials
 
-| Tutorial | What it covers | Where it starts | Lowest role |
+| Tutorial | What it covers | Where it starts | Needs |
 | --- | --- | --- | --- |
-| **Your first upload** | Create your organization, a project and a timeline, and upload your first export. | On the dashboard, on its own for new accounts. See [Your first upload](./getting-started.md#your-first-upload). | Member |
-| **Your first review** | Leave a marker on a frame, give it a category, jump between markers and reply to one. | On its own on the first export you open. From this page, on the latest export you may leave markers on. | Reviewer |
-| **Installing the Resolve plugin** | Install the PostPin plugin in DaVinci Resolve Studio on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
-| **Installing the Premiere Pro plugin** | Install the PostPin panel in Premiere Pro on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
-| **Installing the After Effects plugin** | Install the PostPin panel in After Effects on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
-| **Installing PostPin Desktop** | Install PostPin Desktop for Pro Tools, REAPER, Baselight, FilmCraft, EffectCraft or SoundCraft on macOS, Windows or Linux, connect it and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Member |
-| **Using the plugin** | The plugin's panel: where exports go, and markers from PostPin into your program and back. | On its own on the dashboard once a plugin is signed in and an export has markers, or right after an install tutorial. | Member |
+| **Your first upload** | Create your organization, a project and a timeline, and upload your first export. | On the dashboard, on its own for new accounts. See [Your first upload](./getting-started.md#your-first-upload). | Can create projects |
+| **Your first review** | Leave a marker on a frame, give it a category, jump between markers and reply to one. | On its own on the first export you open. From this page, on the latest export you may leave markers on. | Reviewer access |
+| **Installing the Resolve plugin** | Install the PostPin plugin in DaVinci Resolve Studio on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Editor access |
+| **Installing the Premiere Pro plugin** | Install the PostPin panel in Premiere Pro on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Editor access |
+| **Installing the After Effects plugin** | Install the PostPin panel in After Effects on macOS or Windows and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Editor access |
+| **Installing PostPin Desktop** | Install PostPin Desktop for Pro Tools, REAPER, Baselight, FilmCraft, EffectCraft or SoundCraft on macOS, Windows or Linux, connect it and sign it in. | From [the plugin question](#the-plugin-question) on an export list, or from this page. | Editor access |
+| **Using the plugin** | The plugin's panel: where exports go, and markers from PostPin into your program and back. | On its own on the dashboard once a plugin is signed in and an export has markers, or right after an install tutorial. | Editor access |
 
 The install tutorials pick your operating system and let you switch to the other one. They notice
 when the plugin signs in, which finishes them. **Using the plugin** shows the panel of the program
@@ -71,20 +71,20 @@ SoundCraft share the PostPin Desktop tutorial, which has a switch between them. 
 asks once more: **Skip** skips all install tutorials, and the question doesn't come back. You can still start
 each of them from this page.
 
-PostPin only asks while guides are switched on, and only members, admins and owners who don't
-have a plugin signed in yet and haven't started, completed or skipped an install tutorial. If you
+PostPin only asks while guides are switched on, and only people who may use the plugins (see
+below) and don't have a plugin signed in yet and haven't started, completed or skipped an install tutorial. If you
 leave the page without answering, it asks again next time.
 
 ## Tours
 
-| Tour | What it covers | Where it starts | Lowest role |
+| Tour | What it covers | Where it starts | Needs |
 | --- | --- | --- | --- |
-| **PostPin Guides** | How guides work: the guide buttons, this page, and switching guides off. | On its own after **Your first upload**, or right away for accounts that can't do that tutorial. | Reviewer |
-| **Finding your way** | From the dashboard through projects and timelines to an export, and back with the breadcrumbs. | Guide button next to the PostPin logo in the header, once there is an export. | Reviewer |
-| **Share links** | Share an export with people who don't have an account. | Guide button next to the share button of an export. | Member |
+| **PostPin Guides** | How guides work: the guide buttons, this page, and switching guides off. | On its own after **Your first upload**, or right away for accounts that can't do that tutorial. | Nothing |
+| **Finding your way** | From the dashboard through projects and timelines to an export, and back with the breadcrumbs. | Guide button next to the PostPin logo in the header, once there is an export. | Nothing |
+| **Share links** | Share an export with people who don't have an account. | Guide button next to the share button of an export. | Editor access |
 | **Inviting your team** | Invite people into your organization by e-mail or with an invite link. | Guide button next to **Invite by E-Mail** on the [Members](./organization.md#members) page. From this page, on the Members page of your active organization. | Admin |
-| **Project access** | Give people access to just one project or timeline: by name, e-mail or link. | Guide button next to the title of the [Invitations dialog](./sharing.md#share-a-project-or-timeline) of a project or timeline. From this page, on the newest project you may invite to. | Member |
-| **Marker ranges** | Move a marker on the timeline, stretch it into a range and set start and end to the frame. | Guide button in the timeline toolbar of an export. | Reviewer |
+| **Project access** | Give people access to just one project, timeline or export: by name or e-mail. | Guide button next to the title of the [Access dialog](./sharing.md#give-access). From this page, on the newest project, timeline or export you may give access to. | Manager access |
+| **Marker ranges** | Move a marker on the timeline, stretch it into a range and set start and end to the frame. | Guide button in the timeline toolbar of an export. | Reviewer access |
 
 A tour step either has a **Next** button, says **Try it, then click Next.**, or says **Your turn**:
 then you click or use the highlighted element, and the tour goes on by itself. **Skip tour** ends
@@ -102,17 +102,33 @@ A guide button is a small round button with a graduation cap next to a feature. 
 the tour. It's there while the tour isn't completed or skipped, and disappears once you're done.
 To see a tour again, use **Start again** on the PostPin Guides page.
 
-## Roles
+## Who can do which guide
 
-Each guide has a lowest [role](./sharing.md#roles) in the active organization, the one that can
-do what the guide teaches. Below it, the guide is greyed out on the PostPin Guides page with
-**Needs the Member role**, its button is disabled, and it doesn't start on its own or show a guide
-button. An admin of the organization can give you a higher role.
+Each guide teaches something not everyone may do. The column **Needs** in the tables above says
+what it takes in the active organization:
 
-<Screenshot name="guides-reviewer" alt="The PostPin Guides page for a reviewer, with the guides for members greyed out" />
+- **Can create projects**: owners, admins, and members with
+  [Can create projects](./sharing.md#in-the-organization).
+- **Editor access**: Editor or Manager [access](./sharing.md#on-a-project-timeline-or-export) to a
+  project or timeline, or the right to create projects. Owners and admins always have it.
+- **Reviewer access**: access to something as Reviewer or higher, not only as Viewer.
+- **Manager access**: Manager access to a project, timeline or export.
+- **Admin**: the Admin or Owner role.
 
-Without an organization you have no role yet. Then only the guides for reviewers and **Your first
-upload**, which creates your organization, are available.
+Without it, the guide is greyed out on the PostPin Guides page with what it needs, for example
+**Needs Editor access to a project or timeline**, its button is disabled, and it doesn't start on
+its own or show a guide button. Ask an admin, or whoever manages your project.
+
+**Share links** and **Project access** stay available on the page for every member, but their
+guide buttons only show where you may create share links or give access, and starting them from
+the page needs such a place. The guides that run on an export (**Your first review**, **Share
+links** and **Marker ranges**) check your access to that export: a Viewer there gets no guide
+button for them.
+
+<Screenshot name="guides-reviewer" alt="The PostPin Guides page for a member with Reviewer access, with the first upload, the plugin guides and the admin tour greyed out" />
+
+Without an organization you have no role yet. Then only the guides that need nothing and **Your
+first upload**, which creates your organization, are available.
 
 ## Switching guides off
 

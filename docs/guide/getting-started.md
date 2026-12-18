@@ -70,8 +70,8 @@ again, also when guides are switched off. Once you completed or skipped the tuto
 offers **Create organization** instead.
 
 If you are already in an organization, for example because you were invited as a member, the
-tutorial leaves out the organization step, also in its step bar. Invited reviewers can't create projects, so they don't
-get it.
+tutorial leaves out the organization step, also in its step bar. People who can't create projects,
+like those invited to a single project, don't get it.
 
 ## Organizations
 

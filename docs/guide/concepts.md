@@ -19,7 +19,9 @@ Organization
 ## Organizations
 
 An organization is a team or company. It has members, each with a [role](./sharing.md#roles),
-and it owns all projects. Each person can belong to several organizations.
+and it owns all projects. Owners and admins see every project; members get
+[access](./sharing.md#give-access) to single projects, timelines or exports, as Manager, Editor,
+Reviewer or Viewer. Each person can belong to several organizations.
 
 ## Projects
 

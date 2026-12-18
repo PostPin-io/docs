@@ -1,7 +1,7 @@
 ---
 title: DaVinci Resolve
 sidebar_position: 2
-description: "The PostPin plugin for DaVinci Resolve Studio: render and upload a timeline for review and pull client notes back as Resolve markers."
+description: "The PostPin plugin for DaVinci Resolve Studio: render and upload a timeline or a range for review and sync client notes with Resolve markers."
 ---
 
 # DaVinci Resolve plugin
@@ -15,7 +15,8 @@ Resolve.
 
 - DaVinci Resolve Studio 20.1 or newer. Resolve loads workflow integration plugins only in the
   Studio version. An older Resolve shows "The plugin needs DaVinci Resolve 20.1 or newer" with the
-  version it found. Before 21.1.2 the host card shows no preview image.
+  version it found. Before 21.1.2 the [Info](./index.md#info) dialog shows no frame of the
+  timeline.
 - macOS on Apple silicon or Intel, or Windows on x64 or ARM64.
 
 ## Plugin features
@@ -85,13 +86,14 @@ sign it. `pnpm dist:win` builds the Windows installer on macOS or Linux and need
 
 [Log in](./index.md#logging-in), then open the timeline you want to send for review.
 
-**Render & Upload →** renders the whole timeline as MP4 (H.265) at the timeline's resolution and
-frame rate, with audio, and uploads it to PostPin. The plugin also sends a snapshot of the
+**Render & Upload** renders the timeline, or the [range](./index.md#range) between Resolve's In
+and Out points or the timecodes you typed, as MP4 (H.265) at the timeline's resolution and frame
+rate, with audio, and uploads it to PostPin. The plugin also sends a snapshot of the
 timeline: tracks, clips with their clip colour, and their source media. PostPin uses it to draw the timeline on the
 [review screen](../guide/review.md#timeline).
 
-Markers sync with the two buttons in the **Markers** box, see
-[Syncing markers](./index.md#syncing-markers). Pulled markers use Resolve's 16 marker colours.
+Markers sync in the **Markers** tab, see [Syncing markers](./index.md#syncing-markers). A click
+on a marker there moves Resolve's playhead to it. Pulled markers use Resolve's 16 marker colours.
 PostPin stores its marker ID in the marker's custom data, so the link survives when you edit the
 marker's name or note. Every Resolve marker has a duration of at least one frame: a marker with a
 duration of 1 is a point marker in PostPin, longer ones are ranges. A one-frame range in PostPin
@@ -103,13 +105,13 @@ up to 10 frames later. As long as you don't move it, the plugin reports it at it
 the next sync to PostPin doesn't move it there. Resolve also needs a name for every marker: an
 untitled marker gets a placeholder like `M3` and stays untitled in PostPin. Markers that still
 can't be placed, or that would lie before the start of the Resolve timeline, are listed with the
-reason after the sync.
+reason after Apply.
 
 ### Render to disk
 
 Besides the upload, the plugin can render a second file with one of your Resolve render presets
-into a folder, for example a master for delivery. The gear button next to **Render & Upload →**
-opens the **Render to disk** dialog:
+into a folder, for example a master for delivery. In the **Render & Upload** tab, **Also render
+to disk** under **Additional render** opens the **Render to disk** dialog:
 
 - **Additionally render to disk** turns it on.
 - **Render preset** is one of the render presets of the open Resolve project. Format, codec and
@@ -119,13 +121,15 @@ opens the **Render to disk** dialog:
 
 ![The render to disk settings](/img/screenshots/plugins/resolve-render-to-disk.png)
 
-**Done** closes the dialog. The plugin saves the settings when you close it. While render to disk
-is on, the gear button stays highlighted.
+**Done**, or Enter in the folder or file name field, closes the dialog. The plugin saves the
+settings when you close it. While render to disk is on, the line in the tab says **on** with the
+preset and the folder.
 
-With the toggle on, **Render & Upload →** first renders the upload, then starts the disk render
+With the toggle on, **Render & Upload** first renders the upload, then starts the disk render
 while the upload runs. A **To disk** bar shows its progress. Once the upload is done, the plugin
 opens the export in your browser and waits for the disk render, then shows the file's path. If the
 disk render fails, the export is uploaded anyway and the plugin shows the error as a warning.
+With a [range](./index.md#range), the disk render covers the same range.
 
-**Render & Upload →** stays disabled until a preset and a folder are chosen. The note below it
-and the dialog say what's missing, for example **Choose a folder for the disk render.**
+**Render & Upload** stays disabled until a preset and a folder are chosen. The note below it, the
+tab and the dialog say what's missing, for example **Choose a folder for the disk render.**

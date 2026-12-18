@@ -171,7 +171,7 @@ const steps: Record<string, () => Promise<void>> = {
 		await sleep(500);
 		await shot(page, "guides", { fullPage: true });
 		await page.close();
-		// a reviewer sees the guides for members (plugin, share links) locked
+		// with Reviewer access only, the guides for what Sam may not do (plugin, share links) are locked
 		const reviewer = await newPage("sam@example.com");
 		await reviewer.goto(`${BASE}/guides`);
 		await sleep(500);
@@ -187,7 +187,26 @@ const steps: Record<string, () => Promise<void>> = {
 		await shot(page, "project");
 		await page.goto(`${BASE}/projects/${s.harbor}/timelines/${s.trailer}/exports`);
 		await shot(page, "exports");
+		// an upload from Premiere Pro that is still running: started, parts never sent, with the
+		// report a plugin sends every two seconds, fresh, so it doesn't show as stalled. Removed
+		// again after the shot, so it shows nowhere else.
+		const uploadBase = `/api/v1/projects/${s.harbor}/timelines/${s.teaser}/exports`;
+		const { data: teaserV2 } = await api("POST", uploadBase, { nleProjectId: null, nleTimelineId: "resolve-Teaser 30s" }, s.alexToken);
+		await api("POST", `${uploadBase}/${teaserV2.id}/init-upload`, { fileSize: 12 * 1024 ** 3 }, s.alexToken);
+		sql(`UPDATE export SET name = 'Teaser v2 – music swap' WHERE id = ${q(teaserV2.id)}`);
+		const gb = 1024 ** 3;
+		const report = { source: "Premiere Pro", original: { uploadedBytes: Math.round(8.4 * gb), totalBytes: 12 * gb }, bytesPerSecond: 38 * 1024 ** 2 };
+		const progress = () =>
+			sql(`UPDATE media SET "uploadProgress" = ${q(JSON.stringify(report))}::jsonb, "uploadProgressAt" = now() WHERE id = (SELECT "mediaId" FROM export WHERE id = ${q(teaserV2.id)})`);
+		progress();
+		await page.goto(`${BASE}/projects/${s.harbor}/timelines/${s.teaser}/exports`);
+		await page.getByText("from Premiere Pro").first().waitFor();
+		progress();
+		await sleep(500);
+		await shot(page, "exports-uploading");
 		await page.close();
+		// the original's file row takes the media and the export with it
+		sql(`DELETE FROM media_file WHERE id = (SELECT "originalId" FROM media WHERE id = (SELECT "mediaId" FROM export WHERE id = ${q(teaserV2.id)}))`);
 	},
 
 	async upload() {
@@ -218,6 +237,14 @@ const steps: Record<string, () => Promise<void>> = {
 		await sleep(1500);
 		await shot(page, "review");
 
+		// the menu for the list's columns and row size, from the button at the end of the headings
+		await page.getByTitle(/^Columns and row size/).first().click();
+		await page.locator(":popover-open").first().waitFor();
+		await sleep(500);
+		// only the marker panel with the menu, the video beside it says nothing here
+		await shot(page, "review-marker-list", { clip: async () => ({ x: 1040, y: 56, width: 400, height: 844 }) });
+		await page.keyboard.press("Escape");
+
 		// open a marker: the edit pane
 		await page.getByText("Grade doesn't match").first().click();
 		await sleep(800);
@@ -240,7 +267,7 @@ const steps: Record<string, () => Promise<void>> = {
 	},
 
 	async phone() {
-		// the review screen on a phone: video on top, markers below, a marker opened full screen
+		// the review screen on a phone: video on top, markers below, a marker opened to read
 		const page = await newPage("alex@example.com", PHONE);
 		await page.goto(reviewUrl());
 		await page.locator("video").first().waitFor();
@@ -251,8 +278,9 @@ const steps: Record<string, () => Promise<void>> = {
 		await marker.getByText("Grade doesn't match").click();
 		await sleep(1500);
 		await shot(page, "review-phone", { phone: true });
-		await marker.getByRole("button", { name: "Edit marker" }).click();
-		await page.getByTitle("Change position").first().waitFor();
+		// the chevron opens the marker to read it first: text, then the responses like a chat
+		await marker.getByRole("button", { name: "Open marker" }).click();
+		await page.getByLabel("Edit the title").first().waitFor();
 		await sleep(800);
 		await shot(page, "review-phone-marker", { phone: true });
 		await page.close();
@@ -329,37 +357,60 @@ const steps: Record<string, () => Promise<void>> = {
 	},
 
 	async sharing() {
+		// a retry finds the invitation from the first try, which the search field no longer offers
+		sql(`DELETE FROM invitation WHERE email = 'colorist@example.com'`);
 		const page = await newPage("alex@example.com");
 		const s = ids();
 		await page.goto(`${BASE}/projects/${s.harbor}`);
-		// one "Invitations" dialog with tabs, opened from the people icon next to the project's name
-		await openDialog(page, page.getByRole("button", { name: "Invitations for this project" }).first());
+		// the Access dialog, opened from the people icon next to the project's name
+		await openDialog(page, page.getByRole("button", { name: "Access to this project" }).first());
 		const dialog = page.locator(".modal-box:visible");
-		// "Add people" with an address typed in: everyone in the demo organization already has
-		// access to Harbor Lights, so it offers the e-mail invitation
-		await dialog.getByLabel("Name or e-mail address").fill("colorist@example.com");
-		const send = dialog.getByRole("button", { name: "Send", exact: true });
+		// an address typed into the search field: everyone in the demo organization has access to
+		// Harbor Lights already, so it offers the e-mail invitation
+		await dialog.getByLabel("Search people or invite by email").fill("colorist@example.com");
+		const send = dialog.getByRole("button", { name: "Send invite" });
 		await send.waitFor();
+		await dialog.getByLabel("Role", { exact: true }).selectOption({ label: "Editor" });
+		await sleep(500);
 		await shotDialog(page, "share-project");
 
-		// a pending invitation for the Access tab. On a retry it exists already, which shows an error.
+		// the list with the pending invitation in it
 		await send.click();
-		await dialog.locator("p.text-success, p.text-error").waitFor();
-
-		// the reviewer invite link turned on
-		await dialog.getByRole("tab", { name: "Invite links" }).click();
-		const turnOn = dialog.getByRole("button", { name: "Turn on the Reviewer invite link" });
-		const linkField = dialog.getByLabel("Reviewer invite link URL");
-		await turnOn.or(linkField).first().waitFor();
-		if (await turnOn.isVisible()) await turnOn.click();
-		await linkField.waitFor();
-		await sleep(500);
-		await shotDialog(page, "invite-links");
-
-		await dialog.getByRole("tab", { name: "Access" }).click();
-		await dialog.getByText("colorist@example.com").waitFor();
-		await sleep(500);
+		await dialog.getByLabel("Search people or invite by email").fill("");
+		// a click beside the field closes its suggestions (Escape could close the dialog)
+		await dialog.getByRole("heading", { name: "Access", exact: true }).click();
+		await dialog.getByText("colorist@example.com", { exact: true }).waitFor();
+		await sleep(800);
 		await shotDialog(page, "share-access");
+
+		// Jordan's role menu: the roles with what they allow, limiting and removing. The menu is a
+		// popover in the top layer and may reach past the dialog, so the shot covers both.
+		const menu = page.locator("[popover]:popover-open");
+		for (let attempt = 1; ; attempt++) {
+			await dialog.getByRole("button", { name: /change the access of Jordan Lee/ }).click();
+			try {
+				await menu.getByRole("button", { name: /Limit to some/ }).waitFor({ timeout: 5_000 });
+				break;
+			} catch (e) {
+				if (attempt === 3) throw e;
+			}
+		}
+		await sleep(500);
+		await shot(page, "share-role-menu", {
+			clip: async () => {
+				const pad = 24;
+				const a = (await dialog.boundingBox())!;
+				const b = (await menu.boundingBox())!;
+				const x = Math.min(a.x, b.x) - pad;
+				const y = Math.min(a.y, b.y) - pad;
+				return {
+					x,
+					y,
+					width: Math.max(a.x + a.width, b.x + b.width) + pad - x,
+					height: Math.max(a.y + a.height, b.y + b.height) + pad - y,
+				};
+			},
+		});
 		await page.close();
 	},
 
@@ -419,14 +470,27 @@ const steps: Record<string, () => Promise<void>> = {
 			await page.getByRole("button", { name: "Invite", exact: true }).click();
 		}
 		await page.getByText("client@example.com").waitFor();
-		// the reviewer invite link turned on; on a retry it is on already
-		const turnOn = page.getByRole("button", { name: "Turn on the Reviewer invite link" });
-		const linkField = page.getByLabel("Reviewer invite link URL");
+		// the member invite link turned on; on a retry it is on already
+		const turnOn = page.getByRole("button", { name: "Turn on the Member invite link" });
+		const linkField = page.getByLabel("Member invite link URL");
 		await turnOn.or(linkField).first().waitFor();
 		if (await turnOn.isVisible()) await turnOn.click();
 		await linkField.waitFor();
 		await sleep(1000);
 		await shot(page, "members", { fullPage: true });
+		// the member invite link opened without a PostPin login
+		const joinUrl = await linkField.inputValue();
+		const visitor = await newPage();
+		await visitor.goto(joinUrl);
+		await visitor.getByRole("heading", { name: /^Join / }).waitFor();
+		await sleep(500);
+		await shot(visitor, "invite-join");
+		await visitor.close();
+		// Jordan's access by project: Editor on Harbor Lights, Manager on Aurora
+		await openDialog(page, page.getByRole("row", { name: /Jordan Lee/ }).getByRole("button", { name: "Access", exact: true }));
+		await page.locator(".modal-box:visible").getByText("Aurora Brand Film").waitFor();
+		await shotDialog(page, "member-access");
+		await page.keyboard.press("Escape");
 		await page.goto(`${BASE}/organizations/northlight-studio/settings`);
 		await shot(page, "organization-settings");
 		seedWorkers();

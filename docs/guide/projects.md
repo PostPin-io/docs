@@ -28,12 +28,15 @@ exports (their markers and replies). Tables show the day and time, like "Today, 
   the order. Your browser remembers the choice.
 
 A click on a project's thumbnail, its name or **Open** opens it. The **⋯** menu of a project card
-has **Open project**, [**Invitations**](./sharing.md#share-a-project-or-timeline), **Rename
-project** and **Delete project**. **Invitations** is there for members, admins and owners.
-Deleting a project deletes all its timelines, exports and markers.
+has **Open project**, [**Access**](./sharing.md#give-access), **Rename project** and **Delete
+project**. **Access** is there for managers of the project, admins and owners. Deleting a project
+deletes all its timelines, exports and markers.
 
-Reviewers and members only see the projects they were [given access to](./sharing.md#share-a-project-or-timeline).
-Admins and owners see all projects of the organization.
+Members only see the projects they were [given access to](./sharing.md#give-access), and the
+projects in which they have access to a timeline or an export. Admins and owners see all projects
+of the organization. When you may manage who has access, the table has an **Access** column and
+each card shows at its bottom left the faces of the people with access to the whole project; a
+click opens the [Access dialog](./sharing.md#give-access).
 
 ## Timelines
 
@@ -45,9 +48,9 @@ timelines**, the **Table / Cards** toggle and **⋯ › Sort by** work like on t
 <Screenshot name="project" alt="The timelines of a project" />
 
 The **⋯** menu of a timeline has **Open timeline**, **Open latest export**,
-[**Invitations**](./sharing.md#share-a-project-or-timeline), **Share links of latest export**,
-**Rename timeline** and **Delete timeline**. **Invitations** and **Share links of latest export**
-are there for members, admins and owners.
+[**Access**](./sharing.md#give-access), **Share links of latest export**, **Rename timeline** and
+**Delete timeline**. **Access** is there for managers, admins and owners, **Share links of latest
+export** also for editors. Timelines show the faces of the people with access like projects do.
 
 ## Exports
 
@@ -69,17 +72,28 @@ While an export is still uploading or processing, its thumbnail says so ("Upload
 "Detecting cuts"), and "Processing failed" if something went wrong. The
 [review screen](./review.md#processing) shows which step failed and why.
 
+An upload from a plugin or [PostPin Desktop](../plugins/index.md#postpin-desktop) shows its progress
+while it runs: in the export list, on the project page and the dashboard, and on the review screen
+of the export. It says what holds the upload up ("Uploading", "Encoding proxies", "Uploading
+proxies" or "Finishing"), how far it is, the size and the speed ("8.4 GB of 12 GB · 38 MB/s"), and
+which program uploads ("from Premiere Pro"). When the program hasn't reported for a minute, the bar
+turns yellow and says for how long, for example "No word from Premiere Pro for 3 min": the program
+may be busy, closed or offline. [Share link](./sharing.md#share-links) guests see the progress, but
+not the program.
+
+<Screenshot name="exports-uploading" alt="An export in the list while a plugin uploads it, with its progress, size and speed" />
+
 ## Navigation
 
 Inside a project, the header shows where you are: project › timeline › export. Each name links to
 its page. The arrow in front of a name opens a list of the other projects, timelines or exports at
 that level, so you can switch, for example, to another version of the same timeline.
 
-The people icons next to the project's and the timeline's name (**Invitations for this project**,
-**Invitations for this timeline**) open the
-[Invitations dialog](./sharing.md#share-a-project-or-timeline). Admins and owners also have one
-next to the organization's name (**Invitations for this organization**), which
-[invites to the whole organization](./sharing.md#invite-to-the-whole-organization). On an export, the
+The people icons next to the names of the project, the timeline and the export (**Access to this
+project**, **Access to this timeline**, **Access to this export**) open the
+[Access dialog](./sharing.md#give-access). Admins and owners also have one next to the
+organization's name (**Members of this organization**), which opens the
+[Members](./organization.md#members) page. On an export, the
 share arrow at the right end of the header opens its [share links](./sharing.md#share-links), with
 the number of active links.
 
@@ -88,8 +102,8 @@ On a phone, the header shows only the current name, with a back arrow to the lev
 ## Upload from the browser
 
 The plugins are the recommended way to upload, because they send the real timeline with its clips,
-names and timecode. Without a plugin, members, admins and owners can upload a video file in the
-browser. Reviewers can't.
+names and timecode. Without a plugin, editors, managers, admins and owners can upload a video file in the
+browser. Reviewers and viewers can't.
 
 - On a timeline's export list, click the upload button (**Upload a video**) next to **Your
   Exports**. PostPin first recommends the plugins. Click **I want to upload manually** to go on,

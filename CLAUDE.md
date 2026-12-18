@@ -33,7 +33,9 @@ lives in `source.json`. Never document features that only exist on feature branc
 - Web app screenshots go into docs with `<Screenshot name="review" alt="…" />`
   (`src/components/Screenshot`, available in every doc without an import). It picks the variant
   for the docs' theme and frames whole pages in a browser window. Plugin screenshots are plain
-  Markdown images (the plugins are always dark).
+  Markdown images (the plugins are always dark), except PostPin Desktop's: it follows the
+  system's theme, so its shots come as `<name>.png` and `<name>-dark.png` and go into docs with
+  `<PluginScreenshot name="protools-main" alt="…" />` (`src/components/PluginScreenshot`).
 - `static/img/social.png`: link preview image (og:image, 1200×630), rendered by
   `screenshots/social.ts` from the dark review screenshot. The same script renders
   `static/img/social-app.png` for the landing page on postpin.io. `pnpm screenshots` regenerates

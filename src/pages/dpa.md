@@ -12,7 +12,7 @@ This is an English translation of the
 
 :::
 
-Last updated: 30 November 2026
+Last updated: 18 December 2026
 
 between
 
@@ -158,16 +158,23 @@ information and documentation. On-site audits are possible after notice with a r
   - Sessions expire after 7 days without use.
   - Requests to the sign-in are rate limited.
   - Server access only via SSH key, root login disabled.
-- **Data access control:** Roles per organization, in ascending order:
-  - REVIEWER: sees shared projects and timelines, adds markers and comments
-  - MEMBER: additionally uploads, renames, deletes, invites and creates share links
-  - ADMIN: additionally manages members, roles and settings of the organization
-  - OWNER: additionally renames or deletes the organization
+- **Data access control:** Roles per organization:
+  - OWNER: everything, including renaming or deleting the organization
+  - ADMIN: sees every project, manages members, roles and settings of the organization
+  - MEMBER: only sees projects, timelines and exports they have been given access to
 
-  REVIEWER and MEMBER only see projects and timelines they have been given access to.
+  Each access a MEMBER is given has its own role, in ascending order:
+  - VIEWER: watches videos and reads markers
+  - REVIEWER: additionally adds markers and comments
+  - EDITOR: additionally uploads, renames, deletes, creates share links and uses the plugins
+  - MANAGER: additionally gives others access and invites people
 
-- **Guests:** Share links are valid for at most 30 days and can be revoked. Guests only see the
-  shared export and only their own markers. Only a hash of the guest cookie is stored.
+  MEMBERs may only start new projects when they have been allowed to.
+
+- **Guests:** Share links expire after 24 hours, 7 or 30 days, at the end of a chosen day (at
+  most a year ahead) or never, and can be revoked at any time. Guests only see the shared export,
+  their own markers and the markers the team shares with guests. Only a hash of the guest cookie
+  is stored.
 - **Media access:** Videos are delivered via time-limited, signed addresses, for guests for at
   most 12 hours and never longer than the share link is valid.
 - **Separation control:** Every record belongs to an organization, and every query is limited to

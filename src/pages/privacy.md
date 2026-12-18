@@ -12,7 +12,7 @@ version is legally binding.
 
 :::
 
-Last updated: 7 December 2026
+Last updated: 18 December 2026
 
 ## 1. Controller
 
@@ -122,12 +122,15 @@ instances; this policy applies only to postpin.io.
 ### Share links and guests
 
 - **What:** Members of an organization can share an export via a link. Guests open it without an
-  account, watch the video and add their own markers.
+  account, watch the video and the markers the team shares with guests, add their own markers and
+  reply to markers.
 - **Data:** We store the name the guest enters (if the organization requires one or the guest
-  enters one), their markers and when they last opened the link. To recognize the guest on their
+  enters one), their markers and replies and when they last opened the link. To recognize the guest on their
   next visit, we set a cookie (see section 4). We store only a hash of it.
-- **Validity:** A link is valid for at most 30 days and can be revoked at any time.
-- **Role:** We process guests' names and markers on behalf of the organization that shared the
+- **Validity:** The organization chooses how long a link is valid: 24 hours, 7 or 30 days, until
+  the end of a day at most a year ahead, or without a time limit. Every link can be revoked at any
+  time.
+- **Role:** We process guests' names, markers and replies on behalf of the organization that shared the
   link.
 
 ### Backups

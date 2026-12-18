@@ -20,7 +20,7 @@ those notes back into your timeline as markers.
    [Premiere Pro plugin](../plugins/premiere.md), the [After Effects plugin](../plugins/aftereffects.md) and [PostPin Desktop](../plugins/protools.md) (for
    Pro Tools, [REAPER](../plugins/reaper.md), [Baselight](../plugins/baselight.md), [FilmCraft](../plugins/filmcraft.md), [EffectCraft](../plugins/effectcraft.md) and [SoundCraft](../plugins/soundcraft.md)) render the current timeline and upload it to PostPin in one click. Each upload becomes a new [export](./concepts.md#exports) of that
    timeline.
-2. **Review in the browser.** Reviewers open the export, play it, and press <kbd>M</kbd> to drop a
+2. **Review in the browser.** Your team and clients open the export, play it, and press <kbd>M</kbd> to drop a
    marker on the current frame, or mark a range from an in to an out point. Markers have a title, a
    description, a category and a reply thread, and arrows or boxes on the picture if needed.
    PostPin also rebuilds the editor's timeline from the upload, so everyone sees where the cuts are.

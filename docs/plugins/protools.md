@@ -8,20 +8,22 @@ description: "PostPin Desktop connects Avid Pro Tools to PostPin: bounce and upl
 # PostPin Desktop for Pro Tools
 
 PostPin Desktop is a standalone app that talks to Pro Tools through its scripting interface (PTSL).
-It has the same window as the [Resolve plugin](./resolve.md), plus a **Program** menu on the host
-card for the program the app works with: Pro Tools, [REAPER](./reaper.md),
+It has the same [window](./index.md#the-plugin-window) as the [Resolve plugin](./resolve.md), plus
+an **Upload files** tab and a **Program** menu, which the line at the top of the window opens, for
+the program the app works with: Pro Tools, [REAPER](./reaper.md),
 [Baselight](./baselight.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md) or
 [SoundCraft](./soundcraft.md). The app remembers the choice, and you can't switch while it renders or syncs markers.
 
-![PostPin Desktop connected to Pro Tools](/img/screenshots/plugins/desktop-main.png)
+<PluginScreenshot name="protools-main" alt="PostPin Desktop with Pro Tools" />
 
 ## Requirements
 
 - Pro Tools 2025.10 or newer, running on the same computer.
 - macOS (Apple silicon or Intel) or Windows (x64).
 
-If Pro Tools isn't running, or its scripting interface is turned off, the host card shows
-**Not connected** with "Pro Tools is not running, or its scripting interface is disabled". The app
+If Pro Tools isn't running, or its scripting interface is turned off, the line at the top says
+**Not connected**, and a red bar below the tabs says "Pro Tools is not running, or its scripting
+interface is disabled". The app
 tries again every few seconds, so you can start Pro Tools afterwards.
 
 ## Plugin features
@@ -91,13 +93,15 @@ electron-builder.
 ## Differences to the Resolve plugin
 
 - **A session is the timeline.** PostPin links the Pro Tools session itself, not a playlist or a
-  selection. The link survives **Save As**. The host card shows the session's name as the
-  timeline and its folder's name as the project, because the folder keeps its name when you save
-  the session under a new one.
+  selection. The link survives **Save As**. The line at the top shows the session's name as the
+  timeline, and the [Info](./index.md#info) dialog its folder's name as the project, because the
+  folder keeps its name when you save the session under a new one.
 - **Render & Upload bounces the edit selection.** Select the range to review in the timeline
   first. Without an edit selection, the app selects everything from the first to the last clip on
   the audio and video tracks, so you see in Pro Tools what gets bounced. The bounce is an offline
-  bounce of the first output to a MOV file with the session's video and 24-bit PCM audio.
+  bounce of the first output to a MOV file with the session's video and 24-bit PCM audio. The
+  edit selection is the range, so the **Render & Upload** tab has no **Range** section for Pro
+  Tools.
 - **No clips in the timeline view.** PostPin shows the session's tracks on the review screen, but
   without clips.
 - **Markers are memory locations.** Pull and push work with memory locations of type Marker, and
@@ -109,3 +113,9 @@ electron-builder.
   "Pro Tools Color 3". Pulled markers that already exist stay on their marker ruler, except track
   markers that become a range. New ones, and those, go on the ruler most of the session's markers
   are on, or on the default "Markers" ruler.
+- **The edit cursor is the playhead.** A click on a marker in the **Markers** tab puts the edit
+  cursor there, as an empty edit selection, because the scripting interface can't move the
+  playback position. The red line in the **Markers** tab follows the edit cursor too, so while Pro
+  Tools plays it stays where playback started.
+
+<PluginScreenshot name="protools-markers" alt="The Markers tab in PostPin Desktop for Pro Tools: the session's markers on the left, the PostPin timeline's on the right" />

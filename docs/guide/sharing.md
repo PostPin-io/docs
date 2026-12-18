@@ -1,96 +1,171 @@
 ---
-title: Sharing and roles
+title: Sharing and access
 sidebar_position: 6
-description: "Share PostPin projects with your team through roles, and send clients a share link to review a cut, leave notes and answer shared markers without an account."
+description: "Give your team access to PostPin projects, timelines and exports as Manager, Editor, Reviewer or Viewer, and send clients a share link without an account."
 ---
 
-# Sharing and roles
+# Sharing and access
 
-Your team works in PostPin with an account and a place in your organization. You can add people
-to the whole organization or only to a single project or timeline. To show a single export to
-someone outside the team, like a client, send a [share link](#share-links). It needs no account.
+Your team works in PostPin with an account and a place in your organization. Each member gets
+access to the projects, timelines or single exports they work on, with a role that says what they
+may do there. To show a single export to someone outside the team, like a client, send a
+[share link](#share-links). It needs no account.
 
 ## Roles
 
-| Role         | Can                                                                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Reviewer** | Watch exports, add markers and replies, edit, delete and close their own markers, add categories and edit or delete the ones they added. Can't use the [plugins](../plugins/index.md).                                        |
-| **Member**   | Everything a reviewer can, plus use the plugins, create, rename and delete projects, timelines and exports, upload, edit, delete and close anyone's markers, edit and delete anyone's categories, add categories from presets, save category presets and delete their own, invite people and change or revoke their own invitations, create share links and edit or delete their own, [share markers with guests](#sharing-markers-with-guests) and reply to guests, and run [screenings](./screening.md). |
-| **Admin**    | Everything a member can, plus change roles, remove members, revoke anyone's invitations and access, edit or delete anyone's share links, and delete anyone's category presets. |
-| **Owner**    | Everything an admin can, plus rename and delete the organization.                                                                                                        |
+PostPin has two kinds of roles: one in the organization, and one on each project, timeline or
+export someone has access to.
 
-Admins and owners see every project in the organization. Members and reviewers only see the
-projects and timelines someone gave them access to. Members can still create new projects and
-get access to the ones they create.
+### In the organization
+
+| Role       | Can                                                                                                                                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Member** | See only the projects, timelines and exports they were given access to, and do there what their [access role](#on-a-project-timeline-or-export) allows. With **Can create projects**, also create projects of their own. |
+| **Admin**  | See every project and do everything a Manager can, everywhere. Also change roles, switch **Can create projects**, remove members, invite to the whole organization, revoke anyone's invitations and access, edit or delete anyone's share links, delete anyone's category presets, and change the organization's settings. |
+| **Owner**  | Everything an admin can, plus rename and delete the organization.                                                                                                                                                         |
+
+**Can create projects** is a switch for each member on the
+[Members](./organization.md#members) page. Owners and admins can always create projects. Whoever
+creates a project becomes its Manager. The switch is on for people who join the organization
+itself, and off for people invited to a single project, timeline or export, like a freelancer or
+a client.
 
 Nobody can hand out a role above their own, and the owner role can't be given by invitation. An
 organization always keeps at least one owner.
 
-## Share a project or timeline
+Earlier versions of PostPin had an organization role **Reviewer**. Reviewers became members
+without **Can create projects**, with Reviewer access where they had access, so nobody gained or
+lost a right.
 
-Click the people icon (**Invitations for this project** or **Invitations for this timeline**) next
-to the project's or timeline's name in the [header](./projects.md#navigation), or choose
-**Invitations** in the **⋯** menu of its card. Members, admins and owners can open it. The
-**Invitations** dialog names the project or timeline and has three tabs: **Add people**, **Invite
-links** and **Access**.
+### On a project, timeline or export
 
-Invitations to a project or timeline offer the roles **Reviewer** (the default) and **Member**.
-Admins see the whole organization anyway; invite them
-[to the whole organization](#invite-to-the-whole-organization). Access to a project includes all
-its timelines.
+| Role         | Can                                                                                                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Viewer**   | Watch exports and read markers. Can't leave markers.                                                                                                                                                                                 |
+| **Reviewer** | Everything a viewer can, plus add markers and replies, edit, delete and close their own markers, add categories and edit or delete the ones they added. Can't use the [plugins](../plugins/index.md).                              |
+| **Editor**   | Everything a reviewer can, plus use the plugins, upload, create timelines, rename and delete projects, timelines and exports, edit, delete and close anyone's markers, edit and delete anyone's categories, add categories from presets, save category presets and delete their own, create share links and edit or delete their own, [share markers with guests](#sharing-markers-with-guests) and reply to guests, and run [screenings](./screening.md). |
+| **Manager**  | Everything an editor can, plus give people access, invite new people by e-mail and change or revoke their own invitations, and change or remove the access they gave.                                                               |
 
-### Add people
+Access to a project includes all its timelines and exports, also the ones added later. Access to
+a timeline includes all its exports. Access to a single export includes only that export: the
+project and the timeline then show up in the dashboard and the header, but inside the timeline
+only that export.
 
-<Screenshot name="share-project" alt="The Invitations dialog of a project on the Add people tab, offering to invite colorist@example.com as Reviewer" />
+Owners and admins have access to everything and need no access role.
 
-**Add people** lists the members of the organization who don't have access yet. Type a name or an
-e-mail address in the field to filter the list.
+## Give access
 
-- **Add** next to a name gives that person access. No e-mail is sent, and their role in the
-  organization stays the same.
-- For someone who isn't in the organization yet, type their e-mail address. The dialog offers
-  **Invite … as** with a role: pick it and click **Send**. They get an e-mail invitation, join
-  the organization with that role and only see this project or timeline.
+Managers, admins and owners give access in the **Access** dialog of a project, timeline or
+export. To open it:
 
-### Invite links
+- choose **Access** in the **⋯** menu of a project on the dashboard, of a timeline on the project
+  page, or of an export in the export list,
+- click the people icon next to the name in the [header](./projects.md#navigation) (**Access to
+  this project**, **Access to this timeline**, **Access to this export**), or
+- click the faces in the **Access** column of the table, or at the bottom left of a card. They
+  show the first three people with access, then **+N** for the rest.
 
-<Screenshot name="invite-links" alt="The Invite links tab of the Invitations dialog, with the Reviewer link turned on" />
+<Screenshot name="share-access" alt="The Access dialog of a project, with the people who have access, their roles and a pending invitation" />
 
-**Invite links** has one link per role that anyone can use to join. **Turn on** creates the link,
-**Copy** copies it. The link doesn't expire and works for any number of people, so only send it
-to people you trust. People who are already in the organization keep their role and get access to
-this project or timeline.
+The top of the dialog shows the way down to where you opened it, like **Project › Timeline ›
+Export**. The level whose list you see is highlighted; click another one to switch to its list.
+Below, a line says what access at this level opens up.
 
-- **New link** replaces the link. Confirm with **Replace**; the old link stops working.
-- **Turn off** ends the link for good. **Turn on** later gives a new link, so a link you turned
-  off never works again.
+### People
 
-Anyone who may invite can turn a link on. Only the person who turned it on, an admin or an owner
-can replace it or turn it off; everyone else sees who created it. People who joined with a link
-keep their access when it changes.
+**People** lists everyone who can get in, with the role they have here at the right:
 
-### Access
+- owners and admins first, with their organization role. They always have access.
+- everyone with access to the whole project, timeline or export, with their role. On a timeline
+  or export, access that comes from further up shows "via" and the project or timeline under the
+  name. A click on it switches to the list of that project or timeline.
+- people who see only some timelines or exports inside, with **N items** at the right, see
+  [Access to some items](#access-to-some-items).
+- e-mail invitations nobody has accepted yet, with a mail icon and **Invited**, or **Invitation
+  expired**. **Resend** sends the invitation again and makes an expired one valid again.
 
-<Screenshot name="share-access" alt="The Access tab of the Invitations dialog, with the people who have access and a pending invitation" />
+Click a role to change it: the menu lists **Manager**, **Editor**, **Reviewer** and **Viewer**,
+each with a line on what it allows. Below them, on a project or timeline, **Limit to some
+timelines…** (or **exports…**) narrows the access, see
+[Limit access to some timelines or exports](#limit-access-to-some-timelines-or-exports), and
+**Remove access** comes last. Managers can change and remove the access they gave, admins and
+owners anyone's. Everyone else sees the role as text.
 
-**Access** shows who can get into the project or timeline right now.
+<Screenshot name="share-role-menu" alt="The role menu of a person in the Access dialog, with the four roles, Limit to some timelines… and Remove access" />
 
-- The list shows everyone who was given access, with their role. **Remove** takes it back. Members
-  can remove the access they gave, admins and owners anyone's. People with access to the project
-  show up on its timelines as "via project". Admins and owners always have access and aren't
-  listed.
-- **Invited** lists the e-mail invitations nobody has accepted yet, with **Resend** and
-  **Revoke**. It only shows while there are any.
-- **Manage all members** opens the [Members](./organization.md#members) page.
+**Manage all members** at the bottom opens the [Members](./organization.md#members) page.
+
+### Add people and invite
+
+<Screenshot name="share-project" alt="The search field of the Access dialog, offering to invite colorist@example.com as Editor" />
+
+Click the search field (**Search people or invite by email**) to see everyone in the organization
+you can add, pending invitations for other places included. Type a name or an e-mail address to
+filter the list and the people above.
+
+- Pick a role next to a name and click **Add**. No e-mail is sent. The role is preselected:
+  Editor for people who can create projects, Reviewer for everyone else. Someone with a pending
+  invitation gets the access when they accept it.
+- For someone who isn't in the organization yet, type their e-mail address. The list offers
+  **Invite … as** with a role: pick it and click **Send invite**. They get an e-mail invitation,
+  join the organization as a member without **Can create projects**, and get access here once they
+  accept.
+
+People added to an export never see the rest of its timeline. People added to a timeline see the
+project it's in, but not its other timelines.
+
+### Access to some items
+
+Someone who sees only some timelines or exports inside a project or timeline shows **N items** at
+the right. Click it to open the items under their name: each with its path, its icon and its
+role. A click on the path switches to the list of that timeline or export. You can open several
+people at once.
+
+- **Give project access** (on a timeline: **Give timeline access**) gives them access to the
+  whole thing, with a role you pick. It replaces their items and also opens what's added later.
+- **Remove access to all N items** takes away all their items here. It's only there if you may
+  remove each of them.
+
+Both ask once more.
+
+### Limit access to some timelines or exports
+
+To take one timeline out of someone's access to a whole project, open the menu of their role and
+choose **Limit to some timelines…** (on a timeline: **Limit to some exports…**). It lists every
+timeline or export with a check box and a role, at first all checked with the role they have.
+Uncheck what they shouldn't see, change roles if needed, and click **Keep N of M**. Timelines or
+exports added later stay closed to them. **All** and **None** check or uncheck everything.
+
+### Change access for one place only
+
+Access that comes from further up ("via" a project or timeline) can be changed for one timeline
+or export, where you may change the access above. Its role menu says that a role picked there
+applies to this timeline or export only.
+
+- Pick another role to give them that role here only. Confirm with **Make Editor** (or the role
+  you picked).
+- **Remove from this timeline** (or **Remove from this export**) takes them out of this place.
+  Confirm with **Remove from timeline**.
+
+PostPin splits their access above into the places around it: they keep the other timelines of the
+project, or the other exports of the timeline, with the role they had. What's added to the
+project or timeline later stays closed to them. The confirmation says how many items they keep.
+
+### Your own access
+
+Lowering your own role, removing your own access or limiting it always asks first, with what you
+lose: **Keep my access** keeps it. Only an admin or owner can give it back.
 
 ## Share links
 
-A share link lets anyone watch one export and leave markers, without an account. Members, admins
-and owners can create them.
+A share link lets anyone watch one export and leave markers, without an account. Editors,
+managers, admins and owners can create them. Share links have a dialog of their own, apart from
+[who on the team has access](#give-access).
 
 Open the export and click **Share links** (the share arrow) at the right end of the
-[header](./projects.md#navigation). The export's **⋯** menu in the export list and **Share links
-of latest export** in the timeline's menu open the same dialog. It lists the export's share links.
+[header](./projects.md#navigation). **Share links** in the export's **⋯** menu in the export list
+and **Share links of latest export** in the timeline's menu open the same dialog. It is titled
+**Share link for** and the export's name, and lists the export's share links.
 Click **+** (**New link**) to create one. If the export has no links yet, the form for the first
 one is already open.
 
@@ -184,17 +259,16 @@ shot, or to tell them a note of theirs was taken care of.
   [Replies](./review.md#replies).
 - A guest's reply opens a closed marker again.
 
-Members, admins and owners can share markers and reply to guests. Reviewers' replies on these
-markers are internal notes. [Screening](./screening.md) links show no shared markers.
+Editors, managers, admins and owners can share markers and reply to guests. Reviewers' replies
+on these markers are internal notes. [Screening](./screening.md) links show no shared markers.
 
 ## Invite to the whole organization
 
 Admins and owners invite people to the whole organization on the
-[Members](./organization.md#members) page, or with the people icon (**Invitations for this
-organization**) next to the organization's name at the top left of the header (not on a phone).
-It opens the same **Invitations** dialog for the whole organization: **Add people** takes only an
-e-mail address and offers the roles **Reviewer**, **Member** and **Admin**, **Invite links** has a
-link for each of these roles, and **Access** lists the pending invitations.
+[Members](./organization.md#members) page: by e-mail with the role **Admin** or **Member**, or with
+an [invite link](./organization.md#invite-links). The people icon next to the organization's name
+at the top left of the header (**Members of this organization**, not on a phone) opens the page.
+Members invited to the whole organization can create projects unless you switch it off.
 
 ## Accept an invitation
 
@@ -206,4 +280,8 @@ An email invitation links to a page that says which organization invited you and
 - Click **Accept invitation** to join, or **Decline**.
 
 Email invitations are valid for 48 hours. An invite link stays valid until someone replaces it
-with **New link** or turns it off. Opening one shows the role you'll get and a **Join organization** button.
+with **New link** or turns it off. Opening one shows the role you'll get, whether you can create
+projects, and a **Join organization** button. Without a login it offers **Create an account**
+and **Log in** instead, and brings you back to the page afterwards.
+
+<Screenshot name="invite-join" alt="An organization's invite link opened without a login: Join Northlight Studio, as Member who can create projects" />

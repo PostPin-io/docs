@@ -8,8 +8,10 @@ description: "Connect the FilmCraft editor to PostPin with PostPin Desktop: uplo
 # PostPin Desktop for FilmCraft
 
 [PostPin Desktop](./protools.md) also works with FilmCraft, the editor from ArtCraft. Pick
-**FilmCraft** in the **Program** menu on the host card. The window and the buttons are the same as
-for Pro Tools and the [Resolve plugin](./resolve.md).
+**FilmCraft** in the **Program** menu, which the line at the top of the window opens. The window
+and the buttons are the same as for Pro Tools and the [Resolve plugin](./resolve.md).
+
+<PluginScreenshot name="filmcraft-main" alt="PostPin Desktop with FilmCraft" />
 
 ## Requirements
 
@@ -29,7 +31,7 @@ FilmCraft itself. Quit FilmCraft first, then pick **FilmCraft** in PostPin Deskt
 opens, and you can open your project in it. While that FilmCraft keeps running, PostPin Desktop
 reconnects to it, also after a restart of PostPin Desktop.
 
-If FilmCraft is already running, started the usual way, the host card shows "FilmCraft is running
+If FilmCraft is already running, started the usual way, PostPin Desktop shows "FilmCraft is running
 without remote control. Quit FilmCraft, then PostPin starts it with remote control." If PostPin
 Desktop can't find FilmCraft, it shows "FilmCraft isn't installed".
 

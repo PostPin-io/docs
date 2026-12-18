@@ -120,12 +120,12 @@ export async function seed(src: string) {
 			sql(`INSERT INTO guide_progress (id, "updatedAt", "userId", "guideId", status) VALUES (gen_random_uuid()::text, now(), ${q(s.userId)}, ${q(guide)}, 'COMPLETED')`);
 
 	const { data: org } = await api("POST", "/api/auth/organization/create", { name: "Northlight Studio", slug: "northlight-studio" }, alex.token);
-	const addMember = (s: Session, role: string) =>
-		sql(`INSERT INTO member (id, "organizationId", "userId", role, "createdAt") VALUES (gen_random_uuid()::text, ${q(org.id)}, ${q(s.userId)}, '${role}', now() - interval '20 days') RETURNING id`);
-	addMember(priya, "ADMIN");
-	const jordanMember = addMember(jordan, "MEMBER");
-	// Member for now: the marker API below refuses reviewers, sam becomes a reviewer after it
-	const samMember = addMember(sam, "MEMBER");
+	const addMember = (s: Session, role: string, canCreateProjects: boolean) =>
+		sql(`INSERT INTO member (id, "organizationId", "userId", role, "canCreateProjects", "createdAt") VALUES (gen_random_uuid()::text, ${q(org.id)}, ${q(s.userId)}, '${role}', ${canCreateProjects}, now() - interval '20 days') RETURNING id`);
+	addMember(priya, "ADMIN", true);
+	const jordanMember = addMember(jordan, "MEMBER", true);
+	// a client: a member who can't start projects and gets Reviewer access to Harbor Lights below
+	const samMember = addMember(sam, "MEMBER", false);
 	for (const s of [priya, jordan, sam]) sql(`UPDATE session SET "activeOrganizationId" = ${q(org.id)} WHERE "userId" = ${q(s.userId)}`);
 
 	const project = async (name: string) => (await api("POST", "/api/v1/projects", { name, organizationId: org.id }, alex.token)).data.id as string;
@@ -164,10 +164,14 @@ export async function seed(src: string) {
 		sql(`UPDATE export SET name = ${q(name)}, "createdAt" = now() - interval '${days} days', "updatedAt" = now() - interval '${days} days' WHERE id = ${q(id)}`);
 	sql(`UPDATE project SET "createdAt" = now() - interval '30 days'`);
 
-	// Reviewer Sam only sees Harbor Lights; Jordan works on Harbor Lights and Aurora
-	sql(`INSERT INTO member_grant (id, "memberId", "projectId", "createdById") VALUES (gen_random_uuid()::text, ${q(samMember)}, ${q(harbor)}, ${q(alex.userId)})`);
-	for (const p of [harbor, aurora])
-		sql(`INSERT INTO member_grant (id, "memberId", "projectId", "createdById") VALUES (gen_random_uuid()::text, ${q(jordanMember)}, ${q(p)}, ${q(alex.userId)})`);
+	// Sam (client) only sees Harbor Lights; Jordan edits Harbor Lights and manages Aurora.
+	// Sam starts as Editor: the marker API below is the plugins' API and refuses reviewers, so the
+	// grant becomes Reviewer after the markers are in.
+	const grant = (memberId: string, projectId: string, role: string) =>
+		sql(`INSERT INTO member_grant (id, "memberId", "projectId", role, "createdById") VALUES (gen_random_uuid()::text, ${q(memberId)}, ${q(projectId)}, '${role}', ${q(alex.userId)})`);
+	grant(samMember, harbor, "EDITOR");
+	grant(jordanMember, harbor, "EDITOR");
+	grant(jordanMember, aurora, "MANAGER");
 
 	// categories: a new project starts with the PostPin preset (Edit, Color, Sound, VFX, …), so
 	// reuse those and only add what is missing
@@ -197,7 +201,7 @@ export async function seed(src: string) {
 	]);
 	// a few markers on the older version, so the version history looks used
 	await markers(sam, trailerV2, [["Pacing in the middle", "The middle section drags, can we lose a shot?", tc(0, 0, 15, 0), "Client"]]);
-	sql(`UPDATE member SET role = 'REVIEWER' WHERE "userId" = ${q(sam.userId)}`);
+	sql(`UPDATE member_grant SET role = 'REVIEWER' WHERE "memberId" = ${q(samMember)}`);
 
 	// replies (no REST endpoint for responses)
 	const reply = (markerName: string, s: Session, content: string, minutesAgo: number) =>
@@ -216,7 +220,7 @@ export async function seed(src: string) {
 
 	fs.writeFileSync(
 		path.join(WORK, "seed.json"),
-		JSON.stringify({ org, harbor, aurora, salt, trailer, teaser, trailerV1, trailerV2, trailerV3, cats }, null, 2),
+		JSON.stringify({ org, harbor, aurora, salt, trailer, teaser, trailerV1, trailerV2, trailerV3, cats, alexToken: alex.token }, null, 2),
 	);
 }
 

@@ -8,8 +8,11 @@ description: "Connect the SoundCraft DAW to PostPin with PostPin Desktop: upload
 # PostPin Desktop for SoundCraft
 
 [PostPin Desktop](./protools.md) also works with SoundCraft, the audio workstation from
-[ArtCraft](https://getartcraft.com). Pick **SoundCraft** in the **Program** menu on the host card.
-The window and the buttons are the same as for Pro Tools and the [Resolve plugin](./resolve.md).
+[ArtCraft](https://getartcraft.com). Pick **SoundCraft** in the **Program** menu, which the line at
+the top of the window opens. The window and the buttons are the same as for Pro Tools and the
+[Resolve plugin](./resolve.md).
+
+<PluginScreenshot name="soundcraft-main" alt="PostPin Desktop with SoundCraft" />
 
 ## Requirements
 
@@ -28,7 +31,7 @@ SoundCraft itself. Quit SoundCraft first, then pick **SoundCraft** in PostPin De
 opens, and you can open your session in it. While that SoundCraft keeps running, PostPin Desktop
 reconnects to it, also after a restart of PostPin Desktop.
 
-If SoundCraft is already running, started the usual way, the host card shows "SoundCraft is running
+If SoundCraft is already running, started the usual way, PostPin Desktop shows "SoundCraft is running
 without remote control. Quit SoundCraft, then PostPin starts it with remote control." If PostPin
 Desktop can't find SoundCraft, it shows "SoundCraft isn't installed".
 

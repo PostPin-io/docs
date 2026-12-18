@@ -8,9 +8,11 @@ description: "Connect the EffectCraft compositor to PostPin with PostPin Desktop
 # PostPin Desktop for EffectCraft
 
 [PostPin Desktop](./protools.md) also works with EffectCraft, the motion graphics and compositing app
-from [ArtCraft](https://getartcraft.com). Pick **EffectCraft** in the **Program** menu on the host
-card. The window and the buttons are the same as for Pro Tools and the
-[Resolve plugin](./resolve.md).
+from [ArtCraft](https://getartcraft.com). Pick **EffectCraft** in the **Program** menu, which the
+line at the top of the window opens. The window and the buttons are the same as for Pro Tools and
+the [Resolve plugin](./resolve.md).
+
+<PluginScreenshot name="effectcraft-main" alt="PostPin Desktop with EffectCraft" />
 
 ## Requirements
 
@@ -29,7 +31,7 @@ EffectCraft itself. Quit EffectCraft first, then pick **EffectCraft** in PostPin
 EffectCraft opens, and you can open your project in it. While that EffectCraft keeps running,
 PostPin Desktop reconnects to it, also after a restart of PostPin Desktop.
 
-If EffectCraft is already running, started the usual way, the host card shows "EffectCraft is
+If EffectCraft is already running, started the usual way, PostPin Desktop shows "EffectCraft is
 running without remote control. Quit EffectCraft, then PostPin starts it with remote control." If
 PostPin Desktop can't find EffectCraft, it shows "EffectCraft isn't installed".
 

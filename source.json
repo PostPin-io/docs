@@ -1,7 +1,7 @@
 {
 	"repository": "https://github.com/PostPin-io/postpin",
 	"branch": "main",
-	"commit": "6991381d4aa519e9dbb401cdf8523c2b6f22fac4",
-	"commitSubject": "Merge pull request #194 from PostPin-io/feat/remote-workers",
-	"syncedAt": "2026-12-11"
+	"commit": "b5bc5dc7818b8b7fb361b211d721d11d704337a8",
+	"commitSubject": "Merge pull request #207 from PostPin-io/feat/plugin-ui-redesign",
+	"syncedAt": "2026-12-18"
 }

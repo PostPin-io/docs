@@ -11,7 +11,7 @@ guests leave markers from their phones. The video plays in a separate window tha
 projector or external screen. You control it from the export view on your own screen.
 
 A screening uses a [share link](./sharing.md#share-links) of its own, so guests need no account.
-Members, admins and owners can start screenings, like they can create share links. Screenings need
+Editors, managers, admins and owners can start screenings, like they can create share links. Screenings need
 a browser window at least 1024 pixels wide, so they aren't available on phones.
 
 ## Start a screening

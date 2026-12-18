@@ -7,7 +7,7 @@ description: Vertrag über die Verarbeitung personenbezogener Daten im Auftrag (
 
 _English: [Data Processing Agreement](/dpa) (convenience translation; this German version is binding)_
 
-Stand: 30. November 2026
+Stand: 18. Dezember 2026
 
 zwischen
 
@@ -155,16 +155,23 @@ Frist möglich.
   - Sitzungen laufen nach 7 Tagen ohne Nutzung ab.
   - Anfragen an die Anmeldung sind in der Rate begrenzt.
   - Serverzugang nur per SSH-Schlüssel, Anmeldung als root gesperrt.
-- **Zugriffskontrolle:** Rollen je Organisation, aufsteigend:
-  - REVIEWER: sieht freigegebene Projekte und Timelines, setzt Marker und Kommentare
-  - MEMBER: lädt zusätzlich hoch, benennt um, löscht, lädt ein und erstellt Share-Links
-  - ADMIN: verwaltet zusätzlich Mitglieder, Rollen und Einstellungen der Organisation
-  - OWNER: benennt zusätzlich die Organisation um oder löscht sie
+- **Zugriffskontrolle:** Rollen je Organisation:
+  - OWNER: alles, auch die Organisation umbenennen oder löschen
+  - ADMIN: sieht alle Projekte, verwaltet Mitglieder, Rollen und Einstellungen der Organisation
+  - MEMBER: sieht nur Projekte, Timelines und Exporte, für die er freigeschaltet ist
 
-  REVIEWER und MEMBER sehen nur Projekte und Timelines, für die sie freigeschaltet sind.
+  Jede Freischaltung eines MEMBER hat eine eigene Rolle, aufsteigend:
+  - VIEWER: sieht Videos und Marker an
+  - REVIEWER: setzt zusätzlich Marker und Kommentare
+  - EDITOR: lädt zusätzlich hoch, benennt um, löscht, erstellt Share-Links und nutzt die Plugins
+  - MANAGER: gibt zusätzlich anderen Zugriff und lädt ein
 
-- **Gäste:** Share-Links gelten höchstens 30 Tage und lassen sich widerrufen. Gäste sehen nur den
-  geteilten Export und nur ihre eigenen Marker. Vom Gast-Cookie wird nur ein Hashwert gespeichert.
+  Neue Projekte anlegen dürfen MEMBER nur, wenn es ihnen eigens erlaubt ist.
+
+- **Gäste:** Share-Links laufen nach 24 Stunden, 7 oder 30 Tagen ab, am Ende eines gewählten Tages
+  (höchstens ein Jahr im Voraus) oder gar nicht, und lassen sich jederzeit widerrufen. Gäste sehen
+  nur den geteilten Export, ihre eigenen Marker und die Marker, die das Team für Gäste freigibt.
+  Vom Gast-Cookie wird nur ein Hashwert gespeichert.
 - **Medienzugriff:** Videos werden über zeitlich begrenzte, signierte Adressen ausgeliefert, für
   Gäste höchstens 12 Stunden und nie länger als der Share-Link gilt.
 - **Trennungskontrolle:** Jeder Datensatz gehört zu einer Organisation, und jede Abfrage ist auf

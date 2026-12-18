@@ -7,7 +7,7 @@ description: Datenschutzerklärung für postpin.io, docs.postpin.io und die Post
 
 _English: [Privacy Policy](/privacy) (convenience translation; this German version is binding)_
 
-Stand: 7. Dezember 2026
+Stand: 18. Dezember 2026
 
 ## 1. Verantwortlicher
 
@@ -124,13 +124,16 @@ verantwortlich; diese Erklärung gilt nur für postpin.io.
 ### Share-Links und Gäste
 
 - **Was:** Mitglieder einer Organisation können einen Export über einen Link teilen. Gäste öffnen
-  ihn ohne Konto, sehen das Video und setzen eigene Marker.
+  ihn ohne Konto, sehen das Video und die Marker, die das Team für Gäste freigibt, setzen eigene
+  Marker und antworten auf Marker.
 - **Daten:** Wir speichern den Namen, den der Gast angibt (falls die Organisation einen verlangt
-  oder er einen eingibt), seine Marker und wann er den Link zuletzt geöffnet hat. Damit der Gast
+  oder er einen eingibt), seine Marker und Antworten und wann er den Link zuletzt geöffnet hat. Damit der Gast
   beim nächsten Besuch wiedererkannt wird, setzen wir ein Cookie (siehe Abschnitt 4). Wir
   speichern davon nur einen Hashwert.
-- **Gültigkeit:** Ein Link gilt höchstens 30 Tage und kann jederzeit widerrufen werden.
-- **Rolle:** Name und Marker von Gästen verarbeiten wir im Auftrag der Organisation, die den Link
+- **Gültigkeit:** Die Organisation wählt, wie lange ein Link gilt: 24 Stunden, 7 oder 30 Tage, bis
+  zum Ende eines Tages höchstens ein Jahr im Voraus oder unbefristet. Jeder Link kann jederzeit
+  widerrufen werden.
+- **Rolle:** Name, Marker und Antworten von Gästen verarbeiten wir im Auftrag der Organisation, die den Link
   geteilt hat.
 
 ### Datensicherung

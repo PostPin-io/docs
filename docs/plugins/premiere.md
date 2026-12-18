@@ -1,14 +1,15 @@
 ---
 title: Premiere Pro
 sidebar_position: 3
-description: "The PostPin panel for Adobe Premiere Pro: render and upload a sequence for review and pull client notes into your timeline as markers."
+description: "The PostPin panel for Adobe Premiere Pro: render and upload a sequence or its In/Out range for review and sync client notes with sequence markers."
 ---
 
 # Premiere Pro plugin
 
 The plugin is a UXP panel for Adobe Premiere Pro. It docks into Premiere like any other panel and
-has the same window as the [Resolve plugin](./resolve.md). In a narrow panel the parts are stacked:
-PostPin on top, the buttons in the middle, Premiere at the bottom.
+has the same [window](./index.md#the-plugin-window) as the [Resolve plugin](./resolve.md). The line
+at the top shows the open sequence, without the program's name, since the panel sits inside
+Premiere.
 
 {/* a docked panel is tall and narrow: shown at its real width instead of the full column */}
 <img
@@ -67,9 +68,13 @@ shows up as **PostPin for Premiere Pro** on the approval page and in your
 [active sessions](../guide/account.md#active-sessions).
 
 - **A sequence is the timeline.** PostPin links the active sequence, and the Premiere project is
-  the host card's project.
-- **Render & Upload** exports the whole sequence as MP4 (H.264) at the sequence's resolution, with
+  the **Current project** in the [Info](./index.md#info) dialog.
+- **Render & Upload** exports the sequence as MP4 (H.264) at the sequence's resolution, with
   audio, and uploads it to PostPin. The panel uses a fixed preset for the review file.
+- **Range:** with **Use In/Out from Premiere Pro** or typed timecodes, only that
+  [range](./index.md#range) renders. Premiere exports a part only between the In and Out points,
+  so the plugin sets them to the range for the export and puts yours back afterwards. Both steps
+  show in Premiere's undo history, as "PostPin: Render range" and "PostPin: Restore In/Out".
   The file goes to a `PostPin` folder in your Movies folder
   (macOS) or Videos folder (Windows). The plugin also sends a snapshot of the sequence: the enabled
   clips on enabled tracks with their label colour, and their source media. PostPin uses it to draw
@@ -85,10 +90,17 @@ shows up as **PostPin for Premiere Pro** on the approval page and in your
   the panel. Turn off **Render with Media Encoder** in the panel's **☰** menu to export in
   Premiere itself. The panel then shows no progress until the file is done. Without Media Encoder
   installed, the plugin always exports in Premiere.
-- **No thumbnail.** The host card shows no preview image, because Premiere shows a message every
-  time a plugin exports a frame.
+- **No thumbnail.** The [Info](./index.md#info) dialog shows no frame of the sequence, because
+  Premiere shows a message every time a plugin exports a frame.
 - **Markers** sync with the sequence markers, see
-  [Syncing markers](./index.md#syncing-markers). Pulled markers become comment markers in one of
+  [Syncing markers](./index.md#syncing-markers). A click on a marker in the **Markers** tab moves
+  the playhead to it. Pulled markers become comment markers in one of
   Premiere's eight marker colours, ranges with their length. Markers without a `#Category` line go into a category named after their colour, for
   example "Premiere Pro Green". A sync shows up in Premiere's undo history as
   "PostPin: Sync markers".
+
+<img
+  src="/img/screenshots/plugins/premiere-markers.png"
+  alt="The Markers tab in the Premiere Pro panel"
+  width="340"
+/>

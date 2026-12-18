@@ -27,9 +27,13 @@ Authorization: Bearer <session token>
 ```
 
 A token acts as the user it belongs to, with all their permissions. The API is the plugins' API,
-so like the plugins it needs the **Member** role or higher in the organization. For a reviewer it
-answers with 403 and a `PluginRoleError` that says so; `GET /api/v1/projects` does the same if the
-user is a reviewer in every organization. To get a token, sign in with email and password:
+so like the plugins it needs Editor or Manager [access](../guide/sharing.md#on-a-project-timeline-or-export)
+to the project or timeline it works on; owners and admins have it everywhere, and creating a
+project needs the right to create projects. Where the user only has Reviewer or Viewer access, it
+answers with 403 and a `PluginRoleError` that says so. `GET /api/v1/projects` lists only the
+projects in which the user has Editor or Manager access to the project or one of its timelines
+(all projects where they are owner or admin), and answers the same way if the user may use the
+plugins nowhere. To get a token, sign in with email and password:
 
 ```sh
 curl -s -X POST https://postpin.example.com/api/auth/sign-in/email \
@@ -74,6 +78,12 @@ nothing else. Every clip needs a `color`, `null` if it has none. See the `Timeli
 
 `POST /api/v1/projects/{projectId}/timelines/{timelineId}/exports/{exportId}/abort-upload` cancels an upload that you won't finish.
 
+While the parts upload, `PUT /api/v1/projects/{projectId}/timelines/{timelineId}/exports/{exportId}/upload-progress`
+tells PostPin how far it is: `original` with `uploadedBytes` and `totalBytes`, and optionally
+`source` (your program's name), `bytesPerSecond` and `finishing`. The web app shows it in the
+export list and on the review screen instead of "Upload incomplete". The plugins send it every two
+seconds; without a report for a minute, the upload shows as stalled.
+
 The plugins also upload the streaming versions they encoded, through `proxies` in `init-upload` and
 `complete-upload`, or through
 `POST /api/v1/projects/{projectId}/timelines/{timelineId}/exports/{exportId}/init-proxy-uploads`
@@ -97,6 +107,10 @@ one are point markers (`0`), existing ones keep theirs. To update existing marke
 `nleId` that you chose yourself. A marker with an `nleId` that PostPin already knows is updated,
 not added again. `resolved: true` closes a marker as done, `false` opens it again; left out, the
 marker stays as it is. Closed markers come back with `resolvedAt` set.
+
+`POST /api/v1/projects/{projectId}/timelines/{timelineId}/exports/{exportId}/markers/resolve` with
+`{"resolved": true, "ids": [...]}` closes up to 500 markers by their PostPin `id` without sending
+them again, like ticking them off in the browser; `false` opens them again.
 
 Marker frames are absolute timeline frames. At 24 fps, a timeline that starts at `01:00:00:00`
 begins at frame 86400. An export uploaded in the browser can start at another timecode than the
