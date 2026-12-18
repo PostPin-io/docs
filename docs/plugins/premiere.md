@@ -92,3 +92,13 @@ shows up as **PostPin for Premiere Pro** on the approval page and in your
   Premiere's eight marker colours, ranges with their length. Markers without a `#Category` line go into a category named after their colour, for
   example "Premiere Pro Green". A sync shows up in Premiere's undo history as
   "PostPin: Sync markers".
+
+### Render to disk
+
+In the **development build**, turn on **Also render to disk** to save a second file while the
+review uploads. Choose an Adobe export preset (`.epr`) and a folder. Premiere adds the file
+extension from the preset. Leave **File name** empty to use the sequence name. If the file
+already exists, PostPin adds a number to the new name.
+
+Both files use the same sequence, time range and **Render with Media Encoder** setting.
+The review keeps its own H.264 preset.

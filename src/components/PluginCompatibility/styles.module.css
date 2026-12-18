@@ -75,6 +75,7 @@ table.matrix {
 }
 
 .yes,
+.dev,
 .no {
   vertical-align: middle;
 }
@@ -85,6 +86,10 @@ table.matrix {
 
 :global([data-theme='dark']) .yes {
   color: var(--ifm-color-success-light);
+}
+
+.dev {
+  color: var(--ifm-color-primary);
 }
 
 .no {

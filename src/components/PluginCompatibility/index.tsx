@@ -1,15 +1,16 @@
 import Link from '@docusaurus/Link';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {PROGRAMS, type ProgramId} from '../Downloads/products';
-import {features, support} from './features';
+import {features, support, type Availability} from './features';
 import styles from './styles.module.css';
 
 const statuses = [
   {value: true, label: 'Supported', style: styles.yes},
+  {value: 'dev', label: 'Development build only', style: styles.dev},
   {value: false, label: 'Not supported', style: styles.no},
 ] as const;
 
-function Status({value, decorative}: {value: boolean; decorative?: boolean}) {
+function Status({value, decorative}: {value: Availability; decorative?: boolean}) {
   const status = statuses.find((item) => item.value === value)!;
   return (
     <svg
@@ -19,7 +20,8 @@ function Status({value, decorative}: {value: boolean; decorative?: boolean}) {
       className={status.style}
       width="18" height="18" viewBox="0 0 20 20" fill="none"
       stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d={value ? 'M3 10l5 5 9-10' : 'M5 10h10'} />
+      {value === 'dev' && <circle cx="10" cy="10" r="9" strokeWidth="1.3" />}
+      <path d={value === 'dev' ? 'M5.5 10l3 3 6-6' : value ? 'M3 10l5 5 9-10' : 'M5 10h10'} />
     </svg>
   );
 }
