@@ -19,7 +19,9 @@ The plugins need the **Member** role or higher in at least one of your organizat
 <PluginCompatibility />
 
 **Extra render to disk** saves a second file with a preset you choose, for example a delivery
-master alongside the review upload.
+master alongside the review upload. **AME** stands for Adobe Media Encoder.
+[Premiere Pro](./premiere.md#render-to-disk) uses one renderer for both files.
+[After Effects](./aftereffects.md#render-to-disk) lets you choose a renderer for each.
 
 **Local encoding** lets the plugin prepare the
 [streaming versions](#render-and-upload) on your computer. Your server and organization

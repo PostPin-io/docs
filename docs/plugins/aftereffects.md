@@ -70,14 +70,12 @@ shows up as **PostPin for After Effects** on the approval page and in your
   After Effects' H.264 output module, through the Render Queue. Your own items stay in the queue,
   but don't render along. The file goes to a `PostPin` folder in your Movies folder (macOS) or
   Videos folder (Windows). The progress bar only moves once the render is done.
-- **Media Encoder:** by default the render runs in Adobe Media Encoder. Turn off **Render with
-  Media Encoder** in the panel's **☰** menu to render in After Effects itself. Without Media Encoder,
-  the plugin always renders in After Effects.
+- **Review render.** The plugin uses Adobe Media Encoder by default when available. To render
+  in After Effects, turn off **Render with Media Encoder** in the **☰** menu. In the development
+  build this setting is called **Render review with Media Encoder**.
 - **The server encodes the streaming versions.** The After Effects plugin uploads only the render,
   without [encoding](./index.md#render-and-upload) the streaming versions on your computer. Your
   PostPin server encodes them.
-- **Render to disk** uses After Effects' output module templates as the presets, and always
-  renders in After Effects.
 - **Markers** are composition markers, see [Syncing markers](./index.md#syncing-markers). The
   marker's comment holds the title in its first line, the description follows after a blank line.
   Ranges become markers with a duration. The 16 labels (with the names and colours from your
@@ -89,3 +87,19 @@ shows up as **PostPin for After Effects** on the approval page and in your
 - The timeline view on the review screen shows every layer that renders as a track of its own,
   from its In to its Out point and in its label colour, as for
   [EffectCraft](./effectcraft.md#differences-to-the-resolve-plugin).
+
+### Render to disk
+
+**Also render to disk** saves a second file while the review uploads. By default, After Effects
+renders it with the output module template you choose.
+
+In the **development build**, you can choose the renderer for this file independently of the
+review. To use an Adobe Media Encoder preset, follow these steps.
+
+1. In **Also render to disk**, set **Render with** to **Adobe Media Encoder**.
+2. Choose an `.epr` preset and a destination folder. Enter a file name with the extension
+   that matches the preset, for example `Master.mov`.
+3. Save the After Effects project. Open the **PostPin** panel in Media Encoder 27 or later
+   and leave it open while you run **Render & Upload** in After Effects.
+
+Switch back to **After Effects** to use your previous output module and file name.
