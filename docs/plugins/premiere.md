@@ -22,6 +22,10 @@ PostPin on top, the buttons in the middle, Premiere at the bottom.
 - Premiere Pro 26.2 or newer.
 - macOS or Windows. The plugin is one file for both.
 
+## Plugin features
+
+<PluginCompatibility program="premiere" />
+
 ## Install
 
 1. Download **PostPin for Premiere Pro** from the [Downloads](/downloads?program=premiere) page,
@@ -65,7 +69,8 @@ shows up as **PostPin for Premiere Pro** on the approval page and in your
 - **A sequence is the timeline.** PostPin links the active sequence, and the Premiere project is
   the host card's project.
 - **Render & Upload** exports the whole sequence as MP4 (H.264) at the sequence's resolution, with
-  audio, and uploads it to PostPin. The file goes to a `PostPin` folder in your Movies folder
+  audio, and uploads it to PostPin. The panel uses a fixed preset for the review file.
+  The file goes to a `PostPin` folder in your Movies folder
   (macOS) or Videos folder (Windows). The plugin also sends a snapshot of the sequence: the enabled
   clips on enabled tracks with their label colour, and their source media. PostPin uses it to draw
   the timeline on the [review screen](../guide/review.md#timeline).
@@ -87,4 +92,3 @@ shows up as **PostPin for Premiere Pro** on the approval page and in your
   Premiere's eight marker colours, ranges with their length. Markers without a `#Category` line go into a category named after their colour, for
   example "Premiere Pro Green". A sync shows up in Premiere's undo history as
   "PostPin: Sync markers".
-- There are no render presets and no render to disk settings.

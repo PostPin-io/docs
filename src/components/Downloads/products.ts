@@ -119,7 +119,7 @@ export const PRODUCTS = {
 
 // The video programs first, then the audio ones; in each, the professional programs first and
 // the ArtCraft apps after them.
-export const PROGRAMS: Program[] = [
+export const PROGRAMS = [
   {id: 'resolve', name: 'DaVinci Resolve', vendor: 'Blackmagic Design', icon: '/img/hosts/davinci-resolve.png', guide: '/plugins/resolve', product: 'resolve'},
   {id: 'baselight', name: 'Baselight', vendor: 'FilmLight', icon: '/img/hosts/baselight.png', guide: '/plugins/baselight', product: 'desktop', os: ['mac', 'linux']},
   {id: 'premiere', name: 'Premiere Pro', vendor: 'Adobe', icon: '/img/hosts/premiere-pro.png', guide: '/plugins/premiere', product: 'premiere'},
@@ -129,7 +129,9 @@ export const PROGRAMS: Program[] = [
   {id: 'protools', name: 'Pro Tools', vendor: 'Avid', icon: '/img/hosts/pro-tools.png', guide: '/plugins/protools', product: 'desktop', os: ['mac', 'windows']},
   {id: 'reaper', name: 'REAPER', vendor: 'Cockos', icon: '/img/hosts/reaper.png', guide: '/plugins/reaper', product: 'desktop', os: ['mac', 'windows', 'linux']},
   {id: 'soundcraft', name: 'SoundCraft', vendor: 'ArtCraft', icon: '/img/hosts/soundcraft.png', guide: '/plugins/soundcraft', product: 'desktop', os: ['mac', 'windows']},
-];
+] as const satisfies readonly Program[];
+
+export type ProgramId = (typeof PROGRAMS)[number]['id'];
 
 export const SERVER: Product = {
   id: 'server',

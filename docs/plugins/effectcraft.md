@@ -18,6 +18,10 @@ card. The window and the buttons are the same as for Pro Tools and the
   `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\EffectCraft` on Windows.
 - [PostPin Desktop](./protools.md#install).
 
+## Plugin features
+
+<PluginCompatibility program="effectcraft" />
+
 ## Connecting
 
 EffectCraft only accepts remote control when it was started for it, so PostPin Desktop starts
