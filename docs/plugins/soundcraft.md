@@ -17,6 +17,10 @@ The window and the buttons are the same as for Pro Tools and the [Resolve plugin
   `~/Applications` on macOS, `%LOCALAPPDATA%\Programs\ArtCraft\SoundCraft` on Windows.
 - [PostPin Desktop](./protools.md#install).
 
+## Plugin features
+
+<PluginCompatibility program="soundcraft" />
+
 ## Connecting
 
 SoundCraft only accepts remote control when it was started for it, so PostPin Desktop starts
@@ -37,8 +41,7 @@ Desktop can't find SoundCraft, it shows "SoundCraft isn't installed".
 - **Render & Upload uploads the picture with the mix.** SoundCraft bounces the mix over the range of
   the session's video clips, from the first to the end of the last, and PostPin Desktop puts the
   picture together from those clips: gaps are black, and the top video track covers the ones below.
-  A session without video uploads the whole session on a black picture. There are no render
-  presets and no render to disk settings.
+  A session without video uploads the whole session on a black picture.
 - **Markers** become memory locations: markers, and ranges as selections. The note and its tags go
   into the comments. SoundCraft takes any colour, so the marker colour is the category colour. A
   marker before the session start can't be pushed. SoundCraft can't change the length of a

@@ -18,6 +18,10 @@ Resolve.
   version it found. Before 21.1.2 the host card shows no preview image.
 - macOS on Apple silicon or Intel, or Windows on x64 or ARM64.
 
+## Plugin features
+
+<PluginCompatibility program="resolve" />
+
 ## Install on macOS
 
 1. Download **PostPin for DaVinci Resolve** for macOS from the [Downloads](/downloads?program=resolve) page.

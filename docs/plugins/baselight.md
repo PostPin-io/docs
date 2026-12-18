@@ -18,6 +18,10 @@ description: "Connect FilmLight Baselight to PostPin with PostPin Desktop: uploa
   `~/.filmlight`) but hasn't been tried with it yet.
 - [PostPin Desktop](./protools.md#install).
 
+## Plugin features
+
+<PluginCompatibility program="baselight" />
+
 ## Setting up Baselight
 
 PostPin talks to the running Baselight through FilmLight's scripting interface, FLAPI. To find
@@ -45,10 +49,10 @@ this file exists.
   Without an open scene the host card says "Open a scene in Baselight first".
 - **Render & Upload renders the whole scene** as an H.264 QuickTime movie with AAC sound, on
   Baselight's local render queue. It takes the format and colour space from the scene's first
-  deliverable that isn't disabled. The scene's deliverables stay as they were. There are no render
-  presets and no render to disk settings.
-- **Markers are marks.** PostPin markers become marks on the scene's timeline. Their colours are the
-  scene's mark categories, so a marker gets the category with its colour. A PostPin category named
+  deliverable that isn't disabled. The scene's deliverables stay as they were.
+- **Markers are marks.** PostPin markers become point marks on the scene's timeline. Ranges
+  keep only their start frame. Each mark gets the scene's mark category that matches the
+  marker colour. A PostPin category named
   "Baselight" and a mark category, like "Baselight VFX", always gets that mark category. If the
   scene doesn't have it yet, PostPin adds it in the category's colour from PostPin. A name the scene
   already uses, also for a strip category, is never overwritten. If a category can't be added, the

@@ -24,6 +24,10 @@ If Pro Tools isn't running, or its scripting interface is turned off, the host c
 **Not connected** with "Pro Tools is not running, or its scripting interface is disabled". The app
 tries again every few seconds, so you can start Pro Tools afterwards.
 
+## Plugin features
+
+<PluginCompatibility program="protools" />
+
 ## Install
 
 Download PostPin Desktop for your system from the [Downloads](/downloads?program=protools) page.
@@ -105,4 +109,3 @@ electron-builder.
   "Pro Tools Color 3". Pulled markers that already exist stay on their marker ruler, except track
   markers that become a range. New ones, and those, go on the ruler most of the session's markers
   are on, or on the default "Markers" ruler.
-- There are no render presets and no render to disk settings.

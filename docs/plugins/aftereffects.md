@@ -17,6 +17,10 @@ It docks into After Effects like any other panel and has the same window as the
 - The Creative Cloud desktop app, signed in.
 - macOS or Windows. The plugin is one file for both.
 
+## Plugin features
+
+<PluginCompatibility program="aftereffects" />
+
 ## Install
 
 1. Download **PostPin for After Effects** from the [Downloads](/downloads?program=aftereffects) page,

@@ -16,6 +16,10 @@ the host card. The window and the buttons are the same as for Pro Tools and the
 - REAPER on the same computer, started at least once. macOS, Windows or Linux.
 - [PostPin Desktop](./protools.md#install).
 
+## Plugin features
+
+<PluginCompatibility program="reaper" />
+
 ## Setting up REAPER
 
 PostPin sets REAPER up by itself the first time, which needs REAPER closed. If REAPER is running
@@ -45,8 +49,7 @@ in REAPER…". Close the window and try again.
   project.
 - **Render & Upload renders the whole project** as an H.264 MP4 in 1920×1080 at the project's frame
   rate, with the video scaled in. Your render settings stay as they were. REAPER is busy while it
-  renders, so the progress bar only moves once it's done. There are no render presets and no render
-  to disk settings.
+  renders, so the progress bar only moves once it's done.
 - **Markers are markers and regions.** Point markers become REAPER markers, ranges become regions.
   If a marker turns into a range or back, PostPin replaces it, because REAPER can't change a marker
   into a region. Markers take any colour. A marker before the start of the project can't be pushed.

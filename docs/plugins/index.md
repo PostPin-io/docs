@@ -2,22 +2,28 @@
 title: Plugins
 sidebar_position: 1
 slug: /plugins
-description: "PostPin plugins for Resolve, Premiere Pro, After Effects, Pro Tools, REAPER, Baselight, FilmCraft, EffectCraft and SoundCraft: upload your timeline, sync markers both ways."
+description: "Compare PostPin plugin features for your editing program, from marker sync and timeline clips to local encoding and additional renders to disk."
 ---
 
 # Plugins
 
-The plugins connect [DaVinci Resolve](./resolve.md), [Premiere Pro](./premiere.md),
-[After Effects](./aftereffects.md), [Pro Tools](./protools.md), [REAPER](./reaper.md),
-[Baselight](./baselight.md), [FilmCraft](./filmcraft.md), [EffectCraft](./effectcraft.md) and
-[SoundCraft](./soundcraft.md) to PostPin. They
-render the current timeline, upload it as a new export, and sync markers in both directions.
-
-Get them from the [Downloads](../downloads.md) page. All of them share the same window and work
-the same way. The sections below apply to all of them.
+Use PostPin to render a timeline for review, upload it as a new export and sync markers in
+both directions. Choose your program below for setup instructions or go straight to
+[Downloads](../downloads.md).
 
 The plugins need the **Member** role or higher in at least one of your organizations, see
 [Roles](../guide/sharing.md#roles). Reviewers review in the browser.
+
+## Plugin compatibility
+
+<PluginCompatibility />
+
+**Extra render to disk** saves a second file with a preset you choose, for example a delivery
+master alongside the review upload.
+
+**Local encoding** lets the plugin prepare the
+[streaming versions](#render-and-upload) on your computer. Your server and organization
+settings determine whether it does.
 
 ## Logging in
 
